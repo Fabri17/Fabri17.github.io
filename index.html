@@ -373,7 +373,7 @@ SEC.forEach(s=>{if(!s.nav)s.nav=s.html.match(/<h2>(.*?)<\/h2>/)[1]});
  $('#rail').innerHTML=SEC.map((s,i)=>`<button data-go="${i}" aria-label="${esc(tx(s.nav))}"><span>${tx(s.nav)}</span><i></i></button>`).join('');
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});
  f.querySelectorAll('.rv').forEach(r=>io.observe(r))}
-document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){const s=$('#flow').children[+g.dataset.go];scrollTo({top:secCenter(+g.dataset.go),behavior:RM?'auto':'smooth'})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){VS.go(secCenter(+g.dataset.go))}
  const q=e.target.closest('[data-q]');if(!q)return;const a=q.dataset.q;
  if(a=='open'){sfx.tok();showQV()}
  else if(a=='3d'){hideQV();try{history.replaceState(null,'',EN?'#en':'#es')}catch(x){}}
@@ -386,6 +386,30 @@ if(innerWidth<=600)$('#snd').textContent=tx('♪ no');
 let SC=[];function measure(){const vh=innerHeight;SC=[...$('#flow').children].map(el=>{const r=el.getBoundingClientRect(),top=r.top+scrollY;return Math.max(0,top+r.height/2-vh/2)});SC[0]=0}
 function secCenter(i){return SC[i]||0}
 function scrollPos(){const y=scrollY;if(y<=SC[0])return 0;for(let i=0;i<SC.length-1;i++){if(y<SC[i+1])return i+(y-SC[i])/Math.max(1,SC[i+1]-SC[i])}return SC.length-1}
+/* ---------- scroll con velocidad de crucero ----------
+   Toma el control del scroll: la rueda, el dedo y el teclado mueven un
+   objetivo, y la página viaja hacia él con una velocidad máxima. Un swipe
+   muy fuerte no salta secciones: el impulso extra se descarta. */
+const VS={y:0,t:0,set:-1,on:false,
+ max(){return innerHeight*(isTouch?1.15:1.05)},           // px por segundo
+ lim(){return innerHeight*(isTouch?.9:.75)},              // cuánto puede adelantarse el objetivo
+ top(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)},
+ push(d){if(!this.on)return;const L=this.lim();this.t=Math.min(this.top(),Math.max(0,Math.min(this.y+L,Math.max(this.y-L,this.t+d))))},
+ go(y){if(!this.on){scrollTo(0,y);return}this.t=Math.min(this.top(),Math.max(0,y))},
+ step(dt){if(!this.on)return;if(Math.abs(scrollY-this.set)>2&&this.set>=0){this.y=this.t=scrollY}
+  const d=this.t-this.y;if(Math.abs(d)<.5){this.y=this.t}else{const v=Math.min(Math.abs(d)*5,this.max());this.y+=Math.sign(d)*Math.min(Math.abs(d),v*dt)}
+  const r=Math.round(this.y);if(r!==Math.round(scrollY))scrollTo(0,r);this.set=r}};
+function vsInit(){VS.on=true;VS.y=VS.t=VS.set=scrollY;const inQV=e=>document.body.classList.contains('qvo')||(e.target.closest&&e.target.closest('#qv'));
+ addEventListener('wheel',e=>{if(inQV(e)||e.ctrlKey)return;e.preventDefault();let d=e.deltaY*(e.deltaMode==1?16:e.deltaMode==2?innerHeight:1);VS.push(d*.9)},{passive:false});
+ let ty=null,lt=0,vy=0;
+ addEventListener('touchstart',e=>{if(inQV(e)||e.touches.length>1){ty=null;return}ty=e.touches[0].clientY;lt=performance.now();vy=0},{passive:true});
+ addEventListener('touchmove',e=>{if(ty==null||inQV(e))return;e.preventDefault();const y=e.touches[0].clientY,n=performance.now(),d=ty-y;vy=d/Math.max(8,n-lt);ty=y;lt=n;VS.push(d*1.25)},{passive:false});
+ addEventListener('touchend',()=>{if(ty==null)return;ty=null;VS.push(Math.max(-1,Math.min(1,vy))*innerHeight*.35)},{passive:true});
+ addEventListener('keydown',e=>{if(inQV(e)||(e.target.closest&&e.target.closest('input,textarea')))return;const h=innerHeight;let d=0;
+  if(e.key=='ArrowDown')d=h*.15;else if(e.key=='ArrowUp')d=-h*.15;else if(e.key=='PageDown'||(e.key==' '&&!e.target.closest('button,a')))d=h*.7;else if(e.key=='PageUp')d=-h*.7;
+  else if(e.key=='Home'){e.preventDefault();VS.go(0);return}else if(e.key=='End'){e.preventDefault();VS.go(VS.top());return}
+  if(d){e.preventDefault();VS.push(d)}});
+ addEventListener('resize',()=>{VS.y=VS.t=VS.set=scrollY})}
 /* ======================= 3D ======================= */
 const LOW=isTouch||innerWidth<720;
 let R,scene,cam,ok3d=true;
@@ -662,8 +686,8 @@ function loadBloom(){if(LOW||!ok3d)return;const base='https://cdn.jsdelivr.net/n
 function size(){const w=innerWidth,h=innerHeight;measure();if(!ok3d)return;R.setSize(w,h,false);if(COMP){COMP.setSize(w,h)}cam.aspect=w/h;cam.fov=w<h?68:55;cam.updateProjectionMatrix();layout()}
 /* ---------- bucle ---------- */
 const clk=ok3d?new THREE.Clock():null;let SHK=0,ROLL=0,PR=0,PVel=0,lastP=0,curSec=-1;const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=new THREE.Vector3();
-function loop(){const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
- const tp=scrollPos();const k=1-Math.exp(-dt*(RM?30:5));const np=PR+(tp-PR)*k;PVel=(np-PR)/Math.max(dt,1e-3);PR=np;
+function loop(){const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;VS.step(dt);
+ const tp=scrollPos();const k=1-Math.exp(-dt*(RM?30:3.2));const np=PR+(tp-PR)*k;PVel=(np-PR)/Math.max(dt,1e-3);PR=np;
  const camZ=-PR*SPC;const seg=Math.floor(PR),fr=PR-seg,sw=Math.sin(Math.PI*fr),dw=Math.cos(Math.PI*fr)*Math.PI;
  const SG=[[1,.6],[-1,.9],[1,-.5],[-1,.4],[1,1],[-1,-.7],[1,.5],[-1,.8],[1,-.6],[-1,.3],[0,0]][Math.min(seg,10)];
  const amp=innerWidth<820?3.2:5.5,cx=SG[0]*amp*sw,cy=SG[1]*amp*.55*sw,dcx=SG[0]*amp*dw*Math.min(1,Math.abs(PVel)*3);
@@ -702,7 +726,7 @@ function loop(){const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
  if(!document.hidden){if(COMP)COMP.render();else R.render(scene,cam)}requestAnimationFrame(loop)}
 /* ---------- arranque ---------- */
 addEventListener('resize',size);
-function start(){if(ok3d){makeLetters();makeShip();makeBolts();makeSparks();makeStars();makeSpace();makeScenes();loadBloom()}size();updScore();if(ok3d)requestAnimationFrame(loop);else addEventListener('scroll',()=>{})}
+function start(){if(ok3d){makeLetters();makeShip();makeBolts();makeSparks();makeStars();makeSpace();makeScenes();loadBloom()}size();updScore();if(ok3d){vsInit();requestAnimationFrame(loop)}else addEventListener('scroll',()=>{})}
 const fontReady=Promise.race([document.fonts&&document.fonts.load?document.fonts.load('800 92px "Shippori Mincho"'):Promise.resolve(),new Promise(r=>setTimeout(r,1800))]);
 fontReady.then(start,start);
 addEventListener('load',()=>{measure()});
