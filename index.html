@@ -416,6 +416,9 @@ html body #qv .avl,html body #qv .hero .avl{color:#bff5d3}
 .hero h1.hn::after{content:"";display:block;width:40px;height:1px;background:#fe7f2d;margin:12px auto 0}
 @media (max-width:480px){.hero h1.hn{letter-spacing:.34em;padding-left:.34em;font-size:14px;margin-bottom:10px}}
 @media (min-width:821px){.hero .pin{padding-bottom:3vh}.hero .tagl{margin-bottom:10px}}
+.hero h1.hn{font-size:clamp(22px,3.6vw,48px);font-weight:300;letter-spacing:.42em;padding-left:.42em;margin-bottom:20px;text-shadow:0 0 30px #fe7f2d33}
+@media (max-width:480px){.hero h1.hn{font-size:21px;letter-spacing:.28em;padding-left:.28em;line-height:1.5}}
+@media (min-width:821px){.hero .pin{padding-bottom:12vh}}
 
 /* ===== vista rápida ===== */
 #qv{position:fixed;inset:0;z-index:8;background:#f4f5f7;color:#0b1419;overflow-y:auto;-webkit-overflow-scrolling:touch;font:400 17px/1.5 "Sym","Zen Kaku Gothic New",sans-serif;user-select:text;-webkit-user-select:text}
@@ -1292,7 +1295,7 @@ let INTRO=1e9,CRK=1.15;const HIT=2.98;const LD={v:0,t:.05};
 const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 async function start(){LD.t=.25;await tick();
  if(ok3d){makeLetters();LD.t=.38;await tick();makeShip();makeBolts();makeSparks();makeStars();makeSpace();LD.t=.52;await tick();makeScenes();LD.t=.7;await tick();makePieces();LD.t=.84;await tick();
-  makeOpen();makeFH();size();makeThread();loadEarth();makeHolo();try{R.compile(scene,cam)}catch(x){}LD.t=.95;await tick();loadBloom()}else size();
+  makeOpen();makeFH();size();makeThread();loadEarth();try{R.compile(scene,cam)}catch(x){}LD.t=.95;await tick();loadBloom()}else size();
  try{if(!window.__mus){const m=new Audio('music.mp3');m.preload='auto';m.loop=true;window.__mus=m}}catch(x){}updScore();LD.t=1;await new Promise(r=>setTimeout(r,450));gate()}
 function gate(){const l=$('#ld'),g=l&&l.querySelector('.gate');if(!g||RM){finishLoad();return}l.classList.add('gt');g.hidden=false;l.setAttribute('aria-label',tx('Elige cómo entrar'));setTimeout(()=>g.querySelector('button').focus({preventScroll:true}),50);
  g.addEventListener('click',ev=>{const b=ev.target.closest('[data-gate]');if(!b||LD.done)return;if(b.dataset.gate=='1'){const s=$('#snd');if(s&&s.getAttribute('aria-pressed')!='true')s.click();const el=window.__mus;if(el&&!RM){let done=0;const go=()=>{if(done)return;done=1;const ct=el.currentTime||0;if(!el.paused&&ct<HIT-.6){CRK=Math.min(3.2,Math.max(1.15,HIT-ct-.3));window.__introOff=.3}finishLoad()};try{el.currentTime=0}catch(x){}el.addEventListener('playing',()=>setTimeout(go,30),{once:true});const pp=el.play();if(pp&&pp.catch)pp.catch(()=>go());setTimeout(go,1400);return}}finishLoad()})}
