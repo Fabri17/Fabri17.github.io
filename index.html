@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Fabricio Hernández", "jobTitle": "AI-native Tech Lead · Full-Stack Engineer", "url": "https://fabri17.github.io/", "image": "https://fabri17.github.io/og.jpg", "address": {"@type": "PostalAddress", "addressLocality": "San Salvador", "addressCountry": "SV"}, "sameAs": ["https://www.linkedin.com/in/fabricio-hernandez17", "https://github.com/Fabri17"], "knowsAbout": ["Flutter", "Node.js", "TypeScript", "Laravel", ".NET", "AWS", "Claude Code", "Multi-agent AI workflows"], "knowsLanguage": ["es", "en"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Unbounded:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Unbounded:wght@600;700;800&family=Montserrat:wght@300;400;500&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Sym";src:local("Helvetica Neue"),local("Helvetica"),local("Arial"),local("Roboto"),local("Segoe UI");unicode-range:U+2B,U+25,U+2212,U+2013,U+00B7}
 :root{--k:#000;--n:#233d4d;--o:#fe7f2d;--m:#eaecf0;--bg:#03060a;--soft:#9fb0bb}
@@ -164,7 +164,7 @@ main#flow{position:relative;z-index:2;pointer-events:none}
 body.loading{overflow:hidden}
 #ld{position:fixed;inset:0;z-index:20;background:#03060a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .9s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.7,0,.2,1)}
 #ld.out{opacity:0;transform:scale(1.04);pointer-events:none}
-#ld .mk{font:800 15px "Unbounded",sans-serif;letter-spacing:.4em;color:#9fb0bb;padding-left:.4em}
+#ld .mk{font:400 15px "Montserrat",sans-serif;letter-spacing:.5em;color:#9fb0bb;padding-left:.4em}
 #ld .n{font:700 clamp(72px,16vw,180px)/1 "Unbounded",sans-serif;color:#eaecf0;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 #ld .n small{font-size:.28em;color:var(--o);vertical-align:top;margin-left:.1em}
 #ld .bar{width:min(320px,70vw);height:2px;background:#eaecf014;overflow:hidden}
@@ -771,11 +771,11 @@ const radial=(c0,c1)=>{const c=document.createElement('canvas');c.width=c.height
 /* ---------- atlas de letras ---------- */
 const CELL=128;let ATL=null,GL={};
 function buildAtlas(chars){const cols=16,rows=Math.ceil(chars.length/cols),c=document.createElement('canvas');c.width=cols*CELL;c.height=rows*CELL;const g=c.getContext('2d');
- g.textAlign='center';g.textBaseline='alphabetic';const F='700 84px "Unbounded","Arial Black",sans-serif';g.font=F;
+ g.textAlign='center';g.textBaseline='alphabetic';const F='400 80px "Montserrat","Helvetica Neue",Arial,sans-serif';g.font=F;
  chars.forEach((ch,i)=>{const x=(i%cols)*CELL+CELL/2,y=(i/cols|0)*CELL+CELL*.74;
   g.globalCompositeOperation='lighter';g.shadowColor='rgb(0,255,0)';g.shadowBlur=14;g.fillStyle='rgb(0,110,0)';g.fillText(ch,x,y);
   g.shadowBlur=0;g.fillStyle='rgb(255,0,0)';g.fillText(ch,x,y);
-  GL[ch]={u:(i%cols)/cols,v:1-((i/cols|0)+1)/rows,a:Math.max(.28,g.measureText(ch).width/CELL)}});
+  GL[ch]={u:(i%cols)/cols,v:1-((i/cols|0)+1)/rows,a:Math.max(.3,g.measureText(ch).width/CELL)+.2}});
  ATL={tex:new THREE.CanvasTexture(c),cu:1/cols,cv:1/rows};ATL.tex.anisotropy=4;ATL.tex.needsUpdate=true}
 /* ---------- letras instanciadas ---------- */
 const LI=[];let LET=null,alive=0,total=0,killed=0;
@@ -835,7 +835,7 @@ function makeSparks(){const g=new THREE.BufferGeometry();PP=new Float32Array(NP*
  for(let i=0;i<NP;i++)PP[i*3+1]=-9999;
  g.setAttribute('position',new THREE.BufferAttribute(PP,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('color',new THREE.BufferAttribute(PC,3).setUsage(THREE.DynamicDrawUsage));
  SPARK=new THREE.Points(g,new THREE.PointsMaterial({size:.22,map:radial('rgba(255,255,255,1)','rgba(255,255,255,0)'),vertexColors:true,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));SPARK.frustumCulled=false;scene.add(SPARK)}
-function burst(p,n,c1,c2,sp){if(n>=40)fx(p,sp*.85);for(let j=0;j<n;j++){const i=pIdx;pIdx=(pIdx+1)%NP;const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),v=sp*(.3+Math.random());
+function burst(p,n,c1,c2,sp){if(n>=100)fx(p,sp*.85);for(let j=0;j<n;j++){const i=pIdx;pIdx=(pIdx+1)%NP;const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),v=sp*(.3+Math.random());
  PP[i*3]=p.x;PP[i*3+1]=p.y;PP[i*3+2]=p.z;PV[i*3]=Math.sin(b)*Math.cos(a)*v;PV[i*3+1]=Math.sin(b)*Math.sin(a)*v;PV[i*3+2]=Math.cos(b)*v;PL[i]=.6+Math.random()*.7;const c=Math.random()<.6?c1:c2;PC.set([c.r,c.g,c.b],i*3)}}
 /* estrellas con estela (warp) */
 const NS=LOW?520:1100;let SA,SB;
@@ -962,7 +962,7 @@ function bhMat(){return new THREE.ShaderMaterial({transparent:true,depthWrite:fa
  void main(){vec2 uv=vU;float L=length(uv);if(L>1.)discard;float incl=.13;
   vec3 ro=vec3(0.,sin(incl)*24.,-cos(incl)*24.);vec3 fw=normalize(-ro);vec3 rt=normalize(cross(vec3(0.,1.,0.),fw));vec3 up=cross(fw,rt);
   vec3 rd=normalize(fw+(uv.x*rt+uv.y*up)*.6);vec3 p=ro,v=rd;vec3 cc=cross(p,v);float h2=dot(cc,cc);
-  vec3 col=vec3(0.);float a=0.;float hit=0.;float dimm=1.-absorb*.84;
+  vec3 col=vec3(0.);float a=0.;float hit=0.;float dimm=1.-absorb*.5;
   for(int i=0;i<STEPS;i++){float r=length(p);float dt=clamp(.07*r,.03,1.5);vec3 acc=-1.5*h2*p/pow(r,5.);vec3 np=p+v*dt;v+=acc*dt;
    if(p.y*np.y<0.){vec3 q=mix(p,np,p.y/(p.y-np.y));float rr=length(q.xz);if(rr>2.3&&rr<12.){float ang=atan(q.z,q.x);
      float om=t*1.6/pow(rr,1.5);float tw=fbm(vec3(rr*1.3,cos(ang+om)*2.2,sin(ang+om)*2.2))*.5+.5;float tw2=fbm(vec3(rr*4.,cos(ang*3.+om*2.)*3.,sin(ang*3.+om*2.)*3.))*.5+.5;
@@ -972,8 +972,7 @@ function bhMat(){return new THREE.ShaderMaterial({transparent:true,depthWrite:fa
    p=np;if(dot(p,p)<1.){hit=1.;break;}if(r>48.)break;}
   if(hit<.5){vec3 d=normalize(v);float defl=1.-dot(d,rd);float ea=smoothstep(.012,.11,defl);col+=stars(d)*(1.-a)*ea*(1.-absorb*.9);a=max(a,ea*.97);}else a=1.;
   float edge=smoothstep(1.,.78,L);float f=fadeD*(1.-smoothstep(110.,165.,vD));gl_FragColor=vec4(col*f,a*edge*f);}`})}
-function makeBlackHole(){const S=64;BH=new THREE.Mesh(new THREE.PlaneGeometry(S,S),bhMat());
- BH.position.set(innerWidth<820?-6:5,innerWidth<820?19:18,secZ(6)-66);BH.renderOrder=15;scene.add(BH);SCN.push({o:BH,bill:1,r:S});
+function makeBlackHole(){
  EBH=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bhMat());EBH.renderOrder=16;EBH.frustumCulled=false;EBH.visible=false;scene.add(EBH)}
 let EBH=null;
 /* ---------- asteroides que explotan ---------- */
@@ -1333,13 +1332,13 @@ function spagReady(){const v=new THREE.Vector2();R.getDrawingBufferSize(v);if(!S
    col/=wsum;col*=1.-k*.35*smoothstep(.35,1.1,r);col+=vec3(1.,.55,.2)*k*.08*smoothstep(.6,.05,r);gl_FragColor=vec4(col,1.);}`});
  const s=new THREE.Scene();const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);q.frustumCulled=false;s.add(q);SPG={rt,m,s,c:new THREE.OrthographicCamera(-1,1,1,-1,0,1),w:v.x,h:v.y}}
  if(SPG.w!==v.x||SPG.h!==v.y){SPG.rt.setSize(v.x,v.y);SPG.w=v.x;SPG.h=v.y}SPG.m.uniforms.asp.value=v.x/v.y;
- if(EBH){const p=EBH.getWorldPosition(new THREE.Vector3()).project(cam);SPG.m.uniforms.c.value.set((p.x+1)/2,(p.y+1)/2)}return true}
-function updEnd(t){if(!EBH)return;const i10=SEC.length-1;const e=ease(rng(i10-.62,i10-.02,PR));const pre=rng(i10-1.6,i10-.6,PR);ENDK=e;const ap=rng(i10-1.35,i10-.15,PR);SPK=RM?0:Math.pow(ap,1.6)*(1-.7*e);
- EBH.visible=pre>0;if(!EBH.visible){SPK=0;if(scene.fog.density!==.014){scene.fog.density=.014;if(LET)LET.material.uniforms.fogD.value=.02}return}
+ if(EBH){const p=EBH.getWorldPosition(new THREE.Vector3()).project(cam);const tx2=(p.x+1)/2,ty2=(p.y+1)/2;if(!SPG.cs)SPG.cs=new THREE.Vector2(tx2,ty2);SPG.cs.x+=(tx2-SPG.cs.x)*.1;SPG.cs.y+=(ty2-SPG.cs.y)*.1;SPG.m.uniforms.c.value.copy(SPG.cs)}return true}
+function updEnd(t){if(!EBH)return;const i10=SEC.length-1;const e=ease(rng(i10-.62,i10-.02,PR));const pre=rng(i10-1.6,i10-.6,PR);ENDK=e;const ap=rng(i10-1.35,i10-.2,PR);const tg=RM?0:Math.pow(ap,1.6)*(1-.82*e);SPK+=(tg-SPK)*.08;SPK=Math.max(SPK,.003);
+ EBH.visible=pre>0;if(!EBH.visible){SPK=0;SPG&&(SPG.cs=null);if(scene.fog.density!==.014){scene.fog.density=.014;if(LET)LET.material.uniforms.fogD.value=.02}return}
  const nar=innerWidth<820;const z=secZ(i10)-24;EBH.position.set(0,nar?4.2:4.4,z);let s=(nar?13:19)*(.4+.6*pre)*(1-e*.3);
- const bl=ease(rng(.3,1,e));if(bl>0){const cd=$('.end .card');if(cd){const rc=cd.getBoundingClientRect();const D=14;const yc=1-2*((rc.top+rc.height*.5)/innerHeight);const R=Math.min(Math.max(rc.width,rc.height)*.56,innerWidth*.66);
+ const bl=ease(rng(.15,.95,e));if(bl>0){const cd=$('.end .card');if(cd){const rc=cd.getBoundingClientRect();const D=14;const yc=1-2*((rc.top+rc.height*.5)/innerHeight);const R=Math.min(Math.max(rc.width,rc.height)*.44,innerWidth*.52);
   const wpp=2*D*Math.tan(cam.fov*Math.PI/360)/innerHeight;const sp=new THREE.Vector3(0,yc,.5).unproject(cam).sub(cam.position).normalize();const tp=cam.position.clone().addScaledVector(sp,D);
-  EBH.position.lerp(tp,bl);s=s+(2*R/.19*wpp-s)*bl}}
+  const d0=EBH.position.distanceTo(cam.position),a0=s/d0,a1=2*R/.19*wpp/D;EBH.position.lerp(tp,bl);const d1=EBH.position.distanceTo(cam.position);s=a0*Math.pow(a1/a0,bl)*d1}}
  EBH.scale.set(s,s,1);EBH.quaternion.copy(cam.quaternion);
  const u=EBH.material.uniforms;u.t.value=t*(1+e*2.5);u.absorb.value=e;u.fadeD.value=pre;
  scene.fog.density=.014+e*e*.32;if(LET)LET.material.uniforms.fogD.value=.02+e*e*.5;if(THR){THR.core.material.opacity=.75*(1-e);THR.glow.material.opacity*=1-e;THR.head.visible=THR.head.visible&&e<.5}}
@@ -1353,7 +1352,7 @@ function updOpen(raw,t){if(!OPEN)return;const k=performance.now()/1000-INTRO;con
 function finishLoad(){LD.done=1;window.__ld=1;const l=$('#ld');l.classList.add('out');document.body.classList.remove('loading');setTimeout(()=>l.remove(),1100);
  INTRO=RM?-10:performance.now()/1000+(window.__introOff!=null?window.__introOff:.25);setTimeout(()=>$('.hero .rv').classList.add('in'),RM?200:900);measure();
  if(ok3d){vsInit();requestAnimationFrame(loop)}}
-const fontReady=Promise.race([document.fonts&&document.fonts.load?Promise.all([document.fonts.load('700 84px "Unbounded"'),document.fonts.load('600 30px "Zen Kaku Gothic New"')]):Promise.resolve(),new Promise(r=>setTimeout(r,1800))]);
+const fontReady=Promise.race([document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 80px "Montserrat"'),document.fonts.load('700 84px "Unbounded"'),document.fonts.load('600 30px "Zen Kaku Gothic New"')]):Promise.resolve(),new Promise(r=>setTimeout(r,1800))]);
 fontReady.then(start,start);
 addEventListener('load',()=>{measure()});
 sfx.laser=()=>{if(!A.c)return;const t=now();tone(1400,t,.16,'square',.04,A.fx,.002,260);tone(900,t,.12,'sawtooth',.03,A.fx,.002,180)};
