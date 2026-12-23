@@ -411,6 +411,12 @@ html body #qv footer{background:linear-gradient(160deg,#0d1820,#070d12);border:1
 html body #qv .avl,html body #qv .hero .avl{color:#bff5d3}
 .end .cta{row-gap:14px;column-gap:10px;margin-bottom:14px}
 
+/* nombre como crédito de película */
+.hero h1.hn{font:400 clamp(15px,1.9vw,22px)/1.3 "Montserrat",sans-serif;letter-spacing:.48em;text-transform:uppercase;color:#eaecf0;margin:0 0 14px;padding-left:.48em;text-align:center}
+.hero h1.hn::after{content:"";display:block;width:40px;height:1px;background:#fe7f2d;margin:12px auto 0}
+@media (max-width:480px){.hero h1.hn{letter-spacing:.34em;padding-left:.34em;font-size:14px;margin-bottom:10px}}
+@media (min-width:821px){.hero .pin{padding-bottom:3vh}.hero .tagl{margin-bottom:10px}}
+
 /* ===== vista rápida ===== */
 #qv{position:fixed;inset:0;z-index:8;background:#f4f5f7;color:#0b1419;overflow-y:auto;-webkit-overflow-scrolling:touch;font:400 17px/1.5 "Sym","Zen Kaku Gothic New",sans-serif;user-select:text;-webkit-user-select:text}
 #qv[hidden]{display:none}
@@ -647,8 +653,8 @@ const job=(k,c,eb,cr,side,extra='',ch=null)=>{const J=JOBS[k];return {id:k,side,
 /* ---------- secciones ---------- */
 const ERAS=[['2019 – 2022','Fundación','.NET · FEL','Full-stack .NET y primeras apps en Flutter.'],['2022 – 2025','Escala','300K','Cabal App: de cero a más de 300,000 descargas.'],['2025 – hoy','Liderazgo','Tech Lead','De mobile a liderar un equipo de 5 en First American.']];
 const SEC=[
- {id:'top',side:'c',hero:1,cr:[['Fabricio',1],['Hernández',1]],nav:'Inicio',
-  html:`<h1 class="sr">${ME.name}</h1><p class="avl"><i></i>${AVL}</p><p class="role">AI-native Tech Lead · <span class="nw">Full-Stack Engineer</span></p><p class="tagl">Cada problema es un mundo. Este es el viaje por los que he resuelto.</p><ul class="chips" aria-label="Stack principal">${STACK.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cta"><button class="btn o" data-q="open">Vista rápida del CV</button>${dlH()}</div><div class="hint"><span class="mouse" aria-hidden="true"></span><span>${isTouch?'Desliza para despegar':'Haz scroll para despegar'}</span></div>`},
+ {id:'top',side:'c',hero:1,cr:[],nav:'Inicio',
+  html:`<h1 class="hn">${ME.name}</h1><p class="avl"><i></i>${AVL}</p><p class="role">AI-native Tech Lead · <span class="nw">Full-Stack Engineer</span></p><p class="tagl">Cada problema es un mundo. Este es el viaje por los que he resuelto.</p><ul class="chips" aria-label="Stack principal">${STACK.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cta"><button class="btn o" data-q="open">Vista rápida del CV</button>${dlH()}</div><div class="hint"><span class="mouse" aria-hidden="true"></span><span>${isTouch?'Desliza para despegar':'Haz scroll para despegar'}</span></div>`},
  {id:'num',side:'c',cr:[],nav:'Cómo trabajo',stats:1,
   html:`<div class="nhead"><p class="eb">Cómo trabajo</p><p class="mfx">Escribir código ya no es lo difícil. <em>Decidir qué construir, sí.</em></p><p class="mfxs">Trabajo con agentes de IA como parte del equipo: ellos aceleran el código; yo pongo la arquitectura, el criterio y la revisión.</p></div><ol class="eras">${ERAS.map(([y,t,w,d])=>`<li><span class="ey">${y}</span><b class="ew">${w}</b><span class="et">${t}</span><small>${d}</small></li>`).join('')}</ol>`},
 
@@ -1227,7 +1233,7 @@ function pickPiece(cx,cy){const m=new THREE.Vector2(cx/innerWidth*2-1,-(cy/inner
  for(const P of PIECES){if(!P.g.visible)continue;if(rc.intersectObjects(P.clickable,false).length)return P.i}return -1}
 
 /* ---------- tamaño ---------- */
-function size(){const w=innerWidth,h=innerHeight;measure();if(!ok3d)return;R.setSize(w,h,false);if(COMP){COMP.setSize(w,h)}cam.aspect=w/h;cam.fov=FOV0=w<h?68:55;cam.updateProjectionMatrix();layout();if(PIECES.length)placePieces()}
+function size(){const w=innerWidth,h=innerHeight;measure();if(!ok3d)return;R.setSize(w,h,false);if(COMP){COMP.setSize(w,h)}cam.aspect=w/h;cam.fov=FOV0=w<h?68:55;cam.updateProjectionMatrix();layout();if(PIECES.length)placePieces();placeHolo()}
 /* ---------- bucle ---------- */
 const clk=ok3d?new THREE.Clock():null;let SHK=0,ROLL=0,PR=0,PVel=0,lastP=0,curSec=-1;const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=new THREE.Vector3();
 const QA={lvl:0,acc:0,n:0,bad:0,t0:0};
@@ -1277,7 +1283,7 @@ let dtS=0;function loop(){const raw=clk.getDelta(),dt=Math.min(raw,.05),t=clk.el
  /* chispas */
  {const dt0=dt;}for(let i=0,dt=dtS;i<NP;i++){if(PL[i]<=0)continue;PL[i]-=dt;const j=i*3;PP[j]+=PV[j]*dt;PP[j+1]+=PV[j+1]*dt;PP[j+2]+=PV[j+2]*dt;PV[j]*=.96;PV[j+1]=PV[j+1]*.96-2*dt;PV[j+2]*=.96;const f=Math.max(0,1-dt*1.6);PC[j]*=f;PC[j+1]*=f;PC[j+2]*=f;if(PL[i]<=0)PP[j+1]=-9999}
  SPARK.geometry.attributes.position.needsUpdate=true;SPARK.geometry.attributes.color.needsUpdate=true;
- updScenes(dt*TS,t,camZ);updPieces(dt*TS,t);updOpen(raw,t);updFH(dt,t);
+ updScenes(dt*TS,t,camZ);updPieces(dt*TS,t);updOpen(raw,t);updFH(dt,t);updHolo(t);
  if(!document.hidden){if(SPK>.002&&spagReady()){R.setRenderTarget(SPG.rt);R.render(scene,cam);R.setRenderTarget(null);SPG.m.uniforms.k.value=SPK;SPG.m.uniforms.t.value=t;R.render(SPG.s,SPG.c)}else if(COMP)COMP.render();else R.render(scene,cam)}requestAnimationFrame(loop)}
 /* ---------- arranque ---------- */
 addEventListener('resize',size);
@@ -1286,7 +1292,7 @@ let INTRO=1e9,CRK=1.15;const HIT=2.98;const LD={v:0,t:.05};
 const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
 async function start(){LD.t=.25;await tick();
  if(ok3d){makeLetters();LD.t=.38;await tick();makeShip();makeBolts();makeSparks();makeStars();makeSpace();LD.t=.52;await tick();makeScenes();LD.t=.7;await tick();makePieces();LD.t=.84;await tick();
-  makeOpen();makeFH();size();makeThread();loadEarth();try{R.compile(scene,cam)}catch(x){}LD.t=.95;await tick();loadBloom()}else size();
+  makeOpen();makeFH();size();makeThread();loadEarth();makeHolo();try{R.compile(scene,cam)}catch(x){}LD.t=.95;await tick();loadBloom()}else size();
  try{if(!window.__mus){const m=new Audio('music.mp3');m.preload='auto';m.loop=true;window.__mus=m}}catch(x){}updScore();LD.t=1;await new Promise(r=>setTimeout(r,450));gate()}
 function gate(){const l=$('#ld'),g=l&&l.querySelector('.gate');if(!g||RM){finishLoad();return}l.classList.add('gt');g.hidden=false;l.setAttribute('aria-label',tx('Elige cómo entrar'));setTimeout(()=>g.querySelector('button').focus({preventScroll:true}),50);
  g.addEventListener('click',ev=>{const b=ev.target.closest('[data-gate]');if(!b||LD.done)return;if(b.dataset.gate=='1'){const s=$('#snd');if(s&&s.getAttribute('aria-pressed')!='true')s.click();const el=window.__mus;if(el&&!RM){let done=0;const go=()=>{if(done)return;done=1;const ct=el.currentTime||0;if(!el.paused&&ct<HIT-.6){CRK=Math.min(3.2,Math.max(1.15,HIT-ct-.3));window.__introOff=.3}finishLoad()};try{el.currentTime=0}catch(x){}el.addEventListener('playing',()=>setTimeout(go,30),{once:true});const pp=el.play();if(pp&&pp.catch)pp.catch(()=>go());setTimeout(go,1400);return}}finishLoad()})}
@@ -1343,6 +1349,23 @@ function updEnd(t){if(!EBH)return;const i10=SEC.length-1;const e=ease(rng(i10-.6
  EBH.scale.set(s,s,1);EBH.quaternion.copy(cam.quaternion);
  const u=EBH.material.uniforms;u.t.value=t*(1+e*2.5);u.absorb.value=e;u.fadeD.value=pre;
  scene.fog.density=.014+e*e*.32;if(LET)LET.material.uniforms.fogD.value=.02+e*e*.5;if(THR){THR.core.material.opacity=.75*(1-e);THR.glow.material.opacity*=1-e;THR.head.visible=THR.head.visible&&e<.5}}
+let HOLO=null;
+function makeHolo(){const img=new Image();img.onload=()=>{const W=img.width,H=img.height,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(img,0,0);const d=g.getImageData(0,0,W,H).data;
+ const P=[],S=[],A=[];const asp=W/H;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;const a=d[i+3];if(a<100||Math.random()>a/255)continue;const l=d[i]/255;
+  const px=(x/W-.5)*asp,py=.5-y/H;const bz=.22*Math.sqrt(Math.max(0,1-(px*px)/(.36*.36)-((py-.08)*(py-.08))/(.42*.42)));P.push(px+(Math.random()-.5)/W,py+(Math.random()-.5)/H,bz+(l-.5)*.09);
+  const r=.6+Math.random()*1.4,th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1);S.push(Math.sin(ph)*Math.cos(th)*r,Math.sin(ph)*Math.sin(th)*r-.2,Math.cos(ph)*r+.6);A.push(l,Math.random())}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('aS',new THREE.Float32BufferAttribute(S,3));geo.setAttribute('aL',new THREE.Float32BufferAttribute(A,2));
+ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:{value:0},k:{value:0},op:{value:1},sz:{value:LOW?2.4:2.1},pr:{value:R.getPixelRatio()},hh:{value:1}},
+  vertexShader:`attribute vec3 aS;attribute vec2 aL;uniform float t,k,sz,pr,hh;varying float vL;varying float vA;
+   void main(){float e=smoothstep(aL.y*.45,aL.y*.45+.55,k);vec3 p=mix(aS,position,e);float gl=step(.985,fract(sin(floor(t*7.)*12.9898+floor(p.y*40.)*78.233)*43758.5453));p.x+=gl*.035*sin(t*90.);
+    p+=vec3(sin(t*.9+aL.y*30.),cos(t*.7+aL.y*20.),0.)*.004*e;vec4 mv=modelViewMatrix*vec4(p,1.);vL=aL.x;vA=e;gl_PointSize=sz*pr*hh*(.55+aL.x*.9)*(1.+(1.-e)*1.5)/-mv.z*9.;gl_Position=projectionMatrix*mv;}`,
+  fragmentShader:`uniform float t,op;varying float vL;varying float vA;void main(){vec2 q=gl_PointCoord-.5;float r=dot(q,q);if(r>.25)discard;float s=.78+.22*sin(gl_FragCoord.y*1.3-t*5.);
+   vec3 c=mix(vec3(1.,.42,.1),vec3(1.,.93,.86),smoothstep(.25,.85,vL));float b=(.15+vL*.78)*s*(1.-r*3.2);gl_FragColor=vec4(c*b*op*(.5+.5*vA),1.);}`});
+ const pts=new THREE.Points(geo,m);pts.frustumCulled=false;pts.renderOrder=26;const grp=new THREE.Group();grp.add(pts);scene.add(grp);HOLO={g:grp,m};placeHolo()};img.src='tex/holo.png'}
+function placeHolo(){if(!HOLO)return;const cd=$('.hero .card');if(!cd)return;const rc=cd.getBoundingClientRect();const top=Math.max(rc.top,innerHeight*.38);const t0=74;const yc=(t0+top)/2,hp=Math.max(140,(top-t0)*1.02);
+ const D=9;const th=Math.tan(cam.fov*Math.PI/360);const yn=1-2*yc/innerHeight;HOLO.g.position.set(0,cam.position.y+yn*D*th,-D);HOLO.g.userData.base=HOLO.g.position.clone();const s=hp/innerHeight*2*D*th;HOLO.g.scale.setScalar(s);HOLO.m.uniforms.hh.value=s/2.2}
+function updHolo(t){if(!HOLO)return;const ks=RM?1:cl01((performance.now()/1000-INTRO-CRK+.05)/2.2);const out=rng(.05,.75,PR);const u=HOLO.m.uniforms;u.t.value=t;u.k.value=ks;u.op.value=(1-out)*Math.min(1,ks*3);HOLO.g.visible=out<1&&ks>0;
+ if(HOLO.g.visible){const b=HOLO.g.userData.base;HOLO.g.position.set(b.x,b.y+out*2.5,b.z-PR*SPC);HOLO.g.rotation.y=PT.x*.45+Math.sin(t*.35)*.12;HOLO.g.rotation.x=-PT.y*.18}}
 let OPEN=null;
 function makeOpen(){if(RM)return;const m=new THREE.Mesh(shardGeo(LOW?7:10),worldMat(8));m.scale.setScalar(2.4);m.frustumCulled=false;m.position.set(0,.25,-7.5);m.renderOrder=25;scene.add(m);OPEN={m,boom:0};
  const h=new THREE.Sprite(new THREE.SpriteMaterial({map:radial('rgba(254,127,45,.35)','rgba(254,127,45,0)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));h.scale.setScalar(9);m.add(h);OPEN.h=h}
@@ -1351,7 +1374,7 @@ function updOpen(raw,t){if(!OPEN)return;const k=performance.now()/1000-INTRO;con
  if(p>.37&&!OPEN.boom){OPEN.boom=1;const wp=OPEN.m.getWorldPosition(new THREE.Vector3());burst(wp,LOW?120:260,PO,PM,14);sfx.boom();if(A.c)tone(45,now(),1.6,'sine',.4,A.fx,.004,25);SHK=.8;try{navigator.vibrate&&navigator.vibrate([20,30,120])}catch(x){}}
  if(p>=1){scene.remove(OPEN.m);OPEN=null}}
 function finishLoad(){LD.done=1;window.__ld=1;const l=$('#ld');l.classList.add('out');document.body.classList.remove('loading');setTimeout(()=>l.remove(),1100);
- INTRO=RM?-10:performance.now()/1000+(window.__introOff!=null?window.__introOff:.25);setTimeout(()=>$('.hero .rv').classList.add('in'),RM?200:900);measure();
+ INTRO=RM?-10:performance.now()/1000+(window.__introOff!=null?window.__introOff:.25);setTimeout(placeHolo,120);setTimeout(placeHolo,1200);setTimeout(()=>$('.hero .rv').classList.add('in'),RM?200:900);measure();
  if(ok3d){vsInit();requestAnimationFrame(loop)}}
 const fontReady=Promise.race([document.fonts&&document.fonts.load?Promise.all([document.fonts.load('400 80px "Montserrat"'),document.fonts.load('700 84px "Unbounded"'),document.fonts.load('600 30px "Zen Kaku Gothic New"')]):Promise.resolve(),new Promise(r=>setTimeout(r,1800))]);
 fontReady.then(start,start);
