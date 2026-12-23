@@ -327,16 +327,16 @@ body.mo .top{z-index:9}
 #ld.gt .tg{font-size:clamp(16px,2vw,20px);color:#eaecf0}
 #ld .gate[hidden]{display:none}
 /* cómo trabajo + eras */
-.mf{font:700 clamp(24px,3.4vw,44px)/1.15 "Unbounded",sans-serif;color:#eaecf0;max-width:22ch;margin:0 auto 14px;text-align:center;letter-spacing:-.01em}
-.mf em{font-style:normal;color:var(--o)}
-.mfs{font:400 clamp(15px,1.4vw,17px)/1.5 "Sym","Zen Kaku Gothic New",sans-serif;color:var(--soft);max-width:52ch;margin:0 auto;text-align:center}
+.mfx{font:700 clamp(24px,3.4vw,44px)/1.15 "Unbounded",sans-serif;color:#eaecf0;max-width:22ch;margin:0 auto 14px;text-align:center;letter-spacing:-.01em}
+.mfx em{font-style:normal;color:var(--o)}
+.mfxs{font:400 clamp(15px,1.4vw,17px)/1.5 "Sym","Zen Kaku Gothic New",sans-serif;color:var(--soft);max-width:52ch;margin:0 auto;text-align:center}
 .eras{list-style:none;margin:28px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(920px,100%);pointer-events:auto}
 .eras li{background:#070d12d9;border:1px solid #eaecf01f;border-radius:20px;padding:20px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:4px}
 .eras .ey{font:500 12px "Sym",sans-serif;letter-spacing:.12em;color:#8796a0;text-transform:uppercase}
 .eras .ew{font:800 clamp(26px,3vw,40px)/1.05 "Unbounded",sans-serif;color:var(--o);letter-spacing:-.02em;margin:6px 0 2px}
 .eras .et{font:600 15px "Sym",sans-serif;color:#eaecf0}
 .eras small{font:400 13px/1.45 "Sym",sans-serif;color:var(--soft)}
-@media (max-width:820px){.eras{grid-template-columns:1fr;gap:8px;margin-top:18px}.eras li{padding:12px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}.eras .ew{font-size:22px;margin:0;grid-row:span 2}.eras .ey{grid-column:2}.eras .et{grid-column:2}.eras small{grid-column:1/-1}.mf{font-size:22px}.mfs{font-size:14px}}
+@media (max-width:820px){.eras{grid-template-columns:1fr;gap:8px;margin-top:18px}.eras li{padding:12px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}.eras .ew{font-size:22px;margin:0;grid-row:span 2}.eras .ey{grid-column:2}.eras .et{grid-column:2}.eras small{grid-column:1/-1}.mfx{font-size:22px}.mfxs{font-size:14px}}
 /* próximo lanzamiento */
 .nx{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;align-items:baseline;text-decoration:none;margin:4px auto 18px;padding:12px 18px;border:1px solid #fe7f2d55;border-radius:16px;background:#fe7f2d12;pointer-events:auto}
 .nx span{grid-column:1/-1;font:500 11px "Sym",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb98a}
@@ -344,11 +344,42 @@ body.mo .top{z-index:9}
 .nx i{font:500 14px "Sym",sans-serif;font-style:normal;color:var(--o)}
 
 #ld .tg{text-align:center;padding:0 24px;white-space:normal;max-width:92vw;line-height:1.4}
-.mf,.mfs{text-shadow:0 2px 18px #03060a,0 0 6px #03060a}
-.num .nhead,.s:has(.mf) .nhead{position:relative}
-.s:has(.mf) .nhead::before{content:"";position:absolute;inset:-24px -32px;background:radial-gradient(closest-side,#03060acc,#03060a00);z-index:-1;pointer-events:none}
+.mfx,.mfxs{text-shadow:0 2px 18px #03060a,0 0 6px #03060a}
+.num .nhead,.s:has(.mfx) .nhead{position:relative}
+.s:has(.mfx) .nhead::before{content:"";position:absolute;inset:-24px -32px;background:radial-gradient(closest-side,#03060acc,#03060a00);z-index:-1;pointer-events:none}
 @media (max-width:820px){.eras li{text-align:left}}
 .hero .tagl,.s.c .tagl,.end .tagl{margin-left:auto!important;margin-right:auto!important}
+
+/* transición: el caso nace del mundo */
+#det.case{clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .95s cubic-bezier(.75,0,.2,1) .2s,opacity .25s}
+#det.case.on{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}
+#det.case:not(.on){transition:clip-path .6s cubic-bezier(.6,0,.4,1),opacity .5s .2s}
+body.dive #c{filter:blur(6px) brightness(1.35) saturate(1.2);transition:filter .7s cubic-bezier(.6,0,.3,1) .15s}
+#c{transition:filter .6s}
+@media (prefers-reduced-motion:reduce){#det.case,#det.case.on{clip-path:none;transition:opacity .2s}body.dive #c{filter:none}}
+/* grano de película */
+#grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+body.deto #grain{opacity:.1}
+@keyframes gr{0%{background-position:0 0}20%{background-position:-37px 23px}40%{background-position:29px -51px}60%{background-position:-61px -17px}80%{background-position:47px 39px}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){#grain{animation:none}}
+/* cómo construí este sitio */
+.mkb{display:block;margin:10px auto 0;background:none;border:0;color:#ffb98a;font:500 14px "Sym",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;pointer-events:auto;padding:8px}
+.mkb:hover{color:var(--o)}
+.mk .lead{max-width:60ch}
+.mk-st{list-style:none;padding:0;margin:40px 0;display:grid;gap:12px}
+.mk-st li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:20px 0;border-top:1px solid #eaecf01f}
+.mk-st span{font:700 28px "Unbounded",sans-serif;color:var(--o)}
+.mk-st h3,.mk-2 h3{font:700 18px "Unbounded",sans-serif;margin:0 0 6px;color:#eaecf0}
+.mk-st p{margin:0;max-width:62ch}
+.mk-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 32px}
+.mk-2>div{background:#ffffff08;border:1px solid #eaecf01a;border-radius:20px;padding:22px}
+.mk-2 ul{margin:8px 0 0;padding-left:18px;color:#c9d2d8;line-height:1.7}
+.mk-tec{color:var(--soft)!important;font-size:14px}
+.mk-tec b{color:#eaecf0}
+.mk-q{margin:32px 0 0;padding:0 0 0 20px;border-left:3px solid var(--o);font:600 clamp(18px,2.2vw,24px)/1.4 "Unbounded",sans-serif;color:#eaecf0;max-width:40ch}
+@media (max-width:820px){.mk-2{grid-template-columns:1fr}.mk-st li{grid-template-columns:44px 1fr}.mk-st span{font-size:20px}}
+@media (max-width:480px){.top{gap:6px}.top .pill{padding:0 11px;min-width:40px;font-size:14px}#mb span{display:none}#mb{min-width:44px}.top .brand{margin-right:auto}}
+html,body{overflow-x:hidden}
 
 /* ===== vista rápida ===== */
 #qv{position:fixed;inset:0;z-index:8;background:#f4f5f7;color:#0b1419;overflow-y:auto;-webkit-overflow-scrolling:touch;font:400 17px/1.5 "Sym","Zen Kaku Gothic New",sans-serif;user-select:text;-webkit-user-select:text}
@@ -424,7 +455,7 @@ header h1{max-width:calc(100vw - 250px);overflow:hidden;text-overflow:ellipsis}
 <a class="skip" href="#qv" data-q="open">Ir a la vista rápida del CV</a>
 <canvas id="c" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div><div class="prog" id="prog" aria-hidden="true"></div>
 <div class="top"><a class="brand" href="#top" aria-label="Fabricio Hernández"><i aria-hidden="true">FH</i><span>Fabricio Hernández</span></a><button class="pill hi" id="cvb">CV</button><button class="pill" id="lng">EN</button><button class="pill" id="snd" aria-pressed="false">Sonido: no</button><button class="pill" id="mb" aria-expanded="false" aria-controls="menu"><span>Menú</span><i aria-hidden="true"></i></button></div>
-<nav id="menu" hidden aria-label="Capítulos"><ol id="mlist"></ol><div class="mf"><button class="btn o" data-q="open">Vista rápida del CV</button><a class="btn" href="https://www.linkedin.com/in/fabricio-hernandez17" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/Fabri17" target="_blank" rel="noopener">GitHub ↗</a></div></nav>
+<nav id="menu" hidden aria-label="Capítulos"><ol id="mlist"></ol><div class="mf"><button class="btn o" data-q="open">Vista rápida del CV</button><a class="btn" href="https://www.linkedin.com/in/fabricio-hernandez17" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/Fabri17" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" data-mk>Cómo construí este sitio</button></div><div id="grain" aria-hidden="true"></div></nav>
 <div id="score" aria-live="polite"></div><div id="hold" aria-hidden="true"><i></i><span>Mantén presionado para romper este mundo</span></div>
 <nav class="rail" id="rail" aria-label="Secciones"></nav>
 <main id="flow"></main>
@@ -446,7 +477,7 @@ header h1{max-width:calc(100vw - 250px);overflow:hidden;text-overflow:ellipsis}
 const $=s=>document.querySelector(s);
 const LANG=(()=>{const h=(location.hash||'').slice(1);if(h=='en'||h=='es')return h;if(h=='cv-en'||h=='cv-es')return h.slice(3);try{const v=localStorage.getItem('lang');if(v=='en'||v=='es')return v}catch(e){}return (navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'})();
 const EN=LANG=='en';
-const DICT={"Entrar con sonido":"Enter with sound","Entrar sin sonido":"Enter muted","Elige cómo entrar":"Choose how to enter","Desliza para despegar":"Swipe to take off","Haz scroll para despegar":"Scroll to take off","Cómo trabajo":"How I work","Escribir código ya no es lo difícil.":"Writing code is no longer the hard part.","Decidir qué construir, sí.":"Deciding what to build is.","Trabajo con agentes de IA como parte del equipo: ellos aceleran el código; yo pongo la arquitectura, el criterio y la revisión.":"I work with AI agents as part of the team: they speed up the code; I bring the architecture, the judgment and the review.","Fundación":"Foundation","Escala":"Scale","Liderazgo":"Leadership","2025 – hoy":"2025 – today","Full-stack .NET y primeras apps en Flutter.":"Full-stack .NET and my first Flutter apps.","Cabal App: de cero a más de 300,000 descargas.":"Cabal App: from zero to 300,000+ downloads.","De mobile a liderar un equipo de 5 en First American.":"From mobile to leading a team of 5 at First American.","Próximo lanzamiento":"Next launch","Enero 2027 ↗":"January 2027 ↗","Obra + IA":"Construction + AI","Presupuestos de construcción calculados con IA":"Construction budgets calculated with AI","issues de seguridad vencidos (130 → 50) en menos de 30 días, antes de liderar el equipo":"overdue security issues (130 → 50) in under 30 days, before leading the team","proyectos propios y de universidad":"personal and university projects","Propios y de la universidad.":"Personal and university projects.","Siete años convirtiendo problemas en producto.":"Seven years turning problems into product.","4.7 ★ en Google Play con más de 3,000 reseñas":"4.7 ★ on Google Play with 3,000+ reviews","En números":"By the numbers","Experiencia · Tech Lead":"Experience · Tech Lead","Experiencia · Lead Flutter Developer":"Experience · Lead Flutter Developer","Experiencia · Flutter Developer":"Experience · Flutter Developer","Experiencia · Full-Stack .NET":"Experience · Full-Stack .NET","Cosas que construí":"Things I built","Con qué trabajo":"What I work with","Boliche":"Bowling","Gracias":"Thanks","Inicio":"Home","Secciones":"Sections","Letras derribadas en el recorrido: ":"Letters shot down on the way: ","¡Buen tiro! Sigue bajando.":"Nice shot! Keep scrolling.","Sección despejada":"Section cleared","Desliza para despegar · toca las letras para dispararles":"Swipe to take off · tap the letters to shoot them","Haz scroll para despegar · haz clic en las letras para dispararles":"Scroll to take off · click the letters to shoot them","Contacto":"Contact",
+const DICT={"Cómo construí este sitio →":"How I built this site →","Cómo construí este sitio":"How I built this site","Detrás de escena":"Behind the scenes","Lo construí dirigiendo a Claude, un agente de IA, en una sola conversación larga. Yo definí el concepto, tomé las decisiones y revisé cada versión. La IA escribió y probó el código.":"I built it by directing Claude, an AI agent, in one long conversation. I defined the concept, made the decisions and reviewed every version. The AI wrote and tested the code.","Concepto":"Concept","Empezó como un café japonés donde cada objeto era una parte de mi CV. Luego fueron islas dentro de mi cabeza. Terminó en este viaje: cada problema que resolví es un mundo que se rompe.":"It started as a Japanese café where every object was part of my CV. Then it became islands inside my head. It ended up as this journey: every problem I solved is a world that breaks.","Críticas reales":"Real critiques","Le pedí a la IA diagnósticos como si fuera un jurado de Awwwards y como si fuera un reclutador. Cada crítica se volvió una lista de cambios con prioridad.":"I asked the AI for diagnoses as if it were an Awwwards jury and as if it were a recruiter. Each critique became a prioritized list of changes.","Iteración":"Iteration","Más de 45 versiones: la velocidad del scroll, la tipografía, un agujero negro que tapaba mi nombre, el nombre cortado en mi teléfono.":"More than 45 versions: scroll speed, typography, a black hole covering my name, my name cut off on my phone.","Verificación":"Verification","Cada versión se probó con un navegador automatizado en celular y escritorio, en español e inglés, sin 3D y con movimiento reducido. Después la revisé yo en mi teléfono.":"Every version was tested with an automated browser on mobile and desktop, in Spanish and English, without 3D and with reduced motion. Then I reviewed it on my phone.","Lo que hice yo":"What I did","El concepto y la dirección de arte.":"The concept and art direction.","Qué entra, qué sale y en qué orden.":"What goes in, what goes out and in what order.","Los datos reales de mi carrera.":"The real data from my career.","La revisión en dispositivos reales.":"Review on real devices.","Lo que hizo la IA":"What the AI did","El código 3D, los shaders y el audio.":"The 3D code, the shaders and the audio.","Propuestas de texto que yo aprobé o corregí.":"Copy proposals that I approved or corrected.","Las pruebas automáticas de cada versión.":"Automated tests for every version.","Hecho con":"Made with"," Three.js · shaders GLSL propios · Web Audio (la música se genera con código, sin archivos) · HTML, CSS y JavaScript sin frameworks · GitHub Pages.":" Three.js · custom GLSL shaders · Web Audio (the music is generated in code, no files) · framework-free HTML, CSS and JavaScript · GitHub Pages.","Three.js · shaders GLSL propios · Web Audio (la música se genera con código, sin archivos) · HTML, CSS y JavaScript sin frameworks · GitHub Pages.":"Three.js · custom GLSL shaders · Web Audio (the music is generated in code, no files) · framework-free HTML, CSS and JavaScript · GitHub Pages.","La IA multiplica la velocidad. El criterio sigue siendo humano: saber qué pedir, qué rechazar y cómo comprobarlo es el trabajo.":"AI multiplies speed. Judgment is still human: knowing what to ask for, what to reject and how to verify it is the job.","Entrar con sonido":"Enter with sound","Entrar sin sonido":"Enter muted","Elige cómo entrar":"Choose how to enter","Desliza para despegar":"Swipe to take off","Haz scroll para despegar":"Scroll to take off","Cómo trabajo":"How I work","Escribir código ya no es lo difícil.":"Writing code is no longer the hard part.","Decidir qué construir, sí.":"Deciding what to build is.","Trabajo con agentes de IA como parte del equipo: ellos aceleran el código; yo pongo la arquitectura, el criterio y la revisión.":"I work with AI agents as part of the team: they speed up the code; I bring the architecture, the judgment and the review.","Fundación":"Foundation","Escala":"Scale","Liderazgo":"Leadership","2025 – hoy":"2025 – today","Full-stack .NET y primeras apps en Flutter.":"Full-stack .NET and my first Flutter apps.","Cabal App: de cero a más de 300,000 descargas.":"Cabal App: from zero to 300,000+ downloads.","De mobile a liderar un equipo de 5 en First American.":"From mobile to leading a team of 5 at First American.","Próximo lanzamiento":"Next launch","Enero 2027 ↗":"January 2027 ↗","Obra + IA":"Construction + AI","Presupuestos de construcción calculados con IA":"Construction budgets calculated with AI","issues de seguridad vencidos (130 → 50) en menos de 30 días, antes de liderar el equipo":"overdue security issues (130 → 50) in under 30 days, before leading the team","proyectos propios y de universidad":"personal and university projects","Propios y de la universidad.":"Personal and university projects.","Siete años convirtiendo problemas en producto.":"Seven years turning problems into product.","4.7 ★ en Google Play con más de 3,000 reseñas":"4.7 ★ on Google Play with 3,000+ reviews","En números":"By the numbers","Experiencia · Tech Lead":"Experience · Tech Lead","Experiencia · Lead Flutter Developer":"Experience · Lead Flutter Developer","Experiencia · Flutter Developer":"Experience · Flutter Developer","Experiencia · Full-Stack .NET":"Experience · Full-Stack .NET","Cosas que construí":"Things I built","Con qué trabajo":"What I work with","Boliche":"Bowling","Gracias":"Thanks","Inicio":"Home","Secciones":"Sections","Letras derribadas en el recorrido: ":"Letters shot down on the way: ","¡Buen tiro! Sigue bajando.":"Nice shot! Keep scrolling.","Sección despejada":"Section cleared","Desliza para despegar · toca las letras para dispararles":"Swipe to take off · tap the letters to shoot them","Haz scroll para despegar · haz clic en las letras para dispararles":"Scroll to take off · click the letters to shoot them","Contacto":"Contact",
 "TenPin, UCA Maps, Romero para todos y una pasarela de pago con Bitcoin.":"TenPin, UCA Maps, Romero para todos and a Bitcoin payment gateway.","Ver más ↗":"Show more ↗","Presupuesto de obra":"Construction budget","Issues de seguridad vencidos":"Overdue security issues","Ventas de hoy":"Today's sales","memoria":"memory","Boletas de pago generadas":"Pay stubs generated","Ruta dentro del campus":"Route across campus","Detalle":"Details",
 "tecnologías":"technologies","Campeón nacional":"National champion",
 "Ver caso ↗":"View case ↗","Cargando":"Loading",
@@ -589,7 +620,7 @@ const SEC=[
  {id:'top',side:'c',hero:1,cr:[['Fabricio',1],['Hernández',1]],nav:'Inicio',
   html:`<h1 class="sr">${ME.name}</h1><p class="avl"><i></i>${AVL}</p><p class="role">AI-native Tech Lead · <span class="nw">Full-Stack Engineer</span></p><p class="tagl">Cada problema es un mundo. Este es el viaje por los que he resuelto.</p><ul class="chips" aria-label="Stack principal">${STACK.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cta"><button class="btn o" data-q="open">Vista rápida del CV</button>${dlH()}</div><div class="hint"><span class="mouse" aria-hidden="true"></span><span>${isTouch?'Desliza para despegar':'Haz scroll para despegar'}</span></div>`},
  {id:'num',side:'c',cr:[],nav:'Cómo trabajo',stats:1,
-  html:`<div class="nhead"><p class="eb">Cómo trabajo</p><p class="mf">Escribir código ya no es lo difícil. <em>Decidir qué construir, sí.</em></p><p class="mfs">Trabajo con agentes de IA como parte del equipo: ellos aceleran el código; yo pongo la arquitectura, el criterio y la revisión.</p></div><ol class="eras">${ERAS.map(([y,t,w,d])=>`<li><span class="ey">${y}</span><b class="ew">${w}</b><span class="et">${t}</span><small>${d}</small></li>`).join('')}</ol>`},
+  html:`<div class="nhead"><p class="eb">Cómo trabajo</p><p class="mfx">Escribir código ya no es lo difícil. <em>Decidir qué construir, sí.</em></p><p class="mfxs">Trabajo con agentes de IA como parte del equipo: ellos aceleran el código; yo pongo la arquitectura, el criterio y la revisión.</p></div><ol class="eras">${ERAS.map(([y,t,w,d])=>`<li><span class="ey">${y}</span><b class="ew">${w}</b><span class="et">${t}</span><small>${d}</small></li>`).join('')}</ol>`},
 
  job('i_tek','TekitIA','IA aplicada',[['TekitIA',1],['IA aplicada',.42]],'l',lkH(pj('TekitIA')),{n:1,i:2,m:'Obra + IA',cap:'Presupuestos de construcción calculados con IA',mock:'tek',pj:'TekitIA'}),
  job('i_fa','First American','Experiencia',[['First',1],['American',1],['Tech Lead',.42]],'r','',{n:2,i:3,m:'−62 %',cap:'issues de seguridad vencidos (130 → 50) en menos de 30 días, antes de liderar el equipo',mock:'fa'}),
@@ -603,7 +634,7 @@ const SEC=[
  {id:'bowl',side:'r',cr:[['Boliche',1],['El Salvador',.42]],nav:'Boliche',short:`<p class="eb">Fuera del código</p><h2>Boliche</h2><p class="one">En la pista aprendí lo mismo que en el código: constancia, calma bajo presión y repetir hasta que salga bien.</p><ul class="cr"><li><b>${hitos[0][0]}</b><div><span>${hitos[0][1]}</span></div></li></ul>`,
   html:`<p class="eb">Fuera del código</p><h2>Boliche</h2><p>Compito en boliche con la selección de El Salvador.</p><ul class="cr">${hitos.map(([a,b,c])=>`<li><b>${a}</b><div><span>${b}</span><small>${c}</small></div></li>`).join('')}</ul>${lkH(pj('TenPin'))}`},
  {id:'fin',side:'c',end:1,cr:[],nav:'Contacto',
-  html:`<p class="eb">${AVL}</p><h2>¿Cuál es tu próximo mundo?</h2><p class="tagl">Tráeme el problema. Yo traigo la arquitectura y el código.</p><a class="nx" href="https://tekitia.com/" target="_blank" rel="noopener"><span>Próximo lanzamiento</span><b>TekitIA</b><i>Enero 2027 ↗</i></a><p id="fscore"></p><div class="cta"><button class="btn o" data-q="mail" data-m="${ME.mail}">Copiar correo</button><a class="btn wa" href="https://wa.me/${ME.tel.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn" href="${ME.li}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${LINKS.gh}" target="_blank" rel="noopener">GitHub ↗</a></div><div class="cta" style="margin-top:8px">${dlH()}<button class="btn" data-q="open">Vista rápida del CV</button></div><p class="fin">${ME.name} · ${ME.loc}</p>`}];
+  html:`<p class="eb">${AVL}</p><h2>¿Cuál es tu próximo mundo?</h2><p class="tagl">Tráeme el problema. Yo traigo la arquitectura y el código.</p><a class="nx" href="https://tekitia.com/" target="_blank" rel="noopener"><span>Próximo lanzamiento</span><b>TekitIA</b><i>Enero 2027 ↗</i></a><p id="fscore"></p><button class="mkb" data-mk>Cómo construí este sitio →</button><div class="cta"><button class="btn o" data-q="mail" data-m="${ME.mail}">Copiar correo</button><a class="btn wa" href="https://wa.me/${ME.tel.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn" href="${ME.li}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${LINKS.gh}" target="_blank" rel="noopener">GitHub ↗</a></div><div class="cta" style="margin-top:8px">${dlH()}<button class="btn" data-q="open">Vista rápida del CV</button></div><p class="fin">${ME.name} · ${ME.loc}</p>`}];
 SEC.forEach(s=>{if(!s.nav)s.nav=s.html.match(/<h2>(.*?)<\/h2>/)[1]});
 /* ---------- DOM ---------- */
 {const f=$('#flow');f.innerHTML=SEC.map((s,i)=>`<section class="s ${s.side}${s.hero?' hero':''}${s.end?' end':''}" id="s-${s.id}" data-i="${i}" aria-label="${esc(s.nav.replace(/<[^>]+>/g,''))}"><div class="pin">${s.stats?`<div class="rv">${s.html.replace('<div class="st4">','<div class="st4" style="--i:0">')}</div>`:(s.chap?`<div class="chapw rv">${s.short}</div>`:`<div class="card rv${s.short?' cmp':''}">${s.short?s.short+`<button class="btn more" data-more="${i}">Ver más ↗</button>`:s.html}</div>`)}</div></section>`).join('');
@@ -642,6 +673,13 @@ const MOCK={
  harm:()=>`<div class="dev ph"><div class="scr"><div class="ui ui-hm">${['#fe7f2d','#233d4d','#9fb0bb'].map(c=>`<div class="vd" style="--c:${c}"><b></b></div>`).join('')}</div></div></div>`,
  lexa:()=>`<div class="dev lp"><div class="scr"><div class="ui ui-lx"><div class="inv"><i class="hd"></i>${'<p></p>'.repeat(6)}<i class="st">FEL</i></div><div class="pos">${'<i></i>'.repeat(9)}</div></div></div><div class="base"></div></div>`,
  proy:()=>`<div class="dev ph"><div class="scr"><div class="ui ui-mp"><svg viewBox="0 0 100 180" preserveAspectRatio="none"><path d="M0 40H100M0 90H100M0 140H100M25 0V180M60 0V180M85 0V180" stroke="#1d3644" stroke-width="5"/><path class="rt" d="M18 160 C 25 120, 50 130, 58 95 S 80 50, 86 22" fill="none" stroke="#fe7f2d" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="160" r="5" fill="#9fb0bb"/><circle cx="86" cy="22" r="6" fill="#fe7f2d"/></svg></div></div></div>`};
+function mkHTML(){const st=[['01','Concepto','Empezó como un café japonés donde cada objeto era una parte de mi CV. Luego fueron islas dentro de mi cabeza. Terminó en este viaje: cada problema que resolví es un mundo que se rompe.'],['02','Críticas reales','Le pedí a la IA diagnósticos como si fuera un jurado de Awwwards y como si fuera un reclutador. Cada crítica se volvió una lista de cambios con prioridad.'],['03','Iteración','Más de 45 versiones: la velocidad del scroll, la tipografía, un agujero negro que tapaba mi nombre, el nombre cortado en mi teléfono.'],['04','Verificación','Cada versión se probó con un navegador automatizado en celular y escritorio, en español e inglés, sin 3D y con movimiento reducido. Después la revisé yo en mi teléfono.']];
+ return `<article class="mk"><header class="cs-h"><p class="eb">Detrás de escena</p><h2>Cómo construí este sitio</h2><p class="lead">Lo construí dirigiendo a Claude, un agente de IA, en una sola conversación larga. Yo definí el concepto, tomé las decisiones y revisé cada versión. La IA escribió y probó el código.</p></header>
+ <ol class="mk-st">${st.map(([n,h,p])=>`<li><span>${n}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
+ <div class="mk-2"><div><h3>Lo que hice yo</h3><ul><li>El concepto y la dirección de arte.</li><li>Qué entra, qué sale y en qué orden.</li><li>Los datos reales de mi carrera.</li><li>La revisión en dispositivos reales.</li></ul></div><div><h3>Lo que hizo la IA</h3><ul><li>El código 3D, los shaders y el audio.</li><li>Propuestas de texto que yo aprobé o corregí.</li><li>Las pruebas automáticas de cada versión.</li></ul></div></div>
+ <p class="mk-tec"><b>Hecho con</b> Three.js · shaders GLSL propios · Web Audio (la música se genera con código, sin archivos) · HTML, CSS y JavaScript sin frameworks · GitHub Pages.</p>
+ <blockquote class="mk-q">La IA multiplica la velocidad. El criterio sigue siendo humano: saber qué pedir, qué rechazar y cómo comprobarlo es el trabajo.</blockquote></article>`}
+function openMk(){openDet(-1)}
 function caseHTML(i){const s=SEC[i],C=s.chap,J=s.jk?JOBS[s.jk]:null;const nx=SEC.findIndex((q,k)=>k>i&&q.chap);
  const hd=`<header class="cs-h"><p class="cn"><b>0${C.n}</b><span>/ 06</span></p><h2>${s.title}</h2>${J?`<p class="sub">${J.sub}</p><p class="lead">${J.intro}</p>`:''}</header>`;
  const mk=`<figure class="cs-m">${shotsH(C.mock,C.mock=='proy'?'TenPin':s.title)}<div class="ill">${MOCK[C.mock]()}</div><figcaption><span class="c1">Ilustración de referencia</span><span class="c2">${C.mock=='tek'?'tekitia.com, en vivo':'Capturas de la app · Google Play'}</span></figcaption></figure>`;
@@ -653,9 +691,10 @@ function caseHTML(i){const s=SEC[i],C=s.chap,J=s.jk?JOBS[s.jk]:null;const nx=SEC
  const p=C.pj?pj(C.pj):null;const st=p?`<ul class="tg">${p.st.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
  return hd+mets+mk+rts+roles+st+(p?lkH(p):'')+csNav(nx)}
 function csNav(nx){return `<nav class="cs-n">${nx>0?`<button class="btn o" data-more="${nx}"><span>Siguiente caso</span>: ${SEC[nx].title} →</button>`:''}<button class="btn" data-close="1">Volver al viaje</button></nav>`}
-function openDet(i){if(!document.body.classList.contains('deto'))LASTF=document.activeElement;$('#flow').inert=true;$('.top').inert=true;const d=$('#det'),c=d.querySelector('.dc');const isC=!!SEC[i].chap;d.classList.toggle('case',isC);c.classList.remove('in');c.innerHTML=isC?caseHTML(i):SEC[i].html;trDom(c);splitWords(c);d.hidden=false;requestAnimationFrame(()=>{d.classList.add('on');setTimeout(()=>c.classList.add('in'),120)});c.scrollTop=0;document.body.classList.add('deto');sfx.tok();d.querySelector('.x').focus({preventScroll:true})}
-function closeDet(){const d=$('#det');d.classList.remove('on');document.body.classList.remove('deto');$('#flow').inert=false;$('.top').inert=false;if(LASTF&&LASTF.focus)LASTF.focus({preventScroll:true});setTimeout(()=>{if(!d.classList.contains('on'))d.hidden=true},350)}
-document.addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){openDet(+m.dataset.more);return}if(e.target.closest('#det .x')||e.target.closest('[data-close]')||e.target.id=='det'){closeDet()}});
+function openDet(i){if(!document.body.classList.contains('deto'))LASTF=document.activeElement;$('#flow').inert=true;$('.top').inert=true;const d=$('#det'),c=d.querySelector('.dc');const isC=i<0||!!SEC[i].chap;d.classList.toggle('case',isC);c.classList.remove('in');c.innerHTML=i<0?mkHTML():isC?caseHTML(i):SEC[i].html;
+ d.style.setProperty('--x','50%');d.style.setProperty('--y','50%');if(isC&&!RM&&typeof PIECES!=='undefined'&&!document.body.classList.contains('deto')){const P=i<0?null:PIECES.find(q=>q.i==i);if(P){const v=P.g.getWorldPosition(new THREE.Vector3()).project(cam);if(v.z<1&&Math.abs(v.x)<1.2&&Math.abs(v.y)<1.2){d.style.setProperty('--x',((v.x+1)/2*100).toFixed(1)+'%');d.style.setProperty('--y',((1-v.y)/2*100).toFixed(1)+'%');DIVE={P,t0:performance.now(),dir:1}}}document.body.classList.add('dive');if(A.c&&A.on)sfx.whoosh&&sfx.whoosh()}trDom(c);splitWords(c);d.hidden=false;void d.offsetWidth;requestAnimationFrame(()=>{d.classList.add('on');setTimeout(()=>c.classList.add('in'),120)});c.scrollTop=0;document.body.classList.add('deto');sfx.tok();d.querySelector('.x').focus({preventScroll:true})}
+function closeDet(){const d=$('#det');d.classList.remove('on');if(DIVE&&DIVE.P){DIVE={P:DIVE.P,t0:performance.now(),dir:-1}}else DIVE=null;setTimeout(()=>document.body.classList.remove('dive'),80);document.body.classList.remove('deto');$('#flow').inert=false;$('.top').inert=false;if(LASTF&&LASTF.focus)LASTF.focus({preventScroll:true});setTimeout(()=>{if(!d.classList.contains('on'))d.hidden=true},350)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-mk]')){if(document.body.classList.contains('mo'))menu(false);openMk();return}const m=e.target.closest('[data-more]');if(m){openDet(+m.dataset.more);return}if(e.target.closest('#det .x')||e.target.closest('[data-close]')||e.target.id=='det'){closeDet()}});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('deto'))closeDet()});
 if((location.hash||'').startsWith('#cv'))setTimeout(showQV,0);
 if(innerWidth<=600)$('#snd').textContent=tx('♪ no');
@@ -767,7 +806,7 @@ function makeSparks(){const g=new THREE.BufferGeometry();PP=new Float32Array(NP*
  for(let i=0;i<NP;i++)PP[i*3+1]=-9999;
  g.setAttribute('position',new THREE.BufferAttribute(PP,3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('color',new THREE.BufferAttribute(PC,3).setUsage(THREE.DynamicDrawUsage));
  SPARK=new THREE.Points(g,new THREE.PointsMaterial({size:.22,map:radial('rgba(255,255,255,1)','rgba(255,255,255,0)'),vertexColors:true,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));SPARK.frustumCulled=false;scene.add(SPARK)}
-function burst(p,n,c1,c2,sp){for(let j=0;j<n;j++){const i=pIdx;pIdx=(pIdx+1)%NP;const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),v=sp*(.3+Math.random());
+function burst(p,n,c1,c2,sp){if(n>=40)fx(p,sp*.85);for(let j=0;j<n;j++){const i=pIdx;pIdx=(pIdx+1)%NP;const a=Math.random()*6.283,b=Math.acos(2*Math.random()-1),v=sp*(.3+Math.random());
  PP[i*3]=p.x;PP[i*3+1]=p.y;PP[i*3+2]=p.z;PV[i*3]=Math.sin(b)*Math.cos(a)*v;PV[i*3+1]=Math.sin(b)*Math.sin(a)*v;PV[i*3+2]=Math.cos(b)*v;PL[i]=.6+Math.random()*.7;const c=Math.random()<.6?c1:c2;PC.set([c.r,c.g,c.b],i*3)}}
 /* estrellas con estela (warp) */
 const NS=LOW?520:1100;let SA,SB;
@@ -1040,16 +1079,39 @@ function artifact(kind){const g=new THREE.Group();const o=new THREE.MeshStandard
  const h=new THREE.Sprite(new THREE.SpriteMaterial({map:radial('rgba(254,127,45,.55)','rgba(254,127,45,0)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));h.scale.setScalar(4.5);g.add(h);g.scale.setScalar(0);return g}
 const ART={2:'tek',3:'fa',4:'cabal',5:'harm',6:'lexa',7:'proy'};
 /* romper a mano: mantener presionado */
+/* ---------- explosiones volumétricas ---------- */
+const FX=[];let FXL=null,FXF=null;
+function fxMat(kind){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:kind==2,blending:kind==1?THREE.NormalBlending:THREE.AdditiveBlending,
+ uniforms:{age:{value:0},seed:{value:0},kind:{value:kind}},
+ vertexShader:`varying vec2 vU;void main(){vU=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:NOISE+`uniform float age,seed,kind;varying vec2 vU;
+ void main(){float r=length(vU);if(r>1.)discard;
+  if(kind>1.5){float w=smoothstep(.0,.06,r-(.15+.85*age))*0.+0.;float ring=.15+.83*sqrt(age);float d=abs(r-ring);float n=snoise(vec3(vU*5.,seed+age))*.5+.5;float a=smoothstep(.025+.04*age,0.,d+(n-.5)*.03)*(1.-age)*(1.-age)*.55;gl_FragColor=vec4(vec3(1.,.8,.6)*a*(.5+n),1.);return;}
+  float g=1.-pow(1.-age,3.);float rad=.38+.55*g;
+  float n=fbm(vec3(vU*2.3,seed+age*1.2))*.5+fbm(vec3(vU*5.5+seed,age*2.))*.25;
+  float d=r/rad-n*.55;
+  if(kind>.5){ /* humo */
+   float a=smoothstep(1.,.35,d)*smoothstep(0.,.25,age)*(1.-smoothstep(.5,1.,age))*.85;vec3 c=mix(vec3(.05,.045,.04),vec3(.16,.13,.11),n+.3);gl_FragColor=vec4(c,a);return;}
+  float heat=clamp((1.-d)*1.6-age*1.25,0.,1.);float a=smoothstep(1.,.45,d)*(1.-smoothstep(.55,1.,age));
+  vec3 c=mix(vec3(.35,.04,.0),vec3(1.,.36,.04),smoothstep(.0,.35,heat));c=mix(c,vec3(1.,.78,.35),smoothstep(.35,.7,heat));c=mix(c,vec3(1.,.97,.9),smoothstep(.75,1.,heat));
+  gl_FragColor=vec4(c*a*(1.4+heat*1.6),1.);}`})}
+function fx(pos,size){if(!ok3d)return;if(!FXL){FXL=new THREE.PointLight(0xffa060,0,60,1.6);scene.add(FXL);FXF=new THREE.Sprite(new THREE.SpriteMaterial({map:radial('rgba(255,250,235,1)','rgba(255,170,90,0)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));FXF.renderOrder=24;scene.add(FXF)}
+ const geo=new THREE.PlaneGeometry(1,1);const L=[[1,1.4,3.],[0,1,1.7],[0,.65,1.2],[2,2.2,.9]];
+ L.forEach(([k,s,dur],j)=>{let o=FX.find(f=>!f.on&&f.k==k);if(!o){o={m:new THREE.Mesh(geo,fxMat(k)),k};o.m.frustumCulled=false;o.m.renderOrder=k==1?21:22;scene.add(o.m);FX.push(o)}
+  o.on=1;o.t=0;o.dur=dur*(.85+Math.random()*.3);o.s=size*s*(j==2?.8:1);o.m.visible=true;o.m.position.copy(pos);if(j==2)o.m.position.add(new THREE.Vector3((Math.random()-.5)*size*.4,(Math.random()-.5)*size*.4,0));o.m.material.uniforms.seed.value=Math.random()*50;o.m.rotation.z=Math.random()*6.28});
+ FXL.position.copy(pos);FXL.intensity=LOW?6:10;FXF.position.copy(pos);FXF.scale.setScalar(size*3.2);FXF.material.opacity=1;FXF.userData.t=0}
+function updFX(dt){for(const o of FX){if(!o.on)continue;o.t+=dt/o.dur;if(o.t>=1){o.on=0;o.m.visible=false;continue}o.m.material.uniforms.age.value=o.t;o.m.quaternion.copy(cam.quaternion);const sc=o.s*(o.k==2?1:(.55+.45*Math.min(1,o.t*3)));o.m.scale.set(sc,sc,1)}
+ if(FXL){FXL.intensity*=Math.exp(-dt*5);FXF.material.opacity=Math.max(0,FXF.material.opacity-dt*4.5);FXF.visible=FXF.material.opacity>0}}
 const HOLD={P:null,c:0,on:false,x:0,y:0,t0:0};let SLOWT=0;
 function breakNow(P){if(P.manual)return;P.manual=1;P.mp=Math.max(P.mp||0,P.lastP||0)}
 function bigHit(P,wp){const D=P.D;burst(wp,LOW?80:180,new THREE.Color(D.c1),new THREE.Color(D.c2),11);sfx.boom();if(A.c)tone(55,now(),1.2,'sine',.35,A.fx,.004,30);SHK=Math.max(SHK,.5);SLOWT=1.1;try{navigator.vibrate&&navigator.vibrate([25,40,90])}catch(x){}}
-function holdTarget(){for(const P of PIECES){const lp=PR-P.i;if(P.g.visible&&!P.fired&&lp>-.45&&lp<.1)return P}return null}
+function holdTarget(){for(const P of PIECES){const lp=PR-P.i;if(P.g.visible&&!P.fired&&lp>-.6&&lp<.1)return P}return null}
 function holdUI(){const h=$('#hold');const P=holdTarget();h.classList.toggle('on',!!P&&!document.body.classList.contains('deto')&&!document.body.classList.contains('mo'));h.style.setProperty('--c',HOLD.c)}
-$('#c').addEventListener('pointerdown',e=>{const P=holdTarget();if(!P)return;HOLD.P=P;HOLD.on=true;HOLD.c=0;HOLD.x=e.clientX;HOLD.y=e.clientY;HOLD.t0=performance.now();HOLD.fired=0});
+$('#c').addEventListener('pointerdown',e=>{const P=holdTarget();HOLD.P=P;HOLD.on=true;HOLD.c=0;HOLD.x=e.clientX;HOLD.y=e.clientY;HOLD.t0=performance.now();HOLD.fired=0});
 addEventListener('pointermove',e=>{if(HOLD.on&&Math.hypot(e.clientX-HOLD.x,e.clientY-HOLD.y)>14){HOLD.on=false}},{passive:true});
 addEventListener('pointerup',()=>{HOLD.on=false});addEventListener('pointercancel',()=>{HOLD.on=false});
 $('#c').addEventListener('contextmenu',e=>{if(HOLD.P)e.preventDefault()});
-function stepHold(dt){if(HOLD.on&&HOLD.P&&!HOLD.P.fired){const held=(performance.now()-HOLD.t0)/1000;if(held>.18){HOLD.c=Math.min(1,(held-.18)/1.05);if(A.c&&A.on&&Math.random()<.25)tone(120+HOLD.c*500,now(),.08,'sawtooth',.02,A.fx,.004);if(HOLD.c>=1){HOLD.on=false;HOLD.suppress=performance.now();breakNow(HOLD.P)}}}else HOLD.c=Math.max(0,HOLD.c-dt*2.5);
+function stepHold(dt){if(HOLD.on&&!HOLD.P){HOLD.P=holdTarget();if(HOLD.P)HOLD.t0=performance.now()}if(HOLD.on&&HOLD.P&&!HOLD.P.fired){const held=(performance.now()-HOLD.t0)/1000;if(held>.18){HOLD.c=Math.min(1,(held-.18)/1.05);if(A.c&&A.on&&Math.random()<.25)tone(120+HOLD.c*500,now(),.08,'sawtooth',.02,A.fx,.004);if(HOLD.c>=1){HOLD.on=false;HOLD.suppress=performance.now();breakNow(HOLD.P)}}}else HOLD.c=Math.max(0,HOLD.c-dt*2.5);
  PIECES.forEach(P=>{const k=P===HOLD.P?HOLD.c:0;P.w.material.uniforms.charge.value=k;P.w.position.set((Math.random()-.5)*k*.12,(Math.random()-.5)*k*.12,0)});holdUI()}
 function makePieces(){const det=LOW?7:11;const geo=shardGeo(det);
  WDEF.forEach(D=>{const g=new THREE.Group();scene.add(g);const w=new THREE.Mesh(geo,worldMat(D.mode));w.scale.setScalar(D.r);w.frustumCulled=false;g.add(w);
@@ -1079,15 +1141,19 @@ function pickPiece(cx,cy){const m=new THREE.Vector2(cx/innerWidth*2-1,-(cy/inner
  for(const P of PIECES){if(!P.g.visible||P.w.material.uniforms.p.value>.3)continue;const wp=P.g.getWorldPosition(new THREE.Vector3());const r=P.D.r*P.g.scale.x;if(rc.ray.distanceSqToPoint(wp)<r*r)return P.i}return -1}
 
 /* ---------- tamaño ---------- */
-function size(){const w=innerWidth,h=innerHeight;measure();if(!ok3d)return;R.setSize(w,h,false);if(COMP){COMP.setSize(w,h)}cam.aspect=w/h;cam.fov=w<h?68:55;cam.updateProjectionMatrix();layout();if(PIECES.length)placePieces()}
+function size(){const w=innerWidth,h=innerHeight;measure();if(!ok3d)return;R.setSize(w,h,false);if(COMP){COMP.setSize(w,h)}cam.aspect=w/h;cam.fov=FOV0=w<h?68:55;cam.updateProjectionMatrix();layout();if(PIECES.length)placePieces()}
 /* ---------- bucle ---------- */
 const clk=ok3d?new THREE.Clock():null;let SHK=0,ROLL=0,PR=0,PVel=0,lastP=0,curSec=-1;const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(),_s=new THREE.Vector3();
 const QA={lvl:0,acc:0,n:0,bad:0,t0:0};
 function quality(rdt){if(performance.now()/1000<INTRO+3||document.hidden)return;QA.acc+=rdt;QA.n++;if(QA.n<90)return;const avg=QA.acc/QA.n;QA.acc=0;QA.n=0;
  if(avg>1/40){QA.bad++}else QA.bad=Math.max(0,QA.bad-1);if(QA.bad>=2&&QA.lvl<3){QA.bad=0;QA.lvl++;
   if(QA.lvl==1&&COMP){COMP=null}else if(QA.lvl<=2){R.setPixelRatio(Math.max(.85,R.getPixelRatio()*.75));size()}else{stars.visible=false;neb.forEach(n=>n.visible=false)}}}
+let DIVE=null,FOV0=55;
+function stepDive(){if(!DIVE){if(cam.fov!==FOV0){cam.fov=FOV0;cam.updateProjectionMatrix()}return}const k=Math.min(1,(performance.now()-DIVE.t0)/(DIVE.dir>0?850:700));let e=DIVE.dir>0?k*k*(3-2*k):1-k*k*(3-2*k);
+ if(DIVE.P){const tp=DIVE.P.g.getWorldPosition(new THREE.Vector3());cam.position.lerp(tp,e*.72);const q=cam.quaternion.clone();cam.lookAt(tp);cam.quaternion.slerp(q,1-e)}
+ cam.fov=FOV0-22*e;cam.updateProjectionMatrix();if(DIVE.dir<0&&k>=1)DIVE=null;else if(DIVE.dir>0&&k>=1)DIVE.done=1}
 let dtS=0;function loop(){const raw=clk.getDelta(),dt=Math.min(raw,.05),t=clk.elapsedTime;dtS=dt*(SLOWT>0?.3:1);VS.step(dt);
- const cov=document.body.classList.contains('qvo')||(document.body.classList.contains('deto')&&$('#det').classList.contains('case'))||document.body.classList.contains('mo');
+ const cov=document.body.classList.contains('qvo')||(document.body.classList.contains('deto')&&$('#det').classList.contains('case')&&(!DIVE||DIVE.done))||document.body.classList.contains('mo');
  if(cov||document.hidden){requestAnimationFrame(loop);return}quality(raw);const TS=SLOWT>0?.3:1;if(SLOWT>0)SLOWT-=raw;
  const tp=scrollPos();const k=1-Math.exp(-dt*(RM?30:3.2));const np=PR+(tp-PR)*k;PVel=(np-PR)/Math.max(dt,1e-3);PR=np;
  const camZ=-PR*SPC;const seg=Math.floor(PR),fr=PR-seg,sw=Math.sin(Math.PI*fr),dw=Math.cos(Math.PI*fr)*Math.PI;
@@ -1096,7 +1162,7 @@ let dtS=0;function loop(){const raw=clk.getDelta(),dt=Math.min(raw,.05),t=clk.el
  if(RM)SHK=0;SHK*=Math.exp(-dt*7);const shx=(Math.random()-.5)*SHK,shy=(Math.random()-.5)*SHK;
  cam.position.set(cx+Math.sin(t*.3)*.25+PT.x*.6+shx,cy+Math.cos(t*.4)*.18+PT.y*.25+shy,camZ);updThread(camZ,t);
  ROLL+=((-dcx*.022)+Math.sin(t*.25)*.02-ROLL)*(1-Math.exp(-dt*3));
- cam.rotation.set(PT.y*.04-cy*.012,-PT.x*.06-cx*.018+(SLOWT>0?Math.sin((1.1-SLOWT)/1.1*Math.PI)*.07:0),ROLL);
+ cam.rotation.set(PT.y*.04-cy*.012,-PT.x*.06-cx*.018+(SLOWT>0?Math.sin((1.1-SLOWT)/1.1*Math.PI)*.07:0),ROLL);stepDive();updFX(dtS);
  /* sección actual */
  const cs=Math.round(PR);if(cs!=curSec){curSec=cs;[...$('#mlist').children].forEach((b,i)=>b.classList.toggle('on',i==cs))}
  $('#prog').style.width=(PR/(SEC.length-1)*100)+'%';
