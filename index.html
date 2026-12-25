@@ -429,6 +429,10 @@ body.qvo #cvq{visibility:hidden}
 #ld.gt>*{position:relative}
 #ld.gt .gate{position:relative}
 body.loading .top{opacity:0;pointer-events:none}
+/* Mientras está la pantalla de entrada no se puede desplazar ni se ve el contenido de atrás */
+html:has(body.loading){overflow:hidden}
+body.loading{overflow:hidden;touch-action:none;overscroll-behavior:none}
+body.loading #flow{visibility:hidden}
 
 /* ===== vista rápida ===== */
 #qv{position:fixed;inset:0;z-index:8;background:#f4f5f7;color:#0b1419;overflow-y:auto;-webkit-overflow-scrolling:touch;font:400 17px/1.5 "Sym","Montserrat",sans-serif;user-select:text;-webkit-user-select:text}
@@ -769,6 +773,11 @@ const VS={y:0,t:0,set:-1,on:false,
  step(dt){if(!this.on)return;if(Math.abs(scrollY-this.set)>2&&this.set>=0){this.y=this.t=scrollY}
   const d=this.t-this.y;this.y=Math.abs(d)<.4?this.t:this.y+d*(1-Math.exp(-dt*7.5));const r=Math.round(this.y);if(r!==Math.round(scrollY))scrollTo(0,r);this.set=r}};
 /* Escritorio: rueda con inercia suave (sin límite). Táctil: scroll nativo del sistema. */
+/* Bloqueo del scroll mientras se elige con o sin sonido */
+{const lk=()=>document.body.classList.contains('loading');const stop=e=>{if(lk()&&e.cancelable)e.preventDefault()};
+ addEventListener('wheel',stop,{passive:false});addEventListener('touchmove',stop,{passive:false});
+ addEventListener('keydown',e=>{if(lk()&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!(e.target.closest&&e.target.closest('button')))e.preventDefault()});
+ addEventListener('scroll',()=>{if(lk()&&scrollY)scrollTo(0,0)})}
 function vsInit(){if(isTouch)return;VS.on=true;VS.y=VS.t=VS.set=scrollY;const skip=e=>document.body.classList.contains('qvo')||document.body.classList.contains('deto')||document.body.classList.contains('loading')||(e.target.closest&&e.target.closest('#qv,#det'));
  addEventListener('wheel',e=>{if(skip(e)||e.ctrlKey)return;e.preventDefault();VS.push(e.deltaY*(e.deltaMode==1?16:e.deltaMode==2?innerHeight:1))},{passive:false});
  addEventListener('keydown',e=>{if(skip(e)||(e.target.closest&&e.target.closest('input,textarea')))return;const h=innerHeight;let d=0;
