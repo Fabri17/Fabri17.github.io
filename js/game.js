@@ -115,7 +115,7 @@ export function mountBowling(root, { sfx = null, haptic = () => {} } = {}) {
   // ---------- Física sencilla: círculos que chocan ----------
   function collide(a, b) {
     const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy), min = a.r + b.r;
-    if (d === 0 || d >= min) return;
+    if (d === 0 || d >= min) return 0;
     const nx = dx / d, ny = dy / d, over = min - d, im = 1 / a.m + 1 / b.m;
     a.x -= nx * over * (1 / a.m) / im; a.y -= ny * over * (1 / a.m) / im;
     b.x += nx * over * (1 / b.m) / im; b.y += ny * over * (1 / b.m) / im;
@@ -129,7 +129,7 @@ export function mountBowling(root, { sfx = null, haptic = () => {} } = {}) {
     return j;
   }
   function hit(j, byBall) {
-    if (j < 15) return;
+    if (!(j >= 15)) return;
     sfx?.hit(j / 300);
     if (byBall && !firstHit) { firstHit = true; haptic('heavy'); shake(); }
   }

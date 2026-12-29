@@ -403,8 +403,8 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   const plaster = noiseTex(512, { seed: 8, octaves: [8, 32, 128, 512], weights: [0.35, 0.3, 0.2, 0.15], repeat: [1, 1] });
   const felt = noiseTex(256, { seed: 12, octaves: [64, 256], weights: [0.5, 0.5], repeat: [4, 2] });
   const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, metalness: 0, envMapIntensity: 0.25, ...extra });
-  const beige = std('#CDBF9F', { roughness: 0.5, bumpMap: grain, bumpScale: 0.4, roughnessMap: grain });
-  const beigeDark = std('#B9AB8C', { roughness: 0.55, bumpMap: grain, bumpScale: 0.4 });
+  const beige = std('#C2B48F', { roughness: 0.55, bumpMap: grain, bumpScale: 0.4, roughnessMap: grain });
+  const beigeDark = std('#AD9F7F', { roughness: 0.55, bumpMap: grain, bumpScale: 0.4 });
 
   const pickables = [];
   const mark = (obj, key, label) => {
@@ -493,102 +493,150 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   scene.add(mat);
 
   // ---------- La computadora: una compacta de los 80, todo en uno ----------
+  // Cuerpo: perfil lateral (frente recto, espalda inclinada) extruido a lo ancho, con bordes redondeados
   const PC = V(0, Y, -0.25);
-  const SC = { y: 0.3, z: 0.205, w: 0.27, h: 0.2 };   // centro y tamaño de la pantalla, relativo a la computadora
+  const FRONT = 0.226;                                   // cara frontal del marco
+  const SC = { y: 0.305, z: 0.194, w: 0.232, h: 0.174 }; // pantalla, relativa a la computadora
   const pc = new THREE.Group();
-  const body = new THREE.Mesh(new RoundedBoxGeometry(0.4, 0.46, 0.4, 5, 0.03), beige);
-  body.position.set(0, 0.242, 0);
-  const back = new THREE.Mesh(new RoundedBoxGeometry(0.34, 0.37, 0.16, 4, 0.03), beige);
-  back.position.set(0, 0.215, -0.24);
-  // rejillas de ventilación arriba
-  const ventM = std('#2A2620', { roughness: 0.9 });
-  for (let i = 0; i < 9; i++) { const v = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.004, 0.006), ventM); v.position.set(0, 0.472, -0.12 + i * 0.016); pc.add(v); }
-  // marco hundido alrededor de la pantalla
-  const ringShape = roundRect(0.34, 0.27, 0.022);
-  ringShape.holes.push(roundRect(0.302, 0.232, 0.016));
-  const ring = new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape, { depth: 0.006, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 3, curveSegments: 8 }), beigeDark);
-  ring.position.set(0, SC.y, 0.196);
-  const glassBorder = new THREE.Mesh(new THREE.ShapeGeometry(roundRect(0.302, 0.232, 0.016), 8), std('#161714', { roughness: 0.35, envMapIntensity: 0.6 }));
-  glassBorder.position.set(0, SC.y, 0.2015);
+  const BW = 0.34;
+  const pcProf = new THREE.Shape();
+  pcProf.moveTo(0.17, 0.0);
+  pcProf.lineTo(0.17, 0.43); pcProf.quadraticCurveTo(0.17, 0.455, 0.145, 0.455);
+  pcProf.lineTo(-0.13, 0.448); pcProf.quadraticCurveTo(-0.16, 0.447, -0.165, 0.42);
+  pcProf.lineTo(-0.235, 0.07); pcProf.quadraticCurveTo(-0.24, 0.0, -0.2, 0.0);
+  pcProf.closePath();
+  const bodyGeo = new THREE.ExtrudeGeometry(pcProf, { depth: BW, bevelEnabled: true, bevelThickness: 0.014, bevelSize: 0.012, bevelSegments: 5, curveSegments: 10 });
+  bodyGeo.rotateY(-Math.PI / 2); bodyGeo.translate(BW / 2, 0.012, 0);
+  const body = new THREE.Mesh(bodyGeo, beige);
+
+  // Marco frontal con la pantalla hundida (paredes inclinadas, como las compactas de la época)
+  const RIM = { w: 0.29, h: 0.228, r: 0.02 }, IN = { w: 0.25, h: 0.19, r: 0.012 };
+  const RIM_Y = SC.y;
+  const panelShape = roundRect(BW + 0.006, 0.452, 0.03);
+  const holeShape = roundRect(RIM.w + 0.02, RIM.h + 0.02, RIM.r + 0.008);
+  const screenHole = new THREE.Path(holeShape.getPoints(12).map((p) => new THREE.Vector2(p.x, p.y + (RIM_Y - 0.238))));
+  panelShape.holes.push(screenHole);
+  const panelGeo = new THREE.ExtrudeGeometry(panelShape, { depth: 0.026, bevelEnabled: true, bevelThickness: 0.01, bevelSize: 0.01, bevelSegments: 4, curveSegments: 10 });
+  const panel = new THREE.Mesh(panelGeo, beige);
+  panel.position.set(0, 0.238, FRONT - 0.036);
+  // túnel entre el borde del marco y el vidrio
+  function loft(a, za, b, zb, yOff) {
+    const pa = roundRect(a.w, a.h, a.r).getSpacedPoints(160), pb = roundRect(b.w, b.h, b.r).getSpacedPoints(160);
+    const pos = [], idx = [];
+    for (let i = 0; i < pa.length; i++) { pos.push(pa[i].x, pa[i].y + yOff, za, pb[i].x, pb[i].y + yOff, zb); }
+    for (let i = 0; i < pa.length - 1; i++) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+  const tunnel = new THREE.Mesh(loft(RIM, FRONT - 0.004, IN, SC.z - 0.004, RIM_Y), std('#A89B7C', { roughness: 0.6, side: THREE.DoubleSide, bumpMap: grain, bumpScale: 0.3 }));
+  const crtBorder = new THREE.Mesh(new THREE.ShapeGeometry(roundRect(IN.w, IN.h, IN.r), 8), std('#141513', { roughness: 0.3, envMapIntensity: 0.5 }));
+  crtBorder.position.set(0, SC.y, SC.z - 0.004);
   const screenGeo = new THREE.PlaneGeometry(SC.w, SC.h, 20, 16);
   const sp = screenGeo.attributes.position;
-  for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), y = sp.getY(i); sp.setZ(i, 0.004 - (x * x + y * y) * 0.09); }
+  for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), y = sp.getY(i); sp.setZ(i, 0.004 - (x * x + y * y) * 0.1); }
   screenGeo.computeVertexNormals();
   const screenM = new THREE.MeshBasicMaterial({ map: macScreen(), toneMapped: false });
-  screenM.color.setScalar(0.92);
+  screenM.color.setScalar(0.9);
   const screen = new THREE.Mesh(screenGeo, screenM);
   screen.position.set(0, SC.y, SC.z);
-  // vidrio: solo suma reflejos
   const glass = new THREE.Mesh(screenGeo, new THREE.MeshStandardMaterial({ color: '#000000', roughness: 0.3, metalness: 0, envMapIntensity: 0.1, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   glass.position.set(0, SC.y, SC.z + 0.0015);
-  // disquetera, ranura y placa
-  const slot = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.012, 0.01, 2, 0.003), std('#1A1814', { roughness: 0.6 }));
-  slot.position.set(0.07, 0.1, 0.199);
-  const button = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.006, 0.006), beigeDark);
-  button.position.set(0.14, 0.085, 0.2);
-  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.075, 0.02), new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.3, map: canvasTex(256, 68, (g) => {
-    g.fillStyle = '#BEB298'; g.fillRect(0, 0, 256, 68);
-    ['#E8643C', '#D9A441', '#3FA7A0'].forEach((c, i) => { g.fillStyle = c; g.fillRect(14, 14 + i * 14, 40, 10); });
-    g.fillStyle = '#4A4236'; g.font = 'bold 36px "Pixelify Sans", Arial'; g.fillText('Fabri 17', 66, 48);
+
+  // Detalles del frente: disquetera hundida, nombre en relieve, luz de encendido y ranuras de la barbilla
+  const slotBezel = new THREE.Mesh(new RoundedBoxGeometry(0.12, 0.022, 0.006, 2, 0.003), beigeDark);
+  slotBezel.position.set(0.07, 0.085, FRONT + 0.002);
+  const slot = new THREE.Mesh(new RoundedBoxGeometry(0.1, 0.006, 0.006, 2, 0.002), std('#141210', { roughness: 0.7 }));
+  slot.position.set(0.07, 0.087, FRONT + 0.0035);
+  const eject = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.004, 0.004), std('#8E8470'));
+  eject.position.set(0.12, 0.078, FRONT + 0.004);
+  const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.018), new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.6, map: canvasTex(280, 72, (g) => {
+    g.clearRect(0, 0, 280, 72);
+    g.font = '600 40px "Pixelify Sans", Arial'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillText('Fabri 17', 3, 39);      // luz del relieve
+    g.fillStyle = '#8A7F69'; g.fillText('Fabri 17', 2, 37);
   }) }));
-  plate.position.set(-0.12, 0.095, 0.2005);
-  const groove = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.004, 0.004), std('#8E8470'));
-  groove.position.set(0, 0.04, 0.2);
-  const led = new THREE.Mesh(new THREE.SphereGeometry(0.004, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color('#7CFFB2').multiplyScalar(3), toneMapped: false }));
-  led.position.set(0.165, 0.085, 0.2);
-  pc.add(body, back, ring, glassBorder, screen, glass, slot, button, plate, groove, led);
-  [[-0.16, 0.16], [0.16, 0.16], [-0.16, -0.16], [0.16, -0.16]].forEach(([x, z]) => { const f = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.012, 0.04), std('#3A342C')); f.position.set(x, 0.006, z); pc.add(f); });
-  const note = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.07), std('#ffffff', { map: noteTex(['Disponible', 'ahora']), roughness: 0.9 }));
-  note.position.set(0.17, 0.42, 0.212); note.rotation.z = -0.14;
+  badge.position.set(-0.115, 0.083, FRONT + 0.0015);
+  const led = new THREE.Mesh(new THREE.CircleGeometry(0.0035, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color('#7CFFB2').multiplyScalar(3), toneMapped: false }));
+  led.position.set(0.14, 0.084, FRONT + 0.0015);
+  const grooveM = std('#7E7462', { roughness: 0.8 });
+  for (let i = 0; i < 3; i++) { const g2 = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.0025, 0.003), grooveM); g2.position.set(0, 0.035 + i * 0.01, FRONT + 0.001); pc.add(g2); }
+  // asa hundida arriba y rejillas en la espalda inclinada
+  const darkM = std('#2A2620', { roughness: 0.9 });
+  const grip = new THREE.Mesh(new RoundedBoxGeometry(0.16, 0.006, 0.03, 2, 0.003), darkM);
+  grip.position.set(0, 0.466, -0.09); pc.add(grip);
+  const backDir = Math.atan2(0.235 - 0.165, 0.42 - 0.07);
+  for (let i = 0; i < 10; i++) {
+    const v = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.003, 0.012), darkM);
+    const t = 0.25 + i * 0.05;
+    v.position.set(0, 0.42 - t * 0.35 + 0.012, -0.165 - t * 0.07 - 0.012);
+    v.rotation.x = -backDir; pc.add(v);
+  }
+  pc.add(body, panel, tunnel, crtBorder, screen, glass, slotBezel, slot, eject, badge, led);
+  const note = new THREE.Mesh(new THREE.PlaneGeometry(0.065, 0.065), std('#ffffff', { map: noteTex(['Disponible', 'ahora']), roughness: 0.9 }));
+  note.position.set(0.15, 0.415, FRONT + 0.003); note.rotation.z = -0.14;
   pc.add(note);
   pc.position.copy(PC);
   scene.add(mark(shadowy(pc), 'computer', 'La computadora: mi trabajo'));
-  glass.castShadow = false; screen.castShadow = false;
-  const glow = new THREE.PointLight('#CFE0FF', 0.35, 1.1, 2);
-  glow.position.set(0, Y + SC.y, PC.z + 0.38);
+  glass.castShadow = false; screen.castShadow = false; badge.castShadow = false; tunnel.castShadow = false;
+  const glow = new THREE.PointLight('#CFE0FF', 0.18, 0.7, 2);
+  glow.position.set(0, Y + 0.09, PC.z + 0.42);   // bajo la pantalla: ilumina el teclado sin reflejarse en el vidrio
   scene.add(glow);
 
-  // Teclado con letras
+  // Teclado: cuña más alta atrás, teclas esculpidas con letras, modificadores en beige más oscuro
   const kb = new THREE.Group();
-  kb.add(new THREE.Mesh(new RoundedBoxGeometry(0.44, 0.026, 0.16, 3, 0.008), beige));
-  const keyGeo = new THREE.BoxGeometry(0.027, 0.012, 0.026);
-  const keyMat = std('#ffffff', { map: keyAtlas(), roughness: 0.45 });
+  const kprof = new THREE.Shape();
+  kprof.moveTo(0.08, 0); kprof.lineTo(0.08, 0.012); kprof.lineTo(-0.075, 0.026); kprof.lineTo(-0.08, 0); kprof.closePath();
+  const KW = 0.43;
+  const kbGeo = new THREE.ExtrudeGeometry(kprof, { depth: KW, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.005, bevelSegments: 3 });
+  kbGeo.rotateY(-Math.PI / 2); kbGeo.translate(KW / 2, 0.005, 0);
+  kb.add(new THREE.Mesh(kbGeo, beige));
+  const keyGeo = new THREE.BoxGeometry(0.026, 0.011, 0.025);
+  const kp = keyGeo.attributes.position;
+  for (let i = 0; i < kp.count; i++) if (kp.getY(i) > 0) { kp.setX(i, kp.getX(i) * 0.8); kp.setZ(i, kp.getZ(i) * 0.8); }
+  keyGeo.computeVertexNormals();
+  const keyMat = std('#ffffff', { map: keyAtlas(), roughness: 0.5, bumpMap: grain, bumpScale: 0.15 });
+  const topAt = (z) => 0.017 + (0.031 - 0.017) * ((0.08 - z) / 0.16);
   const layout = [];
-  KEY_ROWS.forEach((row, r) => row.split('').forEach((ch, c) => layout.push({ x: -0.185 + c * 0.031 + r * 0.008, z: -0.055 + r * 0.03, cell: layout.length })));
-  layout.push({ x: 0.0, z: 0.065, sx: 6.5, cell: 63 });            // barra espaciadora
-  layout.push({ x: 0.19, z: -0.025, sx: 1.5, cell: 63 }, { x: -0.2, z: 0.035, sx: 1.7, cell: 63 });
+  KEY_ROWS.forEach((row, r) => row.split('').forEach((ch, c) => layout.push({ x: -0.18 + c * 0.03 + r * 0.008, z: -0.05 + r * 0.029, cell: layout.length })));
+  layout.push({ x: 0.0, z: 0.067, sx: 6.6, cell: 63, mod: true });
+  layout.push({ x: 0.19, z: -0.021, sx: 1.6, cell: 63, mod: true }, { x: -0.198, z: 0.037, sx: 1.8, cell: 63, mod: true }, { x: 0.172, z: 0.037, sx: 1.8, cell: 63, mod: true }, { x: -0.2, z: -0.05, sx: 1.2, cell: 63, mod: true });
   const keys = new THREE.InstancedMesh(keyGeo, keyMat, layout.length);
   const cells = new Float32Array(layout.length * 2);
-  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromAxisAngle(V(1, 0, 0), 0.087);
+  const modC = new THREE.Color('#C9BFA8'), keyC = new THREE.Color('#FFFFFF');
   layout.forEach((k, i) => {
-    m4.compose(V(k.x, 0.018, k.z), q, V(k.sx || 1, 1, 1));
+    m4.compose(V(k.x, topAt(k.z) + 0.004, k.z), q, V(k.sx || 1, 1, 1));
     keys.setMatrixAt(i, m4);
+    keys.setColorAt(i, k.mod ? modC : keyC);
     cells[i * 2] = (k.cell % 8) / 8; cells[i * 2 + 1] = 1 - (Math.floor(k.cell / 8) + 1) / 8;
   });
   keyGeo.setAttribute('aCell', new THREE.InstancedBufferAttribute(cells, 2));
-  keyMat.onBeforeCompile = (s) => {
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aCell;')
+  keyMat.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 aCell;')
       .replace('#include <uv_vertex>', '#include <uv_vertex>\n vMapUv = vMapUv * 0.125 + aCell;');
   };
   kb.add(keys);
-  kb.position.set(0, Y + 0.017, 0.18);
-  kb.rotation.x = 0.05;
+  kb.position.set(0, Y, 0.19);
   scene.add(mark(shadowy(kb), 'computer', 'La computadora: mi trabajo'));
 
-  // Ratón de un botón, con cables
+  // Ratón rectangular de un botón
   const mouse = new THREE.Group();
-  mouse.add(new THREE.Mesh(new RoundedBoxGeometry(0.055, 0.024, 0.088, 4, 0.01), beige));
-  const mb = new THREE.Mesh(new RoundedBoxGeometry(0.048, 0.004, 0.03, 2, 0.002), beigeDark);
-  mb.position.set(0, 0.012, 0.022); mouse.add(mb);
-  mouse.position.set(0.36, Y + 0.016, 0.22); mouse.rotation.y = -0.12;
+  const mprof = roundRect(0.058, 0.09, 0.012);
+  const mGeo = new THREE.ExtrudeGeometry(mprof, { depth: 0.014, bevelEnabled: true, bevelThickness: 0.007, bevelSize: 0.005, bevelSegments: 4 });
+  mGeo.rotateX(-Math.PI / 2); mGeo.translate(0, 0.007, 0);
+  mouse.add(new THREE.Mesh(mGeo, beige));
+  const mb = new THREE.Mesh(new RoundedBoxGeometry(0.05, 0.003, 0.03, 2, 0.0015), beigeDark);
+  mb.position.set(0, 0.0285, -0.024); mouse.add(mb);
+  mouse.position.set(0.36, Y, 0.22); mouse.rotation.y = -0.12;
   scene.add(shadowy(mouse));
   const cableM = std('#CFC4AB', { roughness: 0.6 });
   const cable = (pts) => {
     const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), 48, 0.0032, 6), cableM);
     m.castShadow = true; m.receiveShadow = true; scene.add(m);
   };
-  cable([[0.355, Y + 0.012, 0.175], [0.34, Y + 0.008, 0.08], [0.28, Y + 0.005, 0.0], [0.2, Y + 0.006, -0.04], [0.15, Y + 0.03, -0.05]]);
-  cable([[0.0, Y + 0.012, 0.1], [-0.02, Y + 0.005, 0.04], [-0.07, Y + 0.005, 0.0], [-0.1, Y + 0.006, -0.03], [-0.12, Y + 0.03, -0.05]]);
+  cable([[0.355, Y + 0.012, 0.172], [0.34, Y + 0.006, 0.08], [0.28, Y + 0.004, 0.0], [0.2, Y + 0.004, -0.03], [0.15, Y + 0.02, -0.03]]);
+  cable([[0.0, Y + 0.02, 0.11], [-0.02, Y + 0.005, 0.05], [-0.07, Y + 0.004, 0.0], [-0.1, Y + 0.004, -0.025], [-0.12, Y + 0.02, -0.03]]);
 
   // Taza de café salvadoreño con vapor
   const mug = new THREE.Group();
@@ -866,7 +914,7 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
       beam.material.uniforms.uTime.value = t;
       sheetM.uniforms.uTime.value = t;
       dustM.uniforms.uTime.value = t;
-      glow.intensity = 0.35 + Math.sin(t * 9) * 0.015;
+      glow.intensity = 0.18 + Math.sin(t * 9) * 0.01;
     }
     finish.uniforms.uTime.value = t;
     composer.render(dt);

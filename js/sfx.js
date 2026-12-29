@@ -33,7 +33,9 @@ const unlock = () => { unlocked = true; ensure(); removeEventListener('pointerdo
 addEventListener('pointerdown', unlock, true);
 addEventListener('keydown', unlock, true);
 
-function tone({ f = 440, to = null, type = 'square', dur = 0.06, vol = 0.08, at = 0, attack = 0.003, release = null }) {
+function tone(o) { try { toneRaw(o); } catch { /* un sonido nunca debe romper la página */ } }
+function noise(o) { try { noiseRaw(o); } catch { /* igual */ } }
+function toneRaw({ f = 440, to = null, type = 'square', dur = 0.06, vol = 0.08, at = 0, attack = 0.003, release = null }) {
   const c = ensure(); if (!c) return;
   const t = c.currentTime + at;
   const o = c.createOscillator(), g = c.createGain();
@@ -45,7 +47,7 @@ function tone({ f = 440, to = null, type = 'square', dur = 0.06, vol = 0.08, at 
   o.connect(g).connect(out);
   o.start(t); o.stop(t + (release ?? dur) + 0.05);
 }
-function noise({ dur = 0.05, vol = 0.1, freq = 2000, q = 1, kind = 'bandpass', at = 0 }) {
+function noiseRaw({ dur = 0.05, vol = 0.1, freq = 2000, q = 1, kind = 'bandpass', at = 0 }) {
   const c = ensure(); if (!c) return;
   const t = c.currentTime + at;
   const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
@@ -114,7 +116,7 @@ export const sfx = {
     const now = performance.now();
     if (now - lastHit < 14) return;
     lastHit = now;
-    const v = Math.min(1, strength);
+    const v = Math.min(1, Number.isFinite(strength) ? strength : 0.5);
     noise({ dur: 0.07, vol: 0.12 + v * 0.25, freq: 1600 + Math.random() * 1600, q: 3 });
     tone({ f: 700 + Math.random() * 700, type: 'triangle', dur: 0.06, vol: 0.03 + v * 0.06 });
   },
@@ -135,6 +137,7 @@ const PATTERNS = { light: 8, medium: 16, heavy: 28, success: [12, 40, 18], strik
 export function haptic(kind = 'light') {
   if (!enabled) return;
   const p = PATTERNS[kind] ?? 10;
+  if (!navigator.userActivation?.hasBeenActive && navigator.userActivation) return;   // sin gesto previo, el navegador no deja vibrar
   if (typeof navigator.vibrate === 'function') { try { navigator.vibrate(p); } catch { /* ignorado */ } return; }
   if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.userAgent))) return;
   if (!iosSwitch) {
