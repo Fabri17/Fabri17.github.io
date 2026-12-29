@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fabricio Hernández · Portafolio</title>
+<meta name="description" content="Fabricio Hernández, Tech Lead and Full-Stack Engineer from El Salvador. Interactive scroll-driven 3D portfolio and quick CV view. Flutter, Node.js/TypeScript, Laravel, .NET, AWS, Claude Code.">
+<meta property="og:title" content="Fabricio Hernández · Tech Lead · Portfolio">
+<meta property="og:description" content="Tech Lead and Full-Stack Engineer. Available now · Remote · U.S. time zones. Every problem is a world. A journey through the ones I’ve solved.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:url" content="https://fabri17.github.io/v1/">
+<meta property="og:image" content="https://fabri17.github.io/v1/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#03060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23fe7f2d%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-weight%3D%22700%22%20font-size%3D%2230%22%20fill%3D%22%230c161c%22%3EFH%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://fabri17.github.io/v1/">
+<meta name="robots" content="noindex">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Fabricio Hernández", "jobTitle": "Tech Lead · Full-Stack Engineer", "url": "https://fabri17.github.io/", "image": "https://fabri17.github.io/v1/og.jpg?v=2", "address": {"@type": "PostalAddress", "addressLocality": "San Salvador", "addressCountry": "SV"}, "sameAs": ["https://www.linkedin.com/in/fabricio-hernandez17", "https://github.com/Fabri17"], "knowsAbout": ["Flutter", "Node.js", "TypeScript", "Laravel", ".NET", "AWS", "Claude Code", "Multi-agent AI workflows"], "knowsLanguage": ["es", "en"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Sym";src:local("Helvetica Neue"),local("Helvetica"),local("Arial"),local("Roboto"),local("Segoe UI");unicode-range:U+2B,U+25,U+2212,U+2013,U+00B7}
+:root{--k:#000;--n:#233d4d;--o:#fe7f2d;--m:#eaecf0;--bg:#03060a;--soft:#9fb0bb}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--m);font:400 17px/1.5 "Sym","Montserrat",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.qvo{overflow:hidden}
+a{color:inherit}
+#c{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;touch-action:pan-y;cursor:crosshair}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 55%,transparent 45%,#000a 100%)}
+/* barra superior */
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left));pointer-events:none}
+.top>*{pointer-events:auto}
+.pill{font:500 15px "Sym","Montserrat",sans-serif;min-height:40px;min-width:52px;padding:0 16px;border-radius:20px;border:1px solid #eaecf033;background:#0c161ccc;color:var(--m);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pill:hover{background:#1a2c37}
+.pill.hi{background:var(--o);border-color:var(--o);color:#000}
+.pill:focus-visible,.btn:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+/* barra de progreso inferior (celular) */
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--o);z-index:6;width:0;transform-origin:left}
+/* secciones */
+main#flow{position:relative;z-index:2;pointer-events:none}
+.s{min-height:120vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:88px max(24px,env(safe-area-inset-left)) 48px}
+.s.r .pin{justify-content:flex-end}
+.s.r .card{margin-right:56px}
+.s.c .pin{justify-content:center;text-align:center}
+.card{pointer-events:auto;width:min(480px,100%);background:#070d12d9;border:1px solid #eaecf01f;border-radius:24px;padding:32px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 80px #0008}
+.s.c .card{width:min(640px,100%);background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+@media (max-width:820px){.s{min-height:130vh}.pin{align-items:flex-end;padding:80px 16px 32px}.s.r .pin{justify-content:center}.s.r .card{margin-right:0}.card{padding:24px}}
+.rv>*{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*80ms)}
+.rv.in>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv>*{opacity:1;transform:none;transition:none}}
+.eb{font:500 13px "Sym","Montserrat",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin:0 0 8px}
+.card h2{font:800 32px/1.1 "Unbounded","Sym","Montserrat",sans-serif;margin:0 0 8px}
+.card .sub{font-size:13px;color:var(--soft);margin:0 0 16px}
+.card p{margin:0 0 16px;color:#c9d2d8}
+.mt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.mt div{background:#ffffff08;border:1px solid #eaecf014;border-radius:14px;padding:12px}
+.mt b{display:block;font:800 22px/1.1 "Unbounded","Sym","Montserrat",sans-serif;color:var(--m)}
+.mt span{display:block;font-size:13px;line-height:1.4;color:var(--soft);margin-top:4px}
+.rt{border-top:1px solid #eaecf01a;padding-top:16px;margin-top:16px}
+.rt dl{margin:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 12px;font-size:15px}
+.rt dt{color:var(--soft);font-size:13px;padding-top:2px}
+.rt dd{margin:0;color:#dfe5e9}
+.rt dd.res{color:var(--m);font-weight:500}
+.rt dt.res{color:var(--o)}
+@media (max-width:420px){.rt dl{grid-template-columns:1fr}.rt dt{padding-top:8px}}
+.lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #eaecf040;background:transparent;color:var(--m);font:500 15px "Sym","Montserrat",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#eaecf014}
+.btn.o{background:var(--o);border-color:var(--o);color:#000}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+/* hero */
+.s.hero{min-height:170vh}.hero .pin{align-items:flex-end;padding-bottom:10vh}
+.hero .card{width:min(720px,100%)}
+.hero .role{font:700 22px/1.3 "Sym","Montserrat",sans-serif;color:var(--m);margin:0 0 12px}
+.hero .nw{white-space:nowrap}
+.avl{display:inline-flex;align-items:center;gap:8px;font:500 13px "Sym","Montserrat",sans-serif;color:#d6f5df;margin:0 0 16px;background:#3ddc8414;border:1px solid #3ddc8433;padding:4px 12px;border-radius:14px}
+.avl i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 3px #3ddc8433;flex:none}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;justify-content:center}
+.chips li{font:500 14px "Sym","Montserrat",sans-serif;padding:5px 12px;border-radius:14px;background:#fe7f2d1a;border:1px solid #fe7f2d55;color:#ffd9bd}
+.cta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hint{margin-top:32px;font-size:13px;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint .mouse{width:22px;height:34px;border:2px solid #eaecf066;border-radius:12px;position:relative}
+.hint .mouse:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--o);animation:wh 1.6s infinite}
+@keyframes wh{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+/* stats */
+.st4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:min(880px,100%);pointer-events:auto}
+.st4 div{background:#070d12d9;border:1px solid #eaecf01f;border-radius:20px;padding:24px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.st4 b{display:block;font:800 40px/1 "Unbounded","Sym","Montserrat",sans-serif;color:var(--m);margin-bottom:8px}
+.st4 div>span{font-size:13px;color:var(--soft);line-height:1.4;display:block}
+@media (max-width:820px){.st4{grid-template-columns:repeat(2,minmax(0,1fr))}.st4 b{font-size:32px}}
+/* proyectos,stack,boliche */
+.gl{display:grid;gap:8px;margin:16px 0 0}
+.gl article{background:#ffffff08;border:1px solid #eaecf014;border-radius:16px;padding:16px}
+.gl h3{font:800 20px/1.2 "Unbounded","Sym","Montserrat",sans-serif;margin:0 0 4px}
+.gl p{font-size:15px;margin:0 0 8px}
+.gl .m{font-size:13px;color:var(--soft);margin:0 0 8px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:8px 0 0;padding:0}
+.tg li{font-size:13px;padding:3px 10px;border-radius:12px;background:#eaecf012;color:#dfe5e9}
+.gl .lk{margin-top:8px}
+.gl .lk .btn{min-height:38px;font-size:14px;padding:0 14px}
+.sk{display:grid;gap:12px}
+.sk h3{font:500 13px "Sym","Montserrat",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.cr{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cr li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;align-items:baseline}
+.cr b{font:800 17px "Unbounded","Sym","Montserrat",sans-serif;color:var(--o)}
+.cr span{display:block}
+.cr small{display:block;color:var(--soft);font-size:13px}
+/* final */
+.end .card h2{font-size:clamp(36px,7vw,64px)}
+.end .cta{margin-top:24px}
+.fin{font-size:13px;color:var(--soft);margin-top:32px}
+#toast{position:fixed;left:50%;top:calc(max(12px,env(safe-area-inset-top)) + 64px);transform:translateX(-50%);z-index:7;background:var(--m);color:#000;font-size:14px;font-weight:500;padding:8px 14px;border-radius:18px;opacity:0;pointer-events:none;transition:opacity .4s;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+#toast.on{opacity:1}
+.nogl #c{display:none}
+.card.cmp{width:min(400px,100%);padding:20px 24px;background:#070d12b8}
+.card.cmp h2{font-size:28px}
+.card.cmp .one{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+.card.cmp .mt{margin-bottom:12px}.card.cmp .mt b{font-size:19px}
+.card.cmp .tg{margin:0 0 12px}
+.card.cmp .cr{margin:0 0 12px}
+.btn.more{min-height:40px;font-size:14px;border-color:#fe7f2d88;color:#ffd9bd}
+.btn.more:hover{background:#fe7f2d22}
+.s:has(.cmp) .pin{align-items:flex-end;padding-bottom:10vh}
+@media (max-width:820px){.s:has(.cmp) .pin{padding-bottom:28px}.card.cmp{padding:18px 20px}}
+#det{position:fixed;inset:0;z-index:7;background:#03060ae0;display:flex;justify-content:flex-end;opacity:0;transition:opacity .3s}
+#det.on{opacity:1}
+#det[hidden]{display:none}
+#det .dp{position:relative;width:min(520px,100%);height:100%;background:#070d12;border-left:1px solid #eaecf01f;transform:translateX(40px);transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+#det.on .dp{transform:none}
+#det .dc{overflow-y:auto;padding:64px 28px 40px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#det .x{position:absolute;top:14px;right:14px;z-index:2}
+#det h2{font:800 32px/1.1 "Unbounded","Sym","Montserrat",sans-serif;margin:0 0 8px}
+#det .sub{font-size:13px;color:var(--soft);margin:0 0 16px}
+#det p{color:#c9d2d8}
+@media (max-width:820px){#det{align-items:flex-end}#det .dp{height:86vh;width:100%;border-left:0;border-top:1px solid #eaecf01f;border-radius:24px 24px 0 0;transform:translateY(40px)}}
+
+/* ===== Fase 1: carga,cursor,magnetismo,tipografía ===== */
+body.loading{overflow:hidden}
+#ld{position:fixed;inset:0;z-index:20;background:#03060a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;transition:opacity .9s cubic-bezier(.7,0,.2,1),transform 1s cubic-bezier(.7,0,.2,1)}
+#ld.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#ld .mk{font:400 15px "Montserrat",sans-serif;letter-spacing:.5em;color:#9fb0bb;padding-left:.4em}
+#ld .n{font:700 clamp(72px,16vw,180px)/1 "Unbounded",sans-serif;color:#eaecf0;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#ld .n small{font-size:.28em;color:var(--o);vertical-align:top;margin-left:.1em}
+#ld .bar{width:min(320px,70vw);height:2px;background:#eaecf014;overflow:hidden}
+#ld .bar i{display:block;height:100%;background:var(--o);transform-origin:left;transform:scaleX(0)}
+#ld .tg{font-size:13px;color:#8796a0;letter-spacing:.06em}
+#cur{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:difference}
+#cur i,#cur b{position:fixed;left:0;top:0;border-radius:50%;will-change:transform}
+#cur i{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+#cur b{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid #fff;transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
+#cur.h b{width:64px;height:64px;margin:-32px 0 0 -32px;background:#fff}
+#cur.g b{width:26px;height:26px;margin:-13px 0 0 -13px;border-color:#fe7f2d;border-style:dashed}
+#cur.p b{width:22px;height:22px;margin:-11px 0 0 -11px}
+body.cc,body.cc a,body.cc button,body.cc #c{cursor:none}
+body.cc #qv,body.cc #qv *{cursor:auto}body.cc #qv a,body.cc #qv button{cursor:pointer}
+.btn,.pill{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn.mag,.pill.mag{transition:transform .12s linear,background .2s}
+.card h2,#det h2,.st4 b,.mt b,.gl h3,.cr b{font-family:"Unbounded","Sym","Montserrat",sans-serif!important;letter-spacing:-.01em}
+.card h2{font-size:26px;font-weight:700}.card.cmp h2{font-size:23px}#det h2{font-size:28px;font-weight:700}.end .card h2{font-size:clamp(28px,5.5vw,52px)}
+.st4 b{font-size:34px;font-weight:700}.mt b{font-size:18px;font-weight:700}.card.cmp .mt b{font-size:17px}
+@media (max-width:820px){.st4 b{font-size:26px}}
+/* ===== Fase 2: capítulos y casos de estudio ===== */
+.chapw{pointer-events:auto;max-width:440px;position:relative}
+.chapw::before{content:"";position:absolute;inset:-110px -150px -110px -130px;background:radial-gradient(closest-side,#03060aeb 0%,#03060ad1 42%,#03060a7a 70%,#03060a00 100%);z-index:-1;pointer-events:none}
+.chap .cn{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-family:"Unbounded",sans-serif}
+.chap .cn b{font-size:72px;line-height:.9;font-weight:700;color:transparent;-webkit-text-stroke:1.5px #fe7f2d;letter-spacing:-.03em}
+.chap .cn span{font-size:14px;color:#8796a0;letter-spacing:.1em}
+.chap .crole{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0bb;margin:0 0 20px}
+.chap .hm>b{display:block;font:700 clamp(40px,6vw,64px)/1 "Unbounded",sans-serif;color:#eaecf0;letter-spacing:-.02em}
+.chap .hm>span{display:block;font-size:15px;color:#c9d2d8;margin:8px 0 24px;max-width:34ch}
+.s.r .chapw{margin-right:56px;text-align:right}.s.r .chap .cn{justify-content:flex-end}.s.r .chap .hm>span{margin-left:auto}
+.s:has(.chapw) .pin{align-items:flex-end;padding-bottom:11vh}
+@media (max-width:820px){.chapw{max-width:100%;width:100%}.s.r .chapw{margin-right:0;text-align:left}.s.r .chap .cn{justify-content:flex-start}.s.r .chap .hm>span{margin-left:0}.chap .cn b{font-size:56px}.s:has(.chapw) .pin{padding-bottom:28px}.chapw::before{inset:-90px -60px -70px -60px;background:radial-gradient(closest-side,#03060ae6 0%,#03060aa6 55%,#03060a00 100%)}}
+/* caso de estudio a pantalla completa */
+#det.case{background:#03060a;justify-content:center;align-items:stretch}
+#det.case .dp{width:100%;max-width:none;height:100%;background:transparent;border:0;border-radius:0;transform:translateY(24px)}
+#det.case.on .dp{transform:none}
+#det.case .dc{padding:88px max(24px,calc((100vw - 1040px)/2)) 96px}
+#det.case .x{top:20px;right:20px}
+.cs-h .cn{display:flex;align-items:baseline;gap:10px;font-family:"Unbounded",sans-serif;margin:0 0 8px}
+.cs-h .cn b{font-size:96px;line-height:.9;font-weight:700;color:transparent;-webkit-text-stroke:1.5px #fe7f2d}
+.cs-h .cn span{font-size:14px;color:#8796a0;letter-spacing:.1em}
+#det.case .cs-h h2{font:700 clamp(36px,7vw,88px)/1 "Unbounded",sans-serif;letter-spacing:-.03em;margin:0 0 16px}
+.cs-h .sub{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9fb0bb;margin:0 0 24px}
+.cs-h .lead{font-size:clamp(19px,2.2vw,24px);line-height:1.45;color:#dfe5e9;max-width:44ch;margin:0 0 48px}
+.cs-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:#eaecf01a;border:1px solid #eaecf01a;border-radius:16px;overflow:hidden;margin:0 0 64px}
+.cs-st div{background:#03060a;padding:24px}
+.cs-st b{display:block;font:700 32px/1.1 "Unbounded",sans-serif;color:#eaecf0;margin-bottom:8px}
+.cs-st span{font-size:13px;color:#9fb0bb;line-height:1.4}
+.cs-m{margin:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.cs-m figcaption{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8796a0}
+.cs-r{border-top:1px solid #eaecf01f;padding:32px 0}
+.cs-r .idx{font:600 13px "Unbounded",sans-serif;color:#fe7f2d;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px}
+.cs-r .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.cs-r h4{font:500 12px "Sym","Montserrat",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8796a0;margin:0 0 8px}
+.cs-r p{margin:0;color:#c9d2d8;font-size:16px;line-height:1.55}
+.cs-r .res p{color:#eaecf0;font-weight:500}.cs-r .res h4{color:#fe7f2d}
+@media (max-width:820px){.cs-r .cols{grid-template-columns:1fr;gap:16px}.cs-h .cn b{font-size:64px}#det.case .dc{padding:72px 20px 72px}}
+.cs-ro{border-top:1px solid #eaecf01f;padding:32px 0}
+.cs-ro h3{font:600 13px "Unbounded",sans-serif;color:#fe7f2d;letter-spacing:.08em;text-transform:uppercase;margin:0 0 16px}
+.cs-ro .rt2{margin:16px 0 8px}.cs-ro .rt2 b{font-size:17px;color:#eaecf0}.cs-ro .rt2 span{margin-left:12px;font-size:13px;color:#8796a0}
+.cs-ro ul{margin:0;padding-left:18px;color:#c9d2d8}.cs-ro li{margin:0 0 8px}
+.cs-n{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #eaecf01f;padding-top:32px;margin-top:32px}
+#det.case .tg,#det.case .lk{margin-top:24px}
+.cs-pj .gl{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media (max-width:820px){.cs-pj .gl{grid-template-columns:1fr}}
+/* maquetas de dispositivo */
+.dev{position:relative;filter:drop-shadow(0 30px 60px #000c)}
+.dev.ph{width:220px;height:440px;border-radius:36px;background:#0b1014;border:2px solid #2a363e;padding:10px}
+.dev.ph::before{content:"";position:absolute;top:16px;left:50%;width:64px;height:16px;margin-left:-32px;border-radius:10px;background:#0b1014;z-index:2}
+.dev.lp{width:min(560px,86vw)}
+.dev.lp .scr{aspect-ratio:16/10;border-radius:14px 14px 0 0;border:2px solid #2a363e;border-bottom:0;background:#0b1014;padding:10px}
+.dev.lp .base{height:14px;margin:0 -6%;background:linear-gradient(#2a363e,#151c21);border-radius:0 0 14px 14px}
+.dev .scr{height:100%;overflow:hidden}
+.ui{width:100%;height:100%;border-radius:26px;background:#f2f4f6;overflow:hidden;position:relative;display:flex;flex-direction:column;gap:8px;padding:14px}
+.dev.lp .ui{border-radius:6px}
+.ui .hd{display:block;height:22px;border-radius:6px;background:#233d4d;flex:none}
+.ui p{margin:0;display:flex;gap:6px}.ui p i{display:block;height:9px;border-radius:5px;background:#d5dbe0;flex:1}.ui p i:first-child{flex:2}
+.ui-tek{flex-direction:row;flex-wrap:wrap}.ui-tek .hd{width:100%}.ui-tek .tb{flex:2;display:flex;flex-direction:column;gap:10px;padding:8px;background:#fff;border-radius:6px}.ui-tek .tot i{background:#fe7f2d!important}
+.ui-tek .chat{flex:1;display:flex;flex-direction:column;gap:8px;padding:8px;background:#e8ecef;border-radius:6px}.ui-tek .chat i{display:block;height:28px;border-radius:10px;background:#fff;width:80%}.ui-tek .chat i.me{background:#fe7f2d;align-self:flex-end;width:65%}
+.ui-fa{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto 1fr}.ui-fa .hd{grid-column:1/-1}.ui-fa .bars{display:flex;align-items:flex-end;gap:6px;background:#fff;border-radius:6px;padding:10px}
+.ui-fa .bars i{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(#e2553f,#fe7f2d)}.ui-fa .rows{display:flex;flex-direction:column;gap:8px;padding:8px;background:#fff;border-radius:6px}.ui-fa .rows p i:first-child{flex:none;width:9px;background:#e2553f}.ui-fa .rows p.ok i:first-child{background:#3ddc84}
+.ui-cb .big{display:block;height:34px;width:60%;border-radius:8px;background:#0b1419}.ui-cb .bars{flex:1;display:flex;align-items:flex-end;gap:7px;padding:10px 4px;border-bottom:2px solid #d5dbe0}.ui-cb .bars i{flex:1;background:#233d4d;border-radius:3px 3px 0 0}.ui-cb .bars i.o{background:#fe7f2d}
+.ui-hm{background:#0b1014;gap:10px}.ui-hm .vd{flex:1;border-radius:14px;background:linear-gradient(160deg,var(--c),#0b1419);display:grid;place-items:center}.ui-hm .vd b{width:0;height:0;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;opacity:.85}
+.ui-lx{flex-direction:row;background:#e8ecef}.ui-lx .inv{flex:1.2;background:#fff;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:9px;position:relative}.ui-lx .inv p{height:8px;border-radius:4px;background:#d5dbe0}.ui-lx .inv p:nth-child(3n){width:60%}
+.ui-lx .st{position:absolute;right:12px;bottom:12px;font:700 12px "Unbounded",sans-serif;font-style:normal;color:#fe7f2d;border:2px solid #fe7f2d;border-radius:6px;padding:4px 8px;transform:rotate(-8deg)}
+.ui-lx .pos{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}.ui-lx .pos i{background:#233d4d;border-radius:6px}.ui-lx .pos i:nth-child(5){background:#fe7f2d}
+.ui-mp{padding:0;background:#0d1b24}.ui-mp svg{width:100%;height:100%}.ui-mp .rt{stroke-dasharray:260;stroke-dashoffset:260;animation:rt 2.4s .4s forwards ease-in-out}@keyframes rt{to{stroke-dashoffset:0}}
+
+@media (max-width:820px){.cs-st{grid-template-columns:repeat(2,minmax(0,1fr))}.cs-st b{font-size:24px}.cs-st div{padding:16px}}
+
+.cs-m .shots{display:none;gap:20px;justify-content:center;flex-wrap:wrap}
+.cs-m.real .shots{display:flex}.cs-m.real .ill{display:none}
+.cs-m .c2{display:none}.cs-m.real .c2{display:inline}.cs-m.real .c1{display:none}
+.dev.shot{width:200px;height:420px;padding:8px}.dev.shot .scr{border-radius:28px;overflow:hidden;background:#0b1014}
+.dev.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.dev.shot.bad{display:none}
+@media (max-width:820px){.dev.shot{width:150px;height:315px}.cs-m .shots{gap:12px}}
+
+.dev.lp.web{width:min(760px,90vw)}.dev.lp.web .scr{padding:6px;aspect-ratio:16/10}.dev.lp.web img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:6px;display:block;background:#0b1014}
+.dev.lp.web.bad{display:none}
+
+/* ===== Fase 3: revelado,menú ===== */
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.sp .w>span{display:inline-block;transform:translateY(108%);transition:transform .95s cubic-bezier(.16,.84,.24,1);transition-delay:calc(var(--d,0)*28ms)}
+.in .sp .w>span,.sp.in .w>span{transform:none}
+.rv.in>*{transition-duration:.9s}
+.rv:not(.in)>*{transition-duration:.45s;transition-delay:0s}
+.rv:not(.in) .sp .w>span{transition-duration:.4s;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.sp .w>span{transform:none!important;transition:none}}
+#mb{gap:10px}#mb i{position:relative;width:16px;height:10px;display:inline-block}#mb i::before,#mb i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .35s,top .35s}#mb i::before{top:1px}#mb i::after{top:7px}
+body.mo #mb i::before{top:4px;transform:rotate(45deg)}body.mo #mb i::after{top:4px;transform:rotate(-45deg)}
+body.mo .top{z-index:9}
+#menu{position:fixed;inset:0;z-index:8;background:#03060a;clip-path:circle(0% at calc(100% - 60px) 32px);transition:clip-path .75s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;justify-content:flex-start;padding:96px max(24px,8vw) 40px;overflow-y:auto}
+#menu.on{clip-path:circle(150% at calc(100% - 60px) 32px)}
+#menu ol{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 48px}
+#menu li{overflow:hidden}
+#menu ol button{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:16px;padding:8px 0;transform:translateY(110%);transition:transform .8s cubic-bezier(.16,.84,.24,1),color .2s;transition-delay:calc(var(--i)*40ms + .15s);color:#eaecf0}
+#menu.on ol button{transform:none}
+#menu .mn{font:600 14px "Unbounded",sans-serif;color:#8796a0;min-width:2.2em}
+#menu .mt{font:700 clamp(22px,2.8vw,40px)/1.1 "Unbounded",sans-serif;letter-spacing:-.02em}
+#menu ol button:hover .mt,#menu li.on .mt{color:#fe7f2d}#menu li.on .mn{color:#fe7f2d}
+#menu ol button:focus-visible{outline:2px solid #fe7f2d;outline-offset:4px}
+#menu .mf{display:flex;flex-wrap:wrap;gap:8px;margin:48px 0 auto;opacity:0;transition:opacity .5s .5s}#menu.on .mf{opacity:1}
+@media (max-width:820px){#menu ol{grid-template-columns:1fr;gap:0}#menu{justify-content:flex-start;padding-top:88px}#menu .mt{font-size:26px}}
+
+/* ===== Fase 4: accesibilidad ===== */
+.skip{position:fixed;left:16px;top:-80px;z-index:40;background:#fe7f2d;color:#000;font-weight:600;padding:12px 18px;border-radius:12px;text-decoration:none;transition:top .2s}
+.skip:focus{top:16px}
+@media (prefers-reduced-motion:reduce){#menu{transition:none}#menu ol button{transition:none;transform:none}#ld{transition:opacity .2s}}
+
+/* guion */
+.chap .hook{font-size:19px;line-height:1.45;color:#eaecf0;max-width:34ch;margin:0 0 24px}
+.s.r .chap .hook{margin-left:auto}
+.chap .hm>b{font-size:clamp(32px,4.4vw,52px)}
+.tagl{text-align:center;font:500 clamp(18px,2vw,22px)/1.45 "Sym","Montserrat",sans-serif;color:#eaecf0;max-width:36ch;margin:0 auto 20px}
+.nhead{text-align:center;margin:0 0 24px;pointer-events:auto}
+.s:has(.st4) .pin{flex-direction:column;justify-content:center}
+.end .tagl{margin:0 auto 8px}
+@media (max-width:820px){.chap .hook{font-size:16px;margin-bottom:16px}.s.r .chap .hook{margin-left:0}.tagl{font-size:17px}}
+.end .card{position:relative}.end .card::before{content:"";position:absolute;inset:-130px -170px;background:radial-gradient(closest-side,#03060af5 0%,#03060ae0 45%,#03060a99 70%,#03060a00 100%);z-index:-1;pointer-events:none}
+.hero .card{position:relative}.hero .card::before{content:"";position:absolute;inset:-90px -110px -60px;background:radial-gradient(closest-side,#03060ab3 0%,#03060a70 55%,#03060a00 100%);z-index:-1;pointer-events:none}
+
+@media (max-height:780px) and (max-width:820px){.hero .hint{display:none}.hero .tagl{font-size:16px;margin-bottom:14px}.hero .chips{margin-bottom:16px}.hero .role{font-size:19px}}
+.end .pin{align-items:flex-end!important;padding-bottom:9vh}
+@media (max-width:820px){.end .pin{padding-bottom:28px}}
+
+#qv.solo [data-q="3d"],#qv.solo [data-q="close"]{display:none!important}
+
+/* puerta de entrada */
+#ld .gate{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s}
+#ld.gt .gate{opacity:1;transform:none}
+#ld.gt .n,#ld.gt .bar{display:none}
+#ld.gt .tg{font-size:clamp(16px,2vw,20px);color:#eaecf0}
+#ld .gate[hidden]{display:none}
+/* cómo trabajo + eras */
+.mfx{font:700 clamp(24px,3.4vw,44px)/1.15 "Unbounded",sans-serif;color:#eaecf0;max-width:22ch;margin:0 auto 14px;text-align:center;letter-spacing:-.01em}
+.mfx em{font-style:normal;color:var(--o)}
+.mfxs{font:400 clamp(15px,1.4vw,17px)/1.5 "Sym","Montserrat",sans-serif;color:var(--soft);max-width:52ch;margin:0 auto;text-align:center}
+.eras{list-style:none;margin:28px auto 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(920px,100%);pointer-events:auto}
+.eras li{background:#070d12d9;border:1px solid #eaecf01f;border-radius:20px;padding:20px 22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:4px}
+.eras .ey{font:500 12px "Sym","Montserrat",sans-serif;letter-spacing:.12em;color:#8796a0;text-transform:uppercase}
+.eras .ew{font:800 clamp(26px,3vw,40px)/1.05 "Unbounded",sans-serif;color:var(--o);letter-spacing:-.02em;margin:6px 0 2px}
+.eras .et{font:600 15px "Sym","Montserrat",sans-serif;color:#eaecf0}
+.eras small{font:400 13px/1.45 "Sym","Montserrat",sans-serif;color:var(--soft)}
+@media (max-width:820px){.eras{grid-template-columns:1fr;gap:8px;margin-top:18px}.eras li{padding:12px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:baseline}.eras .ew{font-size:22px;margin:0;grid-row:span 2}.eras .ey{grid-column:2}.eras .et{grid-column:2}.eras small{grid-column:1/-1}.mfx{font-size:22px}.mfxs{font-size:14px}}
+/* próximo lanzamiento */
+.nx{display:inline-grid;grid-template-columns:auto auto;gap:2px 14px;align-items:baseline;text-decoration:none;margin:4px auto 18px;padding:12px 18px;border:1px solid #fe7f2d55;border-radius:16px;background:#fe7f2d12;pointer-events:auto}
+.nx span{grid-column:1/-1;font:500 11px "Sym","Montserrat",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb98a}
+.nx b{font:800 22px "Unbounded",sans-serif;color:#eaecf0}
+.nx i{font:500 14px "Sym","Montserrat",sans-serif;font-style:normal;color:var(--o)}
+
+#ld .tg{text-align:center;padding:0 24px;white-space:normal;max-width:92vw;line-height:1.4}
+.mfx,.mfxs{text-shadow:0 2px 18px #03060a,0 0 6px #03060a}
+.num .nhead,.s:has(.mfx) .nhead{position:relative}
+.s:has(.mfx) .nhead::before{content:"";position:absolute;inset:-24px -32px;background:radial-gradient(closest-side,#03060acc,#03060a00);z-index:-1;pointer-events:none}
+@media (max-width:820px){.eras li{text-align:left}}
+.hero .tagl,.s.c .tagl,.end .tagl{margin-left:auto!important;margin-right:auto!important}
+
+/* transición: el caso nace del mundo */
+#det.case{clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .95s cubic-bezier(.75,0,.2,1) .2s,opacity .25s}
+#det.case.on{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}
+#det.case:not(.on){transition:clip-path .6s cubic-bezier(.6,0,.4,1),opacity .5s .2s}
+body.dive #c{filter:blur(6px) brightness(1.35) saturate(1.2);transition:filter .7s cubic-bezier(.6,0,.3,1) .15s}
+#c{transition:filter .6s}
+@media (prefers-reduced-motion:reduce){#det.case,#det.case.on{clip-path:none;transition:opacity .2s}body.dive #c{filter:none}}
+/* grano de película */
+#grain{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+body.deto #grain{opacity:.1}
+@keyframes gr{0%{background-position:0 0}20%{background-position:-37px 23px}40%{background-position:29px -51px}60%{background-position:-61px -17px}80%{background-position:47px 39px}100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){#grain{animation:none}}
+/* cómo construí este sitio */
+.mkb{display:block;margin:10px auto 0;background:none;border:0;color:#ffb98a;font:500 14px "Sym","Montserrat",sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;pointer-events:auto;padding:8px}
+.mkb:hover{color:var(--o)}
+.mk .lead{max-width:60ch}
+.mk-st{list-style:none;padding:0;margin:40px 0;display:grid;gap:12px}
+.mk-st li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:20px 0;border-top:1px solid #eaecf01f}
+.mk-st span{font:700 28px "Unbounded",sans-serif;color:var(--o)}
+.mk-st h3,.mk-2 h3{font:700 18px "Unbounded",sans-serif;margin:0 0 6px;color:#eaecf0}
+.mk-st p{margin:0;max-width:62ch}
+.mk-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 32px}
+.mk-2>div{background:#ffffff08;border:1px solid #eaecf01a;border-radius:20px;padding:22px}
+.mk-2 ul{margin:8px 0 0;padding-left:18px;color:#c9d2d8;line-height:1.7}
+.mk-tec{color:var(--soft)!important;font-size:14px}
+.mk-tec b{color:#eaecf0}
+.mk-q{margin:32px 0 0;padding:0 0 0 20px;border-left:3px solid var(--o);font:600 clamp(18px,2.2vw,24px)/1.4 "Unbounded",sans-serif;color:#eaecf0;max-width:40ch}
+@media (max-width:820px){.mk-2{grid-template-columns:1fr}.mk-st li{grid-template-columns:44px 1fr}.mk-st span{font-size:20px}}
+@media (max-width:480px){.top{gap:6px}.top .pill{padding:0 11px;min-width:40px;font-size:14px}#mb span{display:none}#mb{min-width:44px}}
+html,body{overflow-x:hidden}
+/* ===== vista rápida · tema espacial ===== */
+html body #qv{background:radial-gradient(1200px 700px at 85% -10%,#fe7f2d24,transparent 60%),radial-gradient(900px 600px at -10% 100%,#2a5b7a2e,transparent 60%),#03060a;color:#eaecf0}
+html body #qv::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;background-image:radial-gradient(1px 1px at 12% 18%,#fff9,transparent 60%),radial-gradient(1px 1px at 68% 32%,#fff7,transparent 60%),radial-gradient(1.5px 1.5px at 38% 72%,#ffd9bd,transparent 60%),radial-gradient(1px 1px at 84% 64%,#fff8,transparent 60%),radial-gradient(1px 1px at 22% 88%,#fff6,transparent 60%),radial-gradient(1px 1px at 52% 8%,#fff8,transparent 60%),radial-gradient(1px 1px at 92% 12%,#fff6,transparent 60%),radial-gradient(1.5px 1.5px at 6% 52%,#fff7,transparent 60%);background-size:420px 420px}
+html body #qv>*{position:relative;z-index:1}
+html body #qv .qtop{background:#03060acc;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #eaecf014}
+html body #qv .hero{background:linear-gradient(160deg,#0d1820f2,#070d12f2);border:1px solid #eaecf01f;box-shadow:0 30px 80px -40px #fe7f2d55,inset 0 1px 0 #ffffff0d}
+html body #qv h2{color:#eaecf0;letter-spacing:-.02em}
+html body #qv h2::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:#fe7f2d;margin-top:12px}
+html body #qv footer h2::after{margin:12px auto 0}
+html body #qv .sd{color:#8796a0}
+html body #qv .card,html body #qv .qst div,html body #qv .ti{background:#070d12d9;border:1px solid #eaecf01a;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#c9d2d8;transition:border-color .3s,transform .3s}
+html body #qv .card:hover,html body #qv .ti:hover{border-color:#fe7f2d55}
+html body #qv .card h3,html body #qv .ti h3,html body #qv .ti strong{color:#eaecf0}
+html body #qv .card .m,html body #qv .qst span,html body #qv .ti time,html body #qv .role span{color:#8796a0}
+html body #qv .qst b{color:#fe7f2d}
+html body #qv .ti time b{color:#fe7f2d}
+html body #qv .role{border-top-color:#eaecf014}
+html body #qv .ti li,html body #qv .card p,html body #qv .card li{color:#c9d2d8}
+html body #qv ul.tags li{background:#fe7f2d1a;border:1px solid #fe7f2d40;color:#ffd9bd}
+html body #qv .ai{border:1px solid #fe7f2d;background:linear-gradient(160deg,#2a160acc,#070d12e6);box-shadow:0 0 40px -12px #fe7f2d66}
+html body #qv .lk a{background:#ffffff08;border:1px solid #eaecf026;color:#eaecf0}
+html body #qv .lk a:hover{background:#fe7f2d;border-color:#fe7f2d;color:#0b1218}
+html body #qv details summary{color:#fe7f2d}
+html body #qv a{color:#ffb98a}
+html body #qv .acts a,html body #qv .acts button{background:#ffffff0d;border:1px solid #eaecf026;color:#eaecf0}
+html body #qv .acts .o{background:#fe7f2d;border-color:#fe7f2d;color:#0b1218}
+html body #qv .acts .wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff}
+html body #qv footer{background:linear-gradient(160deg,#0d1820,#070d12);border:1px solid #eaecf01f;box-shadow:0 -20px 80px -40px #fe7f2d55}
+html body #qv .avl,html body #qv .hero .avl{color:#bff5d3}
+.end .cta{row-gap:14px;column-gap:10px;margin-bottom:14px}
+
+/* nombre como crédito de película */
+.hero h1.hn{font:400 clamp(15px,1.9vw,22px)/1.3 "Montserrat",sans-serif;letter-spacing:.48em;text-transform:uppercase;color:#eaecf0;margin:0 0 14px;padding-left:.48em;text-align:center}
+.hero h1.hn::after{content:"";display:block;width:40px;height:1px;background:#fe7f2d;margin:12px auto 0}
+@media (max-width:480px){.hero h1.hn{letter-spacing:.34em;padding-left:.34em;font-size:14px;margin-bottom:10px}}
+@media (min-width:821px){.hero .pin{padding-bottom:3vh}.hero .tagl{margin-bottom:10px}}
+.hero h1.hn{font-size:clamp(22px,3.6vw,48px);font-weight:300;letter-spacing:.42em;padding-left:.42em;margin-bottom:20px;text-shadow:0 0 30px #fe7f2d33}
+@media (max-width:480px){.hero h1.hn{font-size:21px;letter-spacing:.28em;padding-left:.28em;line-height:1.5}}
+@media (min-width:821px){.hero .pin{padding-bottom:12vh}}
+body.movie .end .card{opacity:0;transition:opacity 1s}
+body.movie #cur{opacity:0}
+@keyframes mfl{0%{opacity:.55}100%{opacity:0}}
+
+
+
+@media (prefers-reduced-motion:reduce){#movie .fl{display:none}}
+
+body.intro .top{opacity:0;pointer-events:none}
+@media (max-width:820px){#intro{justify-content:flex-start;padding-top:26vh}}
+@media (min-width:821px){.hero .pin{padding-bottom:4vh}.hero h1.hn{font-size:clamp(22px,3vw,40px);margin-bottom:14px}.hero .tagl{margin-bottom:8px}.hero .chips{margin-bottom:14px}}
+@media (max-height:760px) and (min-width:821px){.hero .hint{display:none}}
+.hero h1.hn{text-shadow:0 2px 18px #03060a,0 0 6px #03060a,0 0 30px #fe7f2d33}
+/* v3: títulos de capítulo visibles (antes eran letras 3D) */
+.chap .ct{position:static!important;width:auto!important;height:auto!important;clip:auto!important;overflow:visible!important;margin:6px 0 10px;font:300 clamp(28px,3.6vw,52px)/1.05 "Montserrat",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#eaecf0;text-shadow:0 2px 20px #000}
+@media (max-width:820px){.chap .ct{font-size:26px;letter-spacing:.1em}}
+#c{filter:contrast(1.06) saturate(1.05)}
+
+/* barra superior mínima: solo el menú; CV,idioma y sonido viven en el menú */
+.top{justify-content:flex-end}
+#menu .mset{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:0 auto 6px;padding-top:8px}
+#menu .mset .pill{pointer-events:auto}
+/* v4: botón de CV siempre visible junto al menú */
+.top{gap:8px}
+#cvq{padding:0 18px}
+body.qvo #cvq{visibility:hidden}
+/* v4: portada en celular: el agujero negro arriba, el texto abajo sin cruzarse */
+@media (max-width:600px) and (orientation:portrait){
+ .hero .chips{display:none}
+ .hero .pin{padding-bottom:5vh}
+ .hero .tagl{margin-bottom:16px}
+}
+/* v4: entrada con el agujero negro detrás de los botones */
+#ld.gt{background:#03060a33;transition:background .6s}
+#ld.gt::before{content:"";position:absolute;left:50%;top:50%;width:min(760px,130vw);height:420px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#03060ad9 0%,#03060a99 55%,#03060a00 100%);pointer-events:none}
+#ld.gt>*{position:relative}
+#ld.gt .gate{position:relative}
+body.loading .top{opacity:0;pointer-events:none}
+/* Mientras está la pantalla de entrada no se puede desplazar ni se ve el contenido de atrás */
+html:has(body.loading){overflow:hidden}
+body.loading{overflow:hidden;touch-action:none;overscroll-behavior:none}
+body.loading #flow{visibility:hidden}
+
+/* v5: el botón CV flotante se oculta donde la página ya tiene los suyos (portada y contacto) */
+#cvq{transition:opacity .3s}
+body.cvh #cvq{opacity:0;pointer-events:none}
+/* v5: contacto en celular empieza debajo de la barra superior */
+@media (max-width:600px){.s.end .pin{padding-top:84px;align-items:safe flex-end!important}}
+/* v5: sin palabras solas al final de un párrafo o título */
+p,li,.sub{text-wrap:pretty}
+h1,h2,h3,.big{text-wrap:balance}
+
+/* ===== vista rápida ===== */
+#qv{position:fixed;inset:0;z-index:8;background:#f4f5f7;color:#0b1419;overflow-y:auto;-webkit-overflow-scrolling:touch;font:400 17px/1.5 "Sym","Montserrat",sans-serif;user-select:text;-webkit-user-select:text}
+#qv[hidden]{display:none}
+#qv .qtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px max(16px,env(safe-area-inset-left));background:#0c161c;color:#eaecf0}
+#qv .qtop b{font:800 17px "Unbounded","Sym","Montserrat",sans-serif;flex:1;min-width:0;white-space:nowrap;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s}
+#qv .qtop b .s{display:none}
+@media (max-width:480px){#qv .qtop b .l{display:none}#qv .qtop b .s{display:inline}}
+#qv.sc .qtop b{opacity:1;transform:none}
+#qv .qtop .pill{min-height:40px;min-width:52px;display:inline-flex;align-items:center;justify-content:center}
+#qv .qw{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+#qv .hero{background:#0c161c;color:#eaecf0;border-radius:24px;padding:32px 24px;margin-bottom:24px}
+#qv .hero h1{font:800 48px/1.05 "Unbounded","Sym","Montserrat",sans-serif;margin:0 0 8px}
+#qv .hero .hl{color:#fe7f2d;font-weight:700;font-size:22px;line-height:1.3;margin:0 0 8px}
+#qv .hero .loc{color:#9fb0bb;font-size:13px;margin:0 0 16px}
+#qv .hero p{color:#c9d2d8;margin:16px 0}
+#qv .hero .avl{font-size:13px;margin:0}
+#qv .hero .chips{margin:16px 0}
+#qv .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+#qv .acts a,#qv .acts button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:24px;border:0;background:#233d4d;color:#eaecf0;text-decoration:none;font:500 17px "Sym","Montserrat",sans-serif;cursor:pointer}
+#qv .acts .o{background:#fe7f2d;color:#000}
+#qv .acts .wa{background:#1f8f4e;color:#fff}
+#qv section.blk{margin-top:48px}
+#qv h2{font:800 32px/1.15 "Unbounded","Sym","Montserrat",sans-serif;margin:0}
+#qv .sd{color:#5b6a74;margin:8px 0 24px;font-size:17px}
+#qv .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#qv .grid>:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:640px){#qv .grid{grid-template-columns:1fr}#qv h2{font-size:28px}}
+#qv .card{background:#fff;border:1px solid #dde2e7;border-radius:16px;padding:24px}
+#qv .card h3{font:800 22px/1.2 "Unbounded","Sym","Montserrat",sans-serif;margin:0 0 8px}
+#qv .card .m{font-size:13px;color:#6b7a84;margin:0 0 16px}
+#qv .card p{margin:0 0 16px}
+#qv .card ul{margin:0 0 8px;padding-left:20px}
+#qv .card li{margin:0 0 8px}
+#qv ul.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+#qv ul.tags li{font-size:13px;padding:4px 10px;border-radius:12px;background:#eef1f4;color:#233d4d;margin:0}
+#qv .ai{border:2px solid #fe7f2d;background:#fff8f2}
+#qv .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+#qv .lk a{flex:0 1 168px;min-width:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #233d4d;color:#233d4d;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+#qv .lk a:hover{background:#233d4d;color:#fff}
+#qv .qst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:640px){#qv .qst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#qv .qst div{background:#fff;border:1px solid #dde2e7;border-radius:16px;padding:20px}
+#qv .qst b{display:block;font:800 32px/1.1 "Unbounded","Sym","Montserrat",sans-serif;color:#0b1419;margin-bottom:8px}
+#qv .qst span{display:block;font-size:13px;line-height:1.4;color:#6b7a84}
+#qv .tl2{position:relative;display:grid;gap:16px}
+#qv .ti{display:grid;grid-template-columns:136px minmax(0,1fr);gap:24px;background:#fff;border:1px solid #dde2e7;border-radius:16px;padding:24px}
+#qv .ti time{font-size:13px;color:#6b7a84;line-height:1.5;padding-top:6px}
+#qv .ti time b{display:block;font:800 17px "Unbounded","Sym","Montserrat",sans-serif;color:#c85a12}
+@media (max-width:640px){#qv .ti{grid-template-columns:1fr;gap:8px}#qv .ti time{padding:0}}
+#qv .role{border-top:1px solid #eef0f3;padding-top:16px;margin-top:16px}
+#qv .role:first-of-type{border:0;padding:0;margin:0}
+#qv .role b{display:block;font-size:17px}
+#qv .role span{display:block;font-size:13px;color:#6b7a84;margin:0 0 8px}
+#qv details summary{cursor:pointer;color:#c85a12;font-weight:500;min-height:32px}
+#qv footer{margin-top:64px;padding:48px 24px;border-radius:24px;background:#0c161c;color:#eaecf0;text-align:center}
+#qv footer h2{color:#eaecf0}
+#qv footer p{color:#c9d2d8;margin:16px 0 0}
+#qv footer .acts{justify-content:center}
+#qv .hero h1:focus{outline:none}
+header h1{max-width:calc(100vw - 250px);overflow:hidden;text-overflow:ellipsis}
+@media (max-width:560px){header .ln{display:none}header h1{font-size:clamp(20px,6vw,26px)}}
+#qv .hero h1{font-size:clamp(26px,6.6vw,48px);overflow-wrap:break-word}
+#qv .hero .nw{white-space:nowrap}
+#qv .hero p.sum{max-width:68ch}
+#qv .ti time .d2{display:block}
+#qv a:focus-visible,#qv button:focus-visible{outline:3px solid #fe7f2d;outline-offset:2px}
+
+</style>
+</head>
+<body class="loading">
+<div id="ld" role="status" aria-label="Cargando"><div class="mk">FABRICIO HERNÁNDEZ</div><div class="n"><span id="ldn">000</span><small>%</small></div><div class="bar"><i id="ldb"></i></div><div class="tg">Tech Lead · Full-Stack Engineer</div><div class="gate" hidden><button class="btn o" data-gate="1">Entrar con sonido</button><button class="btn" data-gate="0">Entrar sin sonido</button></div></div><div id="cur" aria-hidden="true"><b></b><i></i></div>
+<a class="skip" href="#qv" data-q="open">Ir a la vista rápida del CV</a>
+<canvas id="c" aria-hidden="true"></canvas><div class="vig" aria-hidden="true"></div><div class="prog" id="prog" aria-hidden="true"></div>
+<div class="top"><button class="pill hi" id="cvq" aria-label="Vista rápida del CV">CV</button><button class="pill" id="mb" aria-expanded="false" aria-controls="menu"><span>Menú</span><i aria-hidden="true"></i></button></div>
+<nav id="menu" hidden aria-label="Capítulos"><div class="mset"><button class="pill" id="lng">EN</button><button class="pill" id="snd" aria-pressed="false">Sonido: no</button></div><ol id="mlist"></ol><div class="mf"><a class="btn" href="https://www.linkedin.com/in/fabricio-hernandez17" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/Fabri17" target="_blank" rel="noopener">GitHub ↗</a><button class="btn" data-mk>Cómo construí este sitio</button></div><div id="grain" aria-hidden="true"></div></nav>
+<main id="flow"></main>
+<section id="qv" hidden role="dialog" aria-modal="true" lang="en" aria-label="Fabricio Hernández's CV"><div class="qtop"><b><span class="l">Fabricio Hernández</span><span class="s">Fabricio</span></b><button class="pill hi" data-q="3d">Explore in 3D</button><button class="pill" data-q="lng">ES</button></div><div class="qw">
+ <section class="hero"><h1 tabindex="-1">Fabricio Hernández</h1><p class="hl">Tech Lead · <span class="nw">Full-Stack Engineer</span></p><p class="loc">San Salvador, El Salvador (UTC-6)</p><p class="avl"><i></i>Available now · Remote · U.S. time zones</p><p class="sum">Tech Lead and Computer Engineer with 7+ years designing and building mobile, web and backend products. Grew from mobile developer to Tech Lead at a U.S.-based company, leading a team of 5 engineers and remediating security vulnerabilities. Owned the full mobile development of Cabal App: 300,000+ downloads and 4.2 million transactions per month. Strong in solution architecture, performance, CI/CD and AI-powered development. Experience with teams in the U.S., India, Europe and Latin America.</p><ul class="chips"><li>Flutter</li><li>Node.js/TypeScript</li><li>Laravel</li><li>.NET</li><li>AWS</li><li>Claude Code</li></ul><div class="acts"><a class="o" data-dl="en" href="../cv-en.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a data-dl="es" href="../cv-es.pdf" target="_blank" rel="noopener">Spanish CV (PDF)</a></div><div class="acts" style="margin-top:8px"><button data-q="mail" data-m="fabricioenrique123@gmail.com">Copy email</button><a class="wa" href="https://wa.me/50372610041" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/fabricio-hernandez17" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Fabri17" target="_blank" rel="noopener">GitHub ↗</a></div></section>
+ <div class="qst"><div><b>7+</b><span>years building products</span></div><div><b>300K+</b><span>Cabal App downloads</span></div><div><b>5</b><span>devs led</span></div><div><b>−62%</b><span>overdue vulnerabilities</span></div></div>
+ <section class="blk"><h2>Applied AI</h2><p class="sd">The project where I use AI the most, from architecture to product.</p><article class="card ai"><h3>TekitIA</h3><p class="m">Development Lead &amp; Architect · 2026</p><p>AI platform for construction budgets. From a single line item it calculates the footing and all materials, and generates the purchase list, schedule and a chat. I'm building it with a civil engineer; launching January 2027.</p><ul><li>Built the platform and its architecture</li><li>Set up the server on DigitalOcean</li><li>Launch: January 2027</li></ul><ul class="tags"><li>AI</li><li>Parametric APU</li><li>DigitalOcean</li><li>Web app</li></ul><div class="lk"><a href="https://tekitia.com/" target="_blank" rel="noopener">tekitia.com ↗</a></div></article></section>
+ <section class="blk"><h2>Experience</h2><p class="sd">From 2019 to 2026, most recent first.</p><div class="tl2"><article class="ti"><time><b>Mar 2025<span class="d2">– Dec 2026</span></b></time><div><h3>First American</h3><p class="m">U.S.-based company · San Salvador</p><div class="role"><b>Tech Lead</b><span>Aug 2026 – Dec 2026</span><ul><li>Led a team of 5 developers: set technical priorities, distributed work, supported them on their tasks and reviewed their PRs.</li><li>Restructured how the team works with clear responsibilities and workflows, improving productivity and delivery pace.</li></ul><details><summary>Show more</summary><ul><li>Took part in cybersecurity management: security reports, finding and reporting vulnerabilities, and reducing them quickly.</li><li>Made architecture decisions and worked with product to align deliveries with business goals.</li></ul></details></div><div class="role"><b>Backend &amp; Frontend Developer</b><span>Oct 2025 – Jul 2026</span><ul><li>Delivered tasks across company projects: backend services with Laravel and web applications with Vue.js and Nuxt, deployed with Docker.</li><li>Remediated security vulnerabilities in company applications, cutting overdue security issues by 62% (from 130 to 50) in under 30 days.</li></ul><details><summary>Show more</summary><ul><li>Contributed to a new Ionic app.</li></ul></details></div><div class="role"><b>Mobile Developer (native Android &amp; iOS)</b><span>Mar 2025 – Oct 2025</span><ul><li>Took over two abandoned native apps (Android in Kotlin, iOS in Swift), fully updated them and brought them back to life with 0 vulnerabilities.</li><li>Worked in a hybrid international team.</li></ul></div></div></article><article class="ti"><time><b>Jun 2022<span class="d2">– Feb 2025</span></b></time><div><h3>Cabal App</h3><div class="role"><b>Lead Flutter Developer</b><ul><li>Owned the full development of the app from scratch, now with 300,000+ downloads, 4.2 million transactions per month and 1,300 daily active users.</li><li>Made product and technical decisions with the business, and organized the infrastructure and Flutter architecture (Feature-First) for performance at scale.</li></ul><details><summary>Show more</summary><ul><li>Implemented CI/CD pipelines in Codemagic that ship test builds after every merge, delivering in under 24 hours.</li><li>Integrated AWS, Firebase and a Ruby on Rails backend, where I also built features.</li></ul></details></div></div></article><article class="ti"><time><b>Dec 2020<span class="d2">– May 2022</span></b></time><div><h3>Tres Astronautas</h3><div class="role"><b>Flutter Developer</b><ul><li>Worked on several Flutter projects for clients in different industries.</li><li>Music (Harmonie): fixed an infinite video feed that froze on low-end phones; calculated on-screen videos from the scroll position and built a video-controller recycling pool, cutting memory usage from 90% to 35%.</li></ul><details><summary>Show more</summary><ul><li>Healthcare: app for a chest-worn device that records lung health.</li><li>Logistics: an Amazon-style product shipping app with the full logistics flow: where each package is, how it moves and its different states.</li><li>E-commerce: online stores.</li><li>Entertainment: an app for a bar to browse promotions and book tables.</li><li>Integrated Firebase for authentication, real-time databases, storage and push notifications.</li></ul></details></div></div></article><article class="ti"><time><b>Jun 2019<span class="d2">– Dec 2020</span></b></time><div><h3>Grupo Lexa</h3><div class="role"><b>Full-Stack .NET Developer</b><ul><li>Integrated Guatemala's electronic invoicing (FEL) with the system.</li><li>Built point-of-sale features, including Z reports and daily closings.</li></ul><details><summary>Show more</summary><ul><li>Designed and built the payroll system, which automates salary calculations and generates pay stubs in bulk.</li><li>Built accounting modules for businesses.</li><li>Managed databases and worked on business intelligence (BI).</li><li>Built desktop, web and mobile apps with .NET (C#), SQL, Express.js and Flutter.</li></ul></details></div></div></article></div></section>
+ <section class="blk"><h2>Projects</h2><p class="sd">Personal and university projects. Published ones include a link.</p><div class="grid"><article class="card"><h3>Cabal App</h3><p class="m">Lead Flutter Developer · 2022</p><p>Sales, expenses and inventory app for small business owners. I built the whole app from scratch.</p><ul><li>300,000+ downloads</li><li>4.2 million transactions per month</li><li>1,300 daily active users</li><li>4.7 ★ on Google Play with 3,000+ reviews</li><li>Test builds in under 24 h with CI/CD on Codemagic</li></ul><ul class="tags"><li>Flutter</li><li>Firebase</li><li>Ruby on Rails</li><li>AWS</li></ul><div class="lk"><a href="https://apps.apple.com/app/id1603146838" target="_blank" rel="noopener">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.cabal.app" target="_blank" rel="noopener">Google Play ↗</a></div></article><article class="card"><h3>TenPin</h3><p class="m">Design and development · 2026</p><p>App for bowlers: live frame-by-frame scoring, stats like average and strike and spare percentages, and practice for what costs you the most. Born from my other passion: the lanes.</p><ul class="tags"><li>Flutter</li></ul><div class="lk"><a href="https://apps.apple.com/us/app/tenpin/id6819473109" target="_blank" rel="noopener">App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.app.tenpin" target="_blank" rel="noopener">Google Play ↗</a></div></article><article class="card"><h3>UCA Maps v3</h3><p class="m">Mobile development · thesis team · 2023</p><p>Thesis project: we continued an existing app and migrated it fully to Flutter. It plots a route from point A to point B inside the UCA campus using Mapbox.</p><ul><li>Selected as a featured university project</li></ul><ul class="tags"><li>Flutter</li><li>Mapbox</li></ul></article><article class="card"><h3>Romero para todos</h3><p class="m">Development · 2024</p><p>App built with Flutter and WordPress.</p><ul class="tags"><li>Flutter</li><li>WordPress</li></ul></article><article class="card"><h3>Bitcoin gateway</h3><p class="m">Implementation · 2023</p><p>Bitcoin payment gateway using BTCPay Server on WordPress, hosted on LunaNode.</p><ul class="tags"><li>BTCPay Server</li><li>WordPress</li><li>LunaNode</li></ul></article></div></section>
+ <section class="blk"><h2>Stack</h2><div style="height:24px"></div><div class="grid"><div class="card"><h3>Mobile</h3><ul class="tags"><li>Flutter/Dart</li><li>Riverpod</li><li>BLoC</li><li>Cubit</li><li>Provider</li><li>Ionic</li><li>Android (Kotlin/Java)</li><li>iOS (Swift)</li></ul></div><div class="card"><h3>Backend</h3><ul class="tags"><li>Laravel (PHP)</li><li>Ruby on Rails</li><li>Node.js (Express)</li><li>TypeScript</li><li>.NET (C#)</li><li>REST APIs</li><li>Clean Architecture</li></ul></div><div class="card"><h3>Frontend</h3><ul class="tags"><li>Vue.js</li><li>Nuxt</li></ul></div><div class="card"><h3>Databases</h3><ul class="tags"><li>MongoDB</li><li>SQL</li><li>Firebase</li></ul></div><div class="card"><h3>Cloud &amp; DevOps</h3><ul class="tags"><li>AWS</li><li>Docker</li><li>Codemagic</li><li>GitHub Actions</li><li>Sentry</li></ul></div><div class="card"><h3>AI-powered development</h3><ul class="tags"><li>Claude</li><li>GitHub Copilot</li><li>Codex</li><li>Cursor</li><li>Multi-agent workflows</li></ul></div><div class="card"><h3>Leadership</h3><ul class="tags"><li>Technical leadership</li><li>Code reviews</li><li>Mentoring</li><li>Scrum/Agile</li><li>Feature-First Architecture</li><li>Vulnerability remediation</li></ul></div><div class="card"><h3>Languages</h3><ul class="tags"><li>Spanish (native)</li><li>English (B2)</li></ul></div></div></section>
+ <section class="blk"><h2>Education</h2><div style="height:24px"></div><div class="card"><h3>Computer Engineering</h3><p class="m" style="margin:0">Central American University José Simeón Cañas (UCA) · 2016 – 2021</p></div></section>
+ <section class="blk"><h2>Beyond code</h2><p class="sd">I bowl competitively with El Salvador's national team.</p><div class="grid"><div class="card"><h3>1st place</h3><p class="m">National Championship · Second category</p><p style="margin:0">National champion in the second category.</p></div><div class="card"><h3>1st place</h3><p class="m">National Triples Championship 2026</p><p style="margin:0">Triples event.</p></div><div class="card"><h3>3rd place</h3><p class="m">CONCECABOWL 2026</p><p style="margin:0">Team event, representing El Salvador.</p></div><div class="card"><h3>3rd place</h3><p class="m">Central American Championship</p><p style="margin:0">Second division, singles event.</p></div></div></section>
+ <footer><h2>Shall we build something together?</h2><p>Available now · Remote · U.S. time zones</p><div class="acts"><button data-q="mail" data-m="fabricioenrique123@gmail.com">Copy email</button><a class="wa" href="https://wa.me/50372610041" target="_blank" rel="noopener">WhatsApp ↗</a><a href="https://www.linkedin.com/in/fabricio-hernandez17" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Fabri17" target="_blank" rel="noopener">GitHub ↗</a></div><div class="acts" style="margin-top:8px"><a class="o" data-dl="en" href="../cv-en.pdf" target="_blank" rel="noopener">Download CV (PDF)</a><a data-dl="es" href="../cv-es.pdf" target="_blank" rel="noopener">Spanish CV (PDF)</a></div></footer></div></section>
+<aside id="det" hidden role="dialog" aria-modal="true" aria-label="Detalle"><div class="dp"><button class="pill x" aria-label="Cerrar">✕</button><div class="dc"></div></div></aside>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script>
+const $=s=>document.querySelector(s);
+const LANG=(()=>{const h=(location.hash||'').slice(1);if(h=='en'||h=='es')return h;if(h=='cv-en'||h=='cv-es')return h.slice(3);try{const v=localStorage.getItem('lang');if(v=='en'||v=='es')return v}catch(e){}return (navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'})();
+const EN=LANG=='en';
+const DICT={"Como desarrollador, bajé los issues de seguridad vencidos de 130 a 50 en menos de 30 días. Después me ascendieron a Tech Lead de un equipo de 5.":"As a developer, I cut overdue security issues from 130 to 50 in under 30 days. Then I was promoted to Tech Lead of a team of 5.","En First American: de mobile a backend y frontend, y Tech Lead de un equipo de 5 (ago – dic 2026).":"At First American: from mobile to backend and frontend, then Tech Lead of a team of 5 (Aug – Dec 2026).","2025 – 2026":"2025 – 2026","Como desarrollador backend y frontend, remedié las vulnerabilidades en las aplicaciones de la empresa, antes de liderar el equipo.":"As a backend and frontend developer, I remediated vulnerabilities in the company's apps, before leading the team.","Empezó como un café japonés donde cada objeto era una parte de mi CV. Luego fueron islas dentro de mi cabeza. Terminó en este viaje: islas que orbitan un agujero negro, una por cada problema que resolví.":"It started as a Japanese café where every object was a part of my CV. Then it became islands inside my head. It ended as this journey: islands orbiting a black hole, one for each problem I solved.","♪ sí":"♪ on","♪ no":"♪ off"," Música: “Limit Break” de Soundridemusic (sin copyright) · Textura de roca: three.js.":" Music: “Limit Break” by Soundridemusic (no copyright) · Rock texture: three.js."," Three.js · shaders GLSL propios · Web Audio · HTML, CSS y JavaScript sin frameworks · GitHub Pages.":" Three.js · custom GLSL shaders · Web Audio · framework-free HTML, CSS and JavaScript · GitHub Pages.","Volver":"Back","Cerrar":"Close","Ver caso":"View case","Producto propio · IA":"Own product · AI","Tech Lead · Seguridad":"Tech Lead · Security","Mobile · desde cero":"Mobile · from scratch","Flutter · rendimiento":"Flutter · performance",".NET · facturación":".NET · invoicing","Lo que construyo por mi cuenta":"What I build on my own","Un cálculo a mano → un presupuesto con IA":"A hand calculation → an AI budget","130 fallas abiertas → 50":"130 open issues → 50","Una libreta de ventas → una app":"A sales notebook → an app","Un feed que congelaba → un feed fluido":"A freezing feed → a smooth feed","Facturas a mano → FEL automática":"Hand-made invoices → automatic FEL","Una pasión → una app":"A passion → an app","presupuestos de construcción calculados con IA":"construction budgets calculated with AI","issues de seguridad vencidos, en menos de 30 días":"overdue security issues, in under 30 days","descargas · 4.7 ★ en Google Play":"downloads · 4.7 ★ on Google Play","uso de memoria en Harmonie":"memory usage in Harmonie","factura electrónica de Guatemala integrada":"Guatemala's electronic invoicing integrated","una app para jugadores de boliche":"an app for bowlers","Proyectos":"Projects","Geometría":"Geometry","Presupuestos":"Budgets","Seguridad":"Security","Salud":"Health","Logística":"Logistics","Cada problema es un mundo.":"Every problem is a world.","Créditos":"Credits","Cómo construí este sitio →":"How I built this site →","Cómo construí este sitio":"How I built this site","Detrás de escena":"Behind the scenes","Lo construí dirigiendo a Claude, un agente de IA, en una sola conversación larga. Yo definí el concepto, tomé las decisiones y revisé cada versión. La IA escribió y probó el código.":"I built it by directing Claude, an AI agent, in one long conversation. I defined the concept, made the decisions and reviewed every version. The AI wrote and tested the code.","Concepto":"Concept","Críticas reales":"Real critiques","Le pedí a la IA diagnósticos como si fuera un jurado de Awwwards y como si fuera un reclutador. Cada crítica se volvió una lista de cambios con prioridad.":"I asked the AI for diagnoses as if it were an Awwwards jury and as if it were a recruiter. Each critique became a prioritized list of changes.","Iteración":"Iteration","Más de 45 versiones: la velocidad del scroll, la tipografía, un agujero negro que tapaba mi nombre, el nombre cortado en mi teléfono.":"More than 45 versions: scroll speed, typography, a black hole covering my name, my name cut off on my phone.","Verificación":"Verification","Cada versión se probó con un navegador automatizado en celular y escritorio, en español e inglés, sin 3D y con movimiento reducido. Después la revisé yo en mi teléfono.":"Every version was tested with an automated browser on mobile and desktop, in Spanish and English, without 3D and with reduced motion. Then I reviewed it on my phone.","Lo que hice yo":"What I did","El concepto y la dirección de arte.":"The concept and art direction.","Qué entra, qué sale y en qué orden.":"What goes in, what goes out and in what order.","Los datos reales de mi carrera.":"The real data from my career.","La revisión en dispositivos reales.":"Review on real devices.","Lo que hizo la IA":"What the AI did","El código 3D, los shaders y el audio.":"The 3D code, the shaders and the audio.","Propuestas de texto que yo aprobé o corregí.":"Copy proposals that I approved or corrected.","Las pruebas automáticas de cada versión.":"Automated tests for every version.","Hecho con":"Made with","La IA multiplica la velocidad. El criterio sigue siendo humano: saber qué pedir, qué rechazar y cómo comprobarlo es el trabajo.":"AI multiplies speed. Judgment is still human: knowing what to ask for, what to reject and how to verify it is the job.","Entrar con sonido":"Enter with sound","Entrar sin sonido":"Enter muted","Desliza para despegar":"Swipe to take off","Haz scroll para despegar":"Scroll to take off","Cómo trabajo":"How I work","Escribir código ya no es lo difícil.":"Writing code is no longer the hard part.","Decidir qué construir, sí.":"Deciding what to build is.","Trabajo con agentes de IA como parte del equipo: ellos aceleran el código; yo pongo la arquitectura, el criterio y la revisión.":"I work with AI agents as part of the team: they speed up the code; I bring the architecture, the judgment and the review.","Fundación":"Foundation","Escala":"Scale","Liderazgo":"Leadership","Full-stack .NET y primeras apps en Flutter.":"Full-stack .NET and my first Flutter apps.","Cabal App: de cero a más de 300,000 descargas.":"Cabal App: from zero to 300,000+ downloads.","Próximo lanzamiento":"Next launch","Enero 2027 ↗":"January 2027 ↗","Obra + IA":"Construction + AI","Presupuestos de construcción calculados con IA":"Construction budgets calculated with AI","issues de seguridad vencidos (130 → 50) en menos de 30 días, antes de liderar el equipo":"overdue security issues (130 → 50) in under 30 days, before leading the team","proyectos propios y de universidad":"personal and university projects","Propios y de la universidad.":"Personal and university projects.","4.7 ★ en Google Play con más de 3,000 reseñas":"4.7 ★ on Google Play with 3,000+ reviews","Cosas que construí":"Things I built","Con qué trabajo":"What I work with","Boliche":"Bowling","Inicio":"Home","Contacto":"Contact","Ver más ↗":"Show more ↗","memoria":"memory","Boletas de pago generadas":"Pay stubs generated","Detalle":"Details","Campeón nacional":"National champion","Ver caso ↗":"View case ↗","Cargando":"Loading","TenPin · UCA Maps · Romero para todos · Pasarela Bitcoin":"TenPin · UCA Maps · Romero para todos · Bitcoin gateway","Ilustración de referencia":"Reference illustration","Rol":"Role","Siguiente caso":"Next case","Volver al viaje":"Back to the journey","Capturas de la app · Google Play":"App screenshots · Google Play","tekitia.com, en vivo":"tekitia.com, live","Cómo funciona":"How it works","IA":"AI","Oferta":"Bid","La geometría del proyecto define las cantidades con APU paramétricos.":"The project's geometry drives the quantities through parametric unit-price analysis.","La IA arma las partidas y tú las revisas.":"AI drafts the line items and you review them.","Del presupuesto a la oferta, en una interfaz que se siente como Excel.":"From budget to bid, in an interface that feels like Excel.","Menú":"Menu","Capítulos":"Chapters","Ir a la vista rápida del CV":"Skip to the quick CV view","Presupuestar una obra era hacer cálculos a mano. Ahora la geometría y la IA hacen el trabajo pesado.":"Budgeting a build meant doing the math by hand. Now geometry and AI do the heavy lifting.","Una app de negocio desde cero, hecha para aguantar escala. Hoy suma más de 300,000 descargas.":"A business app built from scratch to handle scale. Today it has more than 300,000 downloads.","Un feed de video que congelaba los teléfonos más modestos. Lo hice ligero.":"A video feed that froze the most modest phones. I made it light.","Facturas y planillas hechas a mano. Las automaticé dentro del mismo sistema.":"Invoices and payroll done by hand. I automated them inside the same system.","Lo que construyo cuando nadie me lo pide: una app para mi otra pasión y rutas para no perderse en el campus.":"What I build when nobody asks: an app for my other passion and routes so no one gets lost on campus.","Cada problema es un mundo. Este es el viaje por los que he resuelto.":"Every problem is a world. This is a journey through the ones I’ve solved.","Herramientas que domino. La IA es parte del equipo.":"Tools I master. AI is part of the team.","En la pista aprendí lo mismo que en el código: constancia, calma bajo presión y repetir hasta que salga bien.":"On the lanes I learned what code taught me too: consistency, calm under pressure and repeating until it’s right.","¿Cuál es tu próximo mundo?":"What’s your next world?","Tráeme el problema. Yo traigo la arquitectura y el código.":"Bring me the problem. I’ll bring the architecture and the code.","Reto 1":"Challenge 1","Reto 2":"Challenge 2","Reto 3":"Challenge 3","−62 %":"−62%","Copiar correo":"Copy email","Copiado ✓":"Copied ✓","El proyecto donde más uso la IA, de la arquitectura al producto.":"The project where I use AI the most, from architecture to product.","De 2019 a 2026, del puesto más reciente al primero.":"From 2019 to 2026, most recent first.","Propios y de la universidad. Los publicados llevan su enlace.":"Personal and university projects. Published ones include a link.","Compito en boliche con la selección de El Salvador.":"I bowl competitively with El Salvador's national team.","Campeonato Nacional · Segunda categoría":"National Championship · Second category","Campeón nacional en segunda categoría.":"National champion in the second category.","Ingeniería en Computación":"Computer Engineering","Universidad Centroamericana José Simeón Cañas (UCA)":"Central American University José Simeón Cañas (UCA)","Disponible ahora · Remoto · Horario de EE. UU.":"Available now · Remote · U.S. time zones","Stack principal":"Core stack","Vista rápida del CV":"Quick CV view","Explorar en 3D":"Explore in 3D","IA aplicada":"Applied AI","Experiencia":"Experience","Proyectos":"Projects","Educación":"Education","Fuera del código":"Beyond code","boliche":"bowling","Ver más":"Show more","CV de Fabricio Hernández":"Fabricio Hernández's CV","café":"coffee","menú":"menu","Ver detalles de":"See details of","Más":"More","Administré bases de datos y trabajé en inteligencia de negocios (BI).":"Managed databases and worked on business intelligence (BI).","App para jugadores de boliche: marcador en vivo cuadro por cuadro, estadísticas como promedio y porcentaje de strikes y spares, y práctica de lo que más te cuesta. Nació de mi otra pasión: la pista.":"App for bowlers: live frame-by-frame scoring, stats like average and strike and spare percentages, and practice for what costs you the most. Born from my other passion: the lanes.","Aquí hice de todo: punto de venta, facturación electrónica, contabilidad, planillas, bases de datos e inteligencia de negocios.":"I did a bit of everything here: point of sale, electronic invoicing, accounting, payroll, databases and business intelligence.","Backend & Frontend Developer":"Backend & Frontend Developer","Cada envío con su ubicación y estado visibles en la app.":"Every shipment's location and status visible in the app.","Como Tech Lead reestructuré la forma de trabajar: prioridades técnicas, reparto del trabajo y revisión de PRs.":"As Tech Lead I restructured how we worked: technical priorities, work distribution and PR reviews.","Conecté la factura electrónica de Guatemala (FEL) con el sistema.":"Connected Guatemala's electronic invoicing (FEL) to the system.","Construí módulos de contabilidad para negocios.":"Built accounting modules for businesses.","Contribuí a una nueva app en Ionic.":"Contributed to a new Ionic app.","Desarrollo mobile · equipo de tesis":"Mobile development · thesis team","Desarrollé funcionalidades del sistema de punto de venta, incluidos el corte Z y los cierres.":"Built point-of-sale features, including Z reports and daily closings.","Diseñé la arquitectura y desarrollé la plataforma de presupuestos de obra con IA: a partir de una partida calcula la zapata y los materiales, y genera la lista de compras, el cronograma y un chat.":"Designed the architecture and built the AI construction budgeting platform: from a single line item it calculates the footing and materials, and generates the purchase list, schedule and a chat.","Diseñé y desarrollé el sistema de planillas, que automatiza el cálculo de salarios y genera boletas de pago en lote.":"Designed and built the payroll system, which automates salary calculations and generates pay stubs in bulk.","Diseñé y desarrollé un sistema de planillas que automatiza el cálculo de salarios.":"Designed and built a payroll system that automates salary calculations.","Dos apps nativas abandonadas, desactualizadas y con vulnerabilidades.":"Two abandoned native apps, outdated and full of vulnerabilities.","E-commerce: tiendas en línea.":"E-commerce: online stores.","Empresa de EE. UU., entorno corporativo. Fui ascendiendo poco a poco: empecé como desarrollador mobile nativo, pasé a backend y frontend, y me promovieron a Tech Lead.":"U.S.-based company, corporate environment. I moved up step by step: I started as a native mobile developer, moved to backend and frontend, and was promoted to Tech Lead.","En la app de logística había que saber dónde estaba cada paquete y cómo se movía.":"The logistics app needed to know where every package was and how it moved.","Ene 2027":"Jan 2027","Entorno corporativo: procesos empresariales, estándares de código y coordinación entre equipos. Fui ascendiendo poco a poco: de desarrollador mobile nativo a backend y frontend, y luego a Tech Lead.":"Corporate environment: enterprise processes, code standards and cross-team coordination. Moved up step by step: from native mobile developer to backend and frontend, then Tech Lead.","Entretenimiento: app de un bar para ver promociones y reservar mesas.":"Entertainment: an app for a bar to browse promotions and book tables.","Facturas electrónicas emitidas desde el mismo sistema de ventas.":"Electronic invoices issued from the same sales system.","Hacer el presupuesto de una casa o un edificio toma mucho tiempo: hay que calcular con precisión zapatas, pilares y materiales, y entregar el análisis de precios unitarios para que el cliente lo revise y apruebe.":"Budgeting a house or a building takes a long time: footings, columns and materials must be calculated precisely, and the unit-price analysis delivered for the client to review and approve.","Integré la factura electrónica de Guatemala (FEL) con el sistema.":"Integrated Guatemala's electronic invoicing (FEL) with the system.","Lanzamiento previsto: enero de 2027.":"Planned launch: January 2027.","Lanzamiento: enero de 2027":"Launch: January 2027","Las actualicé por completo en Android (Kotlin) e iOS (Swift) y las volví a poner en marcha.":"I fully updated them on Android (Kotlin) and iOS (Swift) and brought them back to life.","Lideré un equipo de 5 desarrolladores: definí prioridades técnicas, repartí el trabajo, los apoyé en sus tareas y revisé sus PRs.":"Led a team of 5 developers: set technical priorities, distributed work, supported them on their tasks and reviewed their PRs.","Logística: app de envíos de productos (estilo Amazon) con el proceso logístico completo: dónde está cada paquete, cómo se mueve y sus distintos estados.":"Logistics: an Amazon-style product shipping app with the full logistics flow: where each package is, how it moves and its different states.","Los negocios en Guatemala necesitaban emitir factura electrónica desde su sistema.":"Businesses in Guatemala needed to issue electronic invoices from their system.","Migramos la app a Flutter y, con los mapas de Mapbox, trazamos rutas dentro de la universidad.":"We migrated the app to Flutter and, using Mapbox maps, plotted routes inside the university.","Mobile Developer (Android e iOS nativo)":"Mobile Developer (native Android & iOS)","Modelé el proceso logístico en la app: la ubicación de cada paquete, sus movimientos y los distintos estados del envío.":"I modeled the logistics flow in the app: each package's location, its movements and the different shipping states.","Muchos estudiantes nuevos no sabían cómo llegar a sus aulas.":"Many new students didn't know how to get to their classrooms.","Música (Harmonie): arreglé un feed infinito de videos que se congelaba en teléfonos de gama baja; calculé los videos visibles desde la posición del scroll y creé un pool de reciclaje de controladores de video, bajando el uso de memoria de 90 % a 35 %.":"Music (Harmonie): fixed an infinite video feed that froze on low-end phones; calculated on-screen videos from the scroll position and built a video-controller recycling pool, cutting memory usage from 90% to 35%.","Nos pidieron continuar una app existente: la migramos por completo a Flutter. Traza la ruta de un punto A a un punto B dentro del campus de la UCA con Mapbox.":"We were asked to continue an existing app and migrated it fully to Flutter. It plots a route from point A to point B inside the UCA campus with Mapbox.","Participé en la gestión de ciberseguridad: reportes de seguridad, detección y reporte de vulnerabilidades, y su reducción rápida.":"Took part in cybersecurity management: security reports, finding and reporting vulnerabilities, and reducing them quickly.","Participé en varios proyectos en Flutter para clientes de distintas industrias.":"Worked on several Flutter projects for clients in different industries.","Participé en varios proyectos en Flutter: música, salud, logística, tiendas en línea y la app de un bar.":"I worked on several Flutter projects: music, healthcare, logistics, online stores and an app for a bar.","Plataforma con IA para presupuestos de obra. A partir de una partida, calcula la zapata y todos los materiales, y genera la lista de compras, el cronograma y un chat. La construyo con un ingeniero civil; lanzamiento en enero de 2027.":"AI platform for construction budgets. From a single line item it calculates the footing and all materials, and generates the purchase list, schedule and a chat. I'm building it with a civil engineer; launching January 2027.","Presupuestos más rápidos y precisos, listos para revisar y aprobar.":"Faster, precise budgets, ready to review and approve.","Proyecto de tesis · 2023":"Thesis project · 2023","Proyecto de tesis: continuamos una app existente y la migramos por completo a Flutter. Traza la ruta de un punto A a un punto B dentro del campus de la UCA usando Mapbox.":"Thesis project: we continued an existing app and migrated it fully to Flutter. It plots a route from point A to point B inside the UCA campus using Mapbox.","Proyecto propio · con un ingeniero civil":"Own project · with a civil engineer","Quedaron funcionando y con 0 vulnerabilidades.":"Both back in service with 0 vulnerabilities.","Recibí dos apps nativas abandonadas (Android en Kotlin, iOS en Swift): las actualicé por completo y las volví a poner en marcha, terminando con 0 vulnerabilidades.":"Took over two abandoned native apps (Android in Kotlin, iOS in Swift), fully updated them and brought them back to life with 0 vulnerabilities.","Resolví tareas de distintos proyectos de la empresa: servicios backend con Laravel y aplicaciones web con Vue.js y Nuxt, desplegadas con Docker.":"Delivered tasks across company projects: backend services with Laravel and web applications with Vue.js and Nuxt, deployed with Docker.","Salud: app para un dispositivo que se coloca en el pecho y registra el estado de salud de los pulmones.":"Healthcare: app for a chest-worn device that records lung health.","Trabajo con un ingeniero civil, que detectó el problema y desarrolló las fórmulas complejas del sistema.":"Working with a civil engineer, who identified the problem and built the system's complex formulas.","Trabajé en un equipo internacional híbrido.":"Worked in a hybrid international team.","Un proyecto ambicioso que construyo con un ingeniero civil: una plataforma que usa IA para generar presupuestos de obra mucho más rápido.":"An ambitious project I'm building with a civil engineer: a platform that uses AI to generate construction budgets much faster.","Una plataforma con IA: a partir de una partida, el sistema calcula la zapata y todos los materiales, y genera la lista de compras, el cronograma y un chat.":"An AI platform: from a single line item, the system calculates the footing and all materials, and generates the purchase list, schedule and a chat.","Universidad Centroamericana (UCA) · tesis":"Universidad Centroamericana (UCA) · thesis","apps abandonadas rescatadas, con 0 vulnerabilidades":"abandoned apps rescued, with 0 vulnerabilities","ascensos: mobile → backend y frontend → Tech Lead":"promotions: mobile → backend & frontend → Tech Lead","lanzamiento":"launch","personas: desarrollo e ingeniería civil":"people: development and civil engineering","tipos de proyecto: música, salud, logística, e-commerce y entretenimiento":"project types: music, healthcare, logistics, e-commerce and entertainment","uso de memoria en Harmonie":"memory usage in Harmonie","¿Construimos algo juntos?":"Shall we build something together?","1,300 usuarios activos diarios":"1,300 daily active users","1.er lugar":"1st place","130 issues de seguridad vencidos en las aplicaciones de la empresa.":"130 overdue security issues across the company's applications.","3.er lugar":"3rd place","300,000+ descargas":"300,000+ downloads","300,000+ descargas y 4.2 millones de transacciones al mes.":"300,000+ downloads and 4.2 million transactions per month.","4.2 millones de transacciones al mes":"4.2 million transactions per month","Ago 2026 – Dic 2026":"Aug 2026 – Dec 2026","App construida con Flutter y WordPress.":"App built with Flutter and WordPress.","App de ventas, gastos e inventario para dueños de pequeños negocios. Desarrollé la app completa desde cero.":"Sales, expenses and inventory app for small business owners. I built the whole app from scratch.","Bajaron a 50 en menos de 30 días: −62 %.":"Down to 50 in under 30 days: −62%.","Bases de datos":"Databases","Boletas de pago generadas en lote.":"Pay stubs generated in bulk.","Boliche":"Bowling","Builds de prueba en menos de 24 h con CI/CD en Codemagic":"Test builds in under 24 h with CI/CD on Codemagic","CV en inglés (PDF)":"English CV (PDF)","CV en español (PDF)":"Spanish CV (PDF)","Calculé qué videos estaban en pantalla desde la posición del scroll y creé un pool de reciclaje de controladores de video.":"Calculated which videos were on screen from the scroll position and built a video-controller recycling pool.","Campeonato Centroamericano":"Central American Championship","Campeonato Nacional de Tripletas 2026":"National Triples Championship 2026","Cerrar":"Close","Cloud y DevOps":"Cloud & DevOps","Code reviews":"Code reviews","Configuré el servidor en DigitalOcean":"Set up the server on DigitalOcean","Configuré el servidor en DigitalOcean.":"Set up the server on DigitalOcean.","Configuré yo mismo el servidor en DigitalOcean.":"I set up the DigitalOcean server myself.","Construir desde cero una app de negocio que tenía que rendir a escala.":"Building a business app from scratch that had to perform at scale.","Construí apps de escritorio, web y mobile con .NET (C#), SQL, Express.js y Flutter.":"Built desktop, web and mobile apps with .NET (C#), SQL, Express.js and Flutter.","Contacto":"Contact","Copiado":"Copied","Desarrollo":"Development","Desarrollo con IA":"AI-powered development","Desarrollo de la plataforma y su arquitectura":"Built the platform and its architecture","Desarrollo mobile":"Mobile development","Descargar CV (PDF)":"Download CV (PDF)","Dic 2020 – May 2022":"Dec 2020 – May 2022","Diseño y desarrollo":"Design and development","El cálculo de salarios y las boletas de pago se hacían a mano.":"Salary calculations and pay stubs were done by hand.","El feed infinito de videos de Harmonie se congelaba en teléfonos de gama baja.":"Harmonie's infinite video feed froze on low-end phones.","El uso de memoria bajó de 90 % a 35 %.":"Memory usage dropped from 90% to 35%.","Empresa de EE. UU. · San Salvador":"U.S.-based company · San Salvador","Entregas en menos de 24 horas.":"Deliveries in under 24 hours.","Español (nativo)":"Spanish (native)","Flujos multiagente":"Multi-agent workflows","Flutter Developer · Tres Astronautas · 2020 – 2022":"Flutter Developer · Tres Astronautas · 2020 – 2022","Full-Stack .NET Developer · Jun 2019 – Dic 2020":"Full-Stack .NET Developer · Jun 2019 – Dec 2020","IA":"AI","APU paramétricos":"Parametric APU","Idiomas":"Languages","Implementación":"Implementation","Implementé pipelines de CI/CD en Codemagic que publican builds de prueba tras cada merge, con entregas en menos de 24 horas.":"Implemented CI/CD pipelines in Codemagic that ship test builds after every merge, delivering in under 24 hours.","Inglés (B2)":"English (B2)","Integré AWS, Firebase y un backend en Ruby on Rails, donde también construí funcionalidades.":"Integrated AWS, Firebase and a Ruby on Rails backend, where I also built features.","Integré Firebase para autenticación, bases de datos en tiempo real, almacenamiento y notificaciones push.":"Integrated Firebase for authentication, real-time databases, storage and push notifications.","Jun 2019 – Dic 2020":"Jun 2019 – Dec 2020","La plataforma corre en línea en tekitia.com.":"The platform runs live at tekitia.com.","Las versiones de prueba tardaban en llegar a quienes las revisaban.":"Test builds took too long to reach reviewers.","Lead Flutter Developer · 2022 – 2025":"Lead Flutter Developer · 2022 – 2025","Liderazgo":"Leadership","Liderazgo técnico":"Technical leadership","Llevar la plataforma a producción sin un equipo de infraestructura.":"Taking the platform to production without an infrastructure team.","Líder de desarrollo y arquitecto":"Development Lead & Architect","Líder de desarrollo y arquitecto · 2026":"Development Lead & Architect · 2026","Mar 2025 – Dic 2026":"Mar 2025 – Dec 2026","Mentoría":"Mentoring","Modalidad por equipos, representando a El Salvador.":"Team event, representing El Salvador.","Modalidad tripletas.":"Triples event.","Más productividad y un ritmo de entrega más constante.":"Higher productivity and a steadier delivery pace.","Nacional de Tripletas 2026":"National Triples 2026","Oct 2025 – Jul 2026":"Oct 2025 – Jul 2026","Organicé la infraestructura y una arquitectura Flutter Feature-First, e integré AWS, Firebase y un backend en Ruby on Rails.":"Organized the infrastructure and a Feature-First Flutter architecture, and integrated AWS, Firebase and a Ruby on Rails backend.","Pasarela Bitcoin":"Bitcoin gateway","Pasarela de pago con Bitcoin usando BTCPay Server sobre WordPress, alojada en LunaNode.":"Bitcoin payment gateway using BTCPay Server on WordPress, hosted on LunaNode.","Pipelines de CI/CD en Codemagic que publican un build de prueba después de cada merge.":"CI/CD pipelines in Codemagic that ship a test build after every merge.","Problema":"Problem","Proyecto":"Project","Proyecto propio":"Own project","Proyecto propio · tekitia.com":"Own project · tekitia.com","Reestructuré la forma de trabajar del equipo con responsabilidades y flujos claros, mejorando la productividad y el ritmo de entrega.":"Restructured how the team works with clear responsibilities and workflows, improving productivity and delivery pace.","Remediación de vulnerabilidades":"Vulnerability remediation","Remedié vulnerabilidades de seguridad en las aplicaciones de la empresa: reduje los issues de seguridad vencidos un 62 % (de 130 a 50) en menos de 30 días.":"Remediated security vulnerabilities in company applications, cutting overdue security issues by 62% (from 130 to 50) in under 30 days.","Responsable de todo el desarrollo de la app desde cero: hoy con más de 300,000 descargas, 4.2 millones de transacciones al mes y 1,300 usuarios activos diarios.":"Owned the full development of the app from scratch, now with 300,000+ downloads, 4.2 million transactions per month and 1,300 daily active users.","Resultado":"Result","Rol":"Role","Scrum/Agile":"Scrum/Agile","Segunda fuerza, modalidad individual.":"Second division, singles event.","Seleccionada como proyecto universitario destacado":"Selected as a featured university project","Seleccionada como proyecto universitario destacado.":"Selected as a featured university project.","Solución":"Solution","Sonido: no":"Sound: off","Sonido: sí":"Sound: on","Tech Lead e Ingeniero en Computación con más de 7 años diseñando y construyendo productos mobile, web y backend. Crecí de desarrollador mobile a Tech Lead en una empresa estadounidense, liderando un equipo de 5 ingenieros y remediando vulnerabilidades de seguridad. Fui responsable de todo el desarrollo mobile de Cabal App: más de 300,000 descargas y 4.2 millones de transacciones al mes. Fuerte en arquitectura de soluciones, rendimiento, CI/CD y desarrollo con IA. He trabajado con equipos de EE. UU., India, Europa y Latinoamérica.":"Tech Lead and Computer Engineer with 7+ years designing and building mobile, web and backend products. Grew from mobile developer to Tech Lead at a U.S.-based company, leading a team of 5 engineers and remediating security vulnerabilities. Owned the full mobile development of Cabal App: 300,000+ downloads and 4.2 million transactions per month. Strong in solution architecture, performance, CI/CD and AI-powered development. Experience with teams in the U.S., India, Europe and Latin America.","Tomé decisiones de arquitectura y trabajé con producto para alinear las entregas con los objetivos del negocio.":"Made architecture decisions and worked with product to align deliveries with business goals.","Tomé decisiones de producto y técnicas con el negocio, y organicé la infraestructura y la arquitectura Flutter (Feature-First) para rendir a escala.":"Made product and technical decisions with the business, and organized the infrastructure and Flutter architecture (Feature-First) for performance at scale.","Un equipo de 5 sin responsabilidades ni flujos claros.":"A team of 5 without clear responsibilities or workflows.","Universidad Centroamericana (UCA)":"Universidad Centroamericana (UCA)","años construyendo productos":"years building products","de El Salvador":"of El Salvador","de merge a build de prueba":"from merge to test build","descargas":"downloads","descargas de Cabal App":"Cabal App downloads","devs liderados":"devs led","issues de seguridad vencidos (130 → 50) en menos de 30 días":"overdue security issues (130 → 50) in under 30 days","transacciones al mes":"transactions per month","uso de memoria":"memory usage","usuarios activos diarios":"daily active users","vulnerabilidades vencidas":"overdue vulnerabilities","Mobile":"Mobile"};const PAT=[["^Siguiente: (.+)$", "Next: $1"], ["^Ver detalles de (.+)$", "See details: $1"], ["^Mi cabeza · (\\d+) islas$", "My head · $1 islands"], ["^Espressos servidos en esta visita: (\\d+)$", "Espressos served this visit: $1"], ["^(\\d+) ventas$", "$1 sales"], ["^Empleado (\\d+)$", "Employee $1"], ["^Problema$", "Problem"]].map(([r,v])=>[new RegExp(r),v]);
+function tx(s){if(typeof s!='string')return s;const t=s.trim();if(!t)return s;if(window.__H)window.__H.add(t);if(!EN)return s;const a=s.match(/^\s*/)[0],z=s.match(/\s*$/)[0];if(DICT[t]!=null)return a+DICT[t]+z;for(const [r,v] of PAT)if(r.test(t))return a+t.replace(r,v)+z;return s}
+function trDom(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode&&n.parentNode.closest('script,style')?2:1});let n;while(n=w.nextNode()){const v=tx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}root.querySelectorAll('[aria-label],[title]').forEach(e=>['aria-label','title'].forEach(k=>{if(e.hasAttribute(k))e.setAttribute(k,tx(e.getAttribute(k)))}))}
+{const P=CanvasRenderingContext2D.prototype;['fillText','strokeText','measureText'].forEach(k=>{const f=P[k];P[k]=function(t,...a){return f.call(this,tx(String(t)),...a)}})}
+{const P=CanvasRenderingContext2D.prototype;['fillText','strokeText'].forEach(k=>{const f=P[k];P[k]=function(t,x,y,mw){const W=this.canvas.width,al=this.textAlign,m=Math.max(6,W*.03);let av=al=='center'?2*Math.min(x,W-x)-2*m:(al=='right'||al=='end')?x-m:W-x-m;if(mw!=null)av=Math.min(av,mw);return av>20?f.call(this,t,x,y,av):f.call(this,t,x,y)}})}
+if(EN){document.documentElement.lang='en';document.title='Fabricio Hernández · Portfolio'}
+{const d=EN?'Fabricio Hernández, Tech Lead and Full-Stack Engineer from El Salvador. Interactive 3D portfolio and quick CV view.':'Fabricio Hernández, Tech Lead y Full-Stack Engineer de El Salvador. Portafolio 3D interactivo y vista rápida del CV.';document.querySelectorAll('meta[name=description],meta[property="og:description"]').forEach(m=>m.setAttribute('content',d))}
+trDom(document.body);
+{const b=$('#lng');b.textContent=EN?'ES':'EN';b.setAttribute('aria-label',EN?'Ver en español':'View in English');b.onclick=()=>{const o=EN?'es':'en';try{localStorage.setItem('lang',o)}catch(e){}location.hash=$('#qv').hidden?o:'../cv-'+o;setTimeout(()=>location.reload(),40)}}
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((h=='en'||h=='es')&&h!=LANG){try{localStorage.setItem('lang',h)}catch(e){}location.reload()}});
+let DL=null;try{const u=window.claude&&window.claude.use&&window.claude.use('downloads');if(u&&u.then)u.then(d=>{DL=d}).catch(()=>{})}catch(e){}
+const P={k:0x000000,n:0x233d4d,o:0xfe7f2d,m:0xeaecf0};
+const ME={name:'Fabricio Hernández',role:'Tech Lead · Full-Stack Engineer',sub:'Mobile, Backend, Frontend · Desarrollo con IA',loc:'San Salvador, El Salvador (UTC-6)',mail:'fabricioenrique123@gmail.com',tel:'+503 7261 0041',li:'https://www.linkedin.com/in/fabricio-hernandez17',liT:'linkedin.com/in/fabricio-hernandez17'};
+const STATS=[['7+','años construyendo productos'],['300K+','descargas de Cabal App'],['5','devs liderados'],['−62 %','vulnerabilidades vencidas']];
+const SUMMARY='Tech Lead e Ingeniero en Computación con más de 7 años diseñando y construyendo productos mobile, web y backend. Crecí de desarrollador mobile a Tech Lead en una empresa estadounidense, liderando un equipo de 5 ingenieros y remediando vulnerabilidades de seguridad. Fui responsable de todo el desarrollo mobile de Cabal App: más de 300,000 descargas y 4.2 millones de transacciones al mes. Fuerte en arquitectura de soluciones, rendimiento, CI/CD y desarrollo con IA. He trabajado con equipos de EE. UU., India, Europa y Latinoamérica.';
+const projects=[
+ {n:'TekitIA',d:'Plataforma con IA para presupuestos de obra. A partir de una partida, calcula la zapata y todos los materiales, y genera la lista de compras, el cronograma y un chat. La construyo con un ingeniero civil; lanzamiento en enero de 2027.',o:'Proyecto propio · con un ingeniero civil',st:['IA','APU paramétricos','DigitalOcean','Web app'],m:'Líder de desarrollo y arquitecto',y:2026,imp:['Desarrollo de la plataforma y su arquitectura','Configuré el servidor en DigitalOcean','Lanzamiento: enero de 2027'],av:'tekitia.com',url:'https://tekitia.com/'},
+ {n:'Cabal App',links:[['App Store','https://apps.apple.com/app/id1603146838'],['Google Play','https://play.google.com/store/apps/details?id=com.cabal.app']],d:'App de ventas, gastos e inventario para dueños de pequeños negocios. Desarrollé la app completa desde cero.',o:'Cabal App',st:['Flutter','Firebase','Ruby on Rails','AWS'],m:'Lead Flutter Developer',y:2022,imp:['300,000+ descargas','4.2 millones de transacciones al mes','1,300 usuarios activos diarios','4.7 ★ en Google Play con más de 3,000 reseñas','Builds de prueba en menos de 24 h con CI/CD en Codemagic'],av:'App Store · Google Play'},
+ {n:'TenPin',links:[['App Store','https://apps.apple.com/us/app/tenpin/id6819473109'],['Google Play','https://play.google.com/store/apps/details?id=com.app.tenpin']],d:'App para jugadores de boliche: marcador en vivo cuadro por cuadro, estadísticas como promedio y porcentaje de strikes y spares, y práctica de lo que más te cuesta. Nació de mi otra pasión: la pista.',o:'Proyecto propio',st:['Flutter'],m:'Diseño y desarrollo',y:2026,imp:[],av:'App Store · Google Play'},
+ {n:'UCA Maps v3',d:'Proyecto de tesis: continuamos una app existente y la migramos por completo a Flutter. Traza la ruta de un punto A a un punto B dentro del campus de la UCA usando Mapbox.',o:'Universidad Centroamericana (UCA) · tesis',st:['Flutter','Mapbox'],m:'Desarrollo mobile · equipo de tesis',y:2023,imp:['Seleccionada como proyecto universitario destacado'],av:''},
+ {n:'Romero para todos',d:'App construida con Flutter y WordPress.',o:'Proyecto',st:['Flutter','WordPress'],m:'Desarrollo',y:2024,imp:[],av:''},
+ {n:'Pasarela Bitcoin',d:'Pasarela de pago con Bitcoin usando BTCPay Server sobre WordPress, alojada en LunaNode.',o:'Proyecto',st:['BTCPay Server','WordPress','LunaNode'],m:'Implementación',y:2023,imp:[],av:''}];
+const skills=[['Mobile',['Flutter/Dart','Riverpod','BLoC','Cubit','Provider','Ionic','Android (Kotlin/Java)','iOS (Swift)']],['Backend',['Laravel (PHP)','Ruby on Rails','Node.js (Express)','TypeScript','.NET (C#)','REST APIs','Clean Architecture']],['Frontend',['Vue.js','Nuxt']],['Bases de datos',['MongoDB','SQL','Firebase']],['Cloud y DevOps',['AWS','Docker','Codemagic','GitHub Actions','Sentry']],['Desarrollo con IA',['Claude','GitHub Copilot','Codex','Cursor','Flujos multiagente']],['Liderazgo',['Liderazgo técnico','Code reviews','Mentoría','Scrum/Agile','Feature-First Architecture','Remediación de vulnerabilidades']],['Idiomas',['Español (nativo)','Inglés (B2)']]];
+const exp=[
+ {c:'TekitIA',w:'Proyecto propio · tekitia.com',d:'2026',r:[['Líder de desarrollo y arquitecto','',['Diseñé la arquitectura y desarrollé la plataforma de presupuestos de obra con IA: a partir de una partida calcula la zapata y los materiales, y genera la lista de compras, el cronograma y un chat.','Configuré el servidor en DigitalOcean.','Trabajo con un ingeniero civil, que detectó el problema y desarrolló las fórmulas complejas del sistema.','Lanzamiento previsto: enero de 2027.']]]},
+ {c:'First American',w:'Empresa de EE. UU. · San Salvador',d:'Mar 2025 – Dic 2026',x:'Entorno corporativo: procesos empresariales, estándares de código y coordinación entre equipos. Fui ascendiendo poco a poco: de desarrollador mobile nativo a backend y frontend, y luego a Tech Lead.',r:[
+  ['Tech Lead','Ago 2026 – Dic 2026',['Lideré un equipo de 5 desarrolladores: definí prioridades técnicas, repartí el trabajo, los apoyé en sus tareas y revisé sus PRs.','Reestructuré la forma de trabajar del equipo con responsabilidades y flujos claros, mejorando la productividad y el ritmo de entrega.','Participé en la gestión de ciberseguridad: reportes de seguridad, detección y reporte de vulnerabilidades, y su reducción rápida.','Tomé decisiones de arquitectura y trabajé con producto para alinear las entregas con los objetivos del negocio.']],
+  ['Backend & Frontend Developer','Oct 2025 – Jul 2026',['Resolví tareas de distintos proyectos de la empresa: servicios backend con Laravel y aplicaciones web con Vue.js y Nuxt, desplegadas con Docker.','Remedié vulnerabilidades de seguridad en las aplicaciones de la empresa: reduje los issues de seguridad vencidos un 62 % (de 130 a 50) en menos de 30 días.','Contribuí a una nueva app en Ionic.']],
+  ['Mobile Developer (Android e iOS nativo)','Mar 2025 – Oct 2025',['Recibí dos apps nativas abandonadas (Android en Kotlin, iOS en Swift): las actualicé por completo y las volví a poner en marcha, terminando con 0 vulnerabilidades.','Trabajé en un equipo internacional híbrido.']]]},
+ {c:'Cabal App',w:'',d:'Jun 2022 – Feb 2025',r:[['Lead Flutter Developer','',['Responsable de todo el desarrollo de la app desde cero: hoy con más de 300,000 descargas, 4.2 millones de transacciones al mes y 1,300 usuarios activos diarios.','Tomé decisiones de producto y técnicas con el negocio, y organicé la infraestructura y la arquitectura Flutter (Feature-First) para rendir a escala.','Implementé pipelines de CI/CD en Codemagic que publican builds de prueba tras cada merge, con entregas en menos de 24 horas.','Integré AWS, Firebase y un backend en Ruby on Rails, donde también construí funcionalidades.']]]},
+ {c:'Tres Astronautas',w:'',d:'Dic 2020 – May 2022',r:[['Flutter Developer','',['Participé en varios proyectos en Flutter para clientes de distintas industrias.','Música (Harmonie): arreglé un feed infinito de videos que se congelaba en teléfonos de gama baja; calculé los videos visibles desde la posición del scroll y creé un pool de reciclaje de controladores de video, bajando el uso de memoria de 90 % a 35 %.','Salud: app para un dispositivo que se coloca en el pecho y registra el estado de salud de los pulmones.','Logística: app de envíos de productos (estilo Amazon) con el proceso logístico completo: dónde está cada paquete, cómo se mueve y sus distintos estados.','E-commerce: tiendas en línea.','Entretenimiento: app de un bar para ver promociones y reservar mesas.','Integré Firebase para autenticación, bases de datos en tiempo real, almacenamiento y notificaciones push.']]]},
+ {c:'Grupo Lexa',w:'',d:'Jun 2019 – Dic 2020',r:[['Full-Stack .NET Developer','',['Integré la factura electrónica de Guatemala (FEL) con el sistema.','Desarrollé funcionalidades del sistema de punto de venta, incluidos el corte Z y los cierres.','Diseñé y desarrollé el sistema de planillas, que automatiza el cálculo de salarios y genera boletas de pago en lote.','Construí módulos de contabilidad para negocios.','Administré bases de datos y trabajé en inteligencia de negocios (BI).','Construí apps de escritorio, web y mobile con .NET (C#), SQL, Express.js y Flutter.']]]}];
+const EDU=['Ingeniería en Computación','Universidad Centroamericana José Simeón Cañas (UCA)','2016 – 2021'];
+const hitos=[['1.er lugar','Campeonato Nacional · Segunda categoría','Campeón nacional en segunda categoría.'],['1.er lugar','Campeonato Nacional de Tripletas 2026','Modalidad tripletas.'],['3.er lugar','CONCECABOWL 2026','Modalidad por equipos, representando a El Salvador.'],['3.er lugar','Campeonato Centroamericano','Segunda fuerza, modalidad individual.']];
+const LINKS={gh:'https://github.com/Fabri17',ghT:'github.com/Fabri17'};
+const AVL='Disponible ahora · Remoto · Horario de EE. UU.';
+const STACK=['Flutter','Node.js/TypeScript','Laravel','.NET','AWS','Claude Code'];
+function qvHTML(){const pr=p=>{const l=[];if(p.url)l.push([p.av,p.url]);(p.links||[]).forEach(x=>l.push(x));return `<article class="card${p.n=='TekitIA'?' ai':''}"><h3>${p.n}</h3><p class="m">${tx(p.m)} · ${p.y}</p><p>${p.d}</p>${p.imp.length?`<ul>${p.imp.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<ul class="tags">${p.st.map(x=>`<li>${x}</li>`).join('')}</ul>${l.length?`<div class="lk">${l.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`:''}</article>`};
+ const ex=e=>{const dm=(e.d||'').match(/(.*?)\s*·\s*([^·]*\d{4}.*)$/);const where=dm?dm[1]:'',when=dm?dm[2]:(e.d||'');const w2=tx(when).split(/\s+–\s+/);return `<article class="ti"><time><b>${w2.length==2?`${w2[0]}<span class="d2">– ${w2[1]}</span>`:w2[0]}</b>${where?tx(where):''}</time><div><h3>${e.c}</h3>${e.w?`<p class="m">${tx(e.w)}</p>`:''}${e.r.map(([t,d,b])=>`<div class="role"><b>${t}</b>${d?`<span>${tx(d)}</span>`:''}<ul>${b.slice(0,2).map(x=>`<li>${x}</li>`).join('')}</ul>${b.length>2?`<details><summary>Ver más</summary><ul>${b.slice(2).map(x=>`<li>${x}</li>`).join('')}</ul></details>`:''}</div>`).join('')}</div></article>`};
+ const dl=`<a class="o" data-dl="${LANG}" href="../cv-${LANG}.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a><a data-dl="${EN?'es':'en'}" href="../cv-${EN?'es':'en'}.pdf" target="_blank" rel="noopener">${EN?'CV en español (PDF)':'CV en inglés (PDF)'}</a>`;
+ const wa='https://wa.me/'+ME.tel.replace(/\D/g,'');
+ const ct=`<button data-q="mail" data-m="${ME.mail}">Copiar correo</button><a class="wa" href="${wa}" target="_blank" rel="noopener">WhatsApp ↗</a><a href="${ME.li}" target="_blank" rel="noopener">LinkedIn ↗</a><a href="${LINKS.gh}" target="_blank" rel="noopener">GitHub ↗</a>`;
+ const tk=projects.find(p=>p.n=='TekitIA');const sec=(h,d,c)=>`<section class="blk"><h2>${h}</h2>${d?`<p class="sd">${d}</p>`:'<div style="height:24px"></div>'}${c}</section>`;
+ return `<div class="qtop"><b><span class="l">${ME.name}</span><span class="s">Fabricio</span></b><button class="pill hi" data-q="3d">Explorar en 3D</button><button class="pill" data-q="lng">${EN?'ES':'EN'}</button></div><div class="qw">
+ <section class="hero"><h1>${ME.name}</h1><p class="hl">${ME.role.replace('Full-Stack Engineer','<span class="nw">Full-Stack Engineer</span>')}</p><p class="loc">${ME.loc}</p><p class="avl"><i></i>${AVL}</p><p class="sum">${SUMMARY}</p><ul class="chips">${STACK.map(x=>`<li>${x}</li>`).join('')}</ul><div class="acts">${dl}</div><div class="acts" style="margin-top:8px">${ct}</div></section>
+ <div class="qst">${STATS.map(([a,b])=>`<div><b>${tx(a)}</b><span>${b}</span></div>`).join('')}</div>
+ ${sec('IA aplicada','El proyecto donde más uso la IA, de la arquitectura al producto.',pr(tk))}
+ ${sec('Experiencia','De 2019 a 2026, del puesto más reciente al primero.',`<div class="tl2">${exp.filter(e=>e.c!='TekitIA').map(ex).join('')}</div>`)}
+ ${sec('Proyectos','Propios y de la universidad. Los publicados llevan su enlace.',`<div class="grid">${projects.filter(p=>p.n!='TekitIA').map(pr).join('')}</div>`)}
+ ${sec('Stack','',`<div class="grid">${skills.map(([g,l])=>`<div class="card"><h3>${g}</h3><ul class="tags">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`)}
+ ${sec('Educación','',`<div class="card"><h3>${EDU[0]}</h3><p class="m" style="margin:0">${tx(EDU[1])} · ${EDU[2]}</p></div>`)}
+ ${sec('Fuera del código','Compito en boliche con la selección de El Salvador.',`<div class="grid">${hitos.map(([a,b,c])=>`<div class="card"><h3>${a}</h3><p class="m">${b}</p><p style="margin:0">${c}</p></div>`).join('')}</div>`)}
+ <footer><h2>¿Construimos algo juntos?</h2><p>${tx(AVL)}</p><div class="acts">${ct}</div><div class="acts" style="margin-top:8px">${dl}</div></footer></div>`}
+function setInert(on){[...document.body.children].forEach(e=>{if(e.id=='qv'||e.tagName=='SCRIPT'||e.tagName=='STYLE')return;if(on){if(!e.inert){e.inert=true;e.dataset.qi=1}}else if(e.dataset.qi){e.inert=false;delete e.dataset.qi}})}
+function showQV(){const q=$('#qv');q.innerHTML=qvHTML();q.lang=LANG;q.setAttribute('aria-label',tx('CV de Fabricio Hernández'));trDom(q);q.hidden=false;q.scrollTop=0;q.classList.remove('sc');document.body.classList.add('qvo');setInert(true);try{const h1=q.querySelector('.hero h1');new IntersectionObserver(([en])=>q.classList.toggle('sc',!en.isIntersecting),{root:q,rootMargin:'-56px 0px 0px 0px'}).observe(h1)}catch(e){}q.querySelector('.hero h1').setAttribute('tabindex','-1');q.querySelector('.hero h1').focus({preventScroll:true});try{history.replaceState(null,'','#cv'+(EN?'-en':''))}catch(e){}}
+function hideQV(){$('#qv').hidden=true;document.body.classList.remove('qvo');setInert(false)}
+/* ================= AUDIO: música "Limit Break" + efectos suaves de interfaz ================= */
+const A={c:null,on:false,out:null,fx:null,nb:null};
+const MUSX={el:null,an:null,buf:null,avg:0};
+/* El contexto y la música (1.2 MB) se crean solo cuando alguien elige sonido, dentro de su toque */
+function audioInit(){if(A.c)return;try{const C=new (window.AudioContext||window.webkitAudioContext)();A.c=C;
+ A.out=C.createGain();A.out.gain.value=A.on?1:0;A.out.connect(C.destination);
+ A.fx=C.createGain();A.fx.gain.value=.75;A.fx.connect(A.out);
+ const b=C.createBuffer(1,C.sampleRate,C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;A.nb=b;
+ try{MUSX.el=new Audio('music.mp3');MUSX.el.preload='auto';MUSX.el.loop=true}catch(x){}
+ if(MUSX.el){const s=C.createMediaElementSource(MUSX.el),an=C.createAnalyser(),g=C.createGain();an.fftSize=256;an.smoothingTimeConstant=.6;g.gain.value=.85;s.connect(an);an.connect(g);g.connect(A.out);MUSX.an=an;MUSX.buf=new Uint8Array(an.frequencyBinCount)}
+}catch(e){A.c=null}}
+/* Safari (iPhone) deja el contexto en pausa hasta que algo suene dentro del gesto: lo reanudamos y tocamos un silencio */
+function audioUnlock(){const C=A.c;if(!C||C.state==='running')return;try{C.resume()}catch(x){}try{const s=C.createBufferSource();s.buffer=C.createBuffer(1,1,22050);s.connect(C.destination);s.start(0)}catch(x){}}
+function musSync(){if(!MUSX.el&&A.on&&!A.c){try{MUSX.el=new Audio('music.mp3');MUSX.el.loop=true}catch(x){}}const el=MUSX.el;if(!el)return;if(A.on&&!document.hidden){if(el.paused)el.play().catch(()=>{})}else if(!el.paused)el.pause()}
+const now=()=>A.c?A.c.currentTime:0;
+function setSound(on){audioInit();audioUnlock();A.on=on;if(A.out)A.out.gain.setTargetAtTime(on?1:0,now(),.05);sndLabel();$('#snd').setAttribute('aria-pressed',on);musSync()}
+function sndLabel(){$('#snd').textContent=tx((innerWidth<=600?'♪ ':'Sonido: ')+(A.on?'sí':'no'))}
+sndLabel();
+$('#snd').onclick=()=>setSound(!A.on);
+['pointerup','touchend','click','keydown'].forEach(ev=>addEventListener(ev,()=>{if(A.on){audioUnlock();musSync()}},true));
+document.addEventListener('visibilitychange',musSync);
+function tone(f,t,dur,type='sine',v=.1,dest=A.fx,att=.005,f2=0){const C=A.c,o=C.createOscillator(),g=C.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05)}
+function noise(t,dur,v,type,f,q=1,dest=A.fx,att=.003,f2=0){const C=A.c,s=C.createBufferSource(),fl=C.createBiquadFilter(),g=C.createGain();s.buffer=A.nb;s.loop=true;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(dest);s.start(t);s.stop(t+dur+.05)}
+const sfx={
+ tok(){if(!A.c||!A.on)return;tone(520,now(),.14,'triangle',.22,A.fx,.002,190)},
+ whoosh(){if(!A.c||!A.on)return;noise(now(),.45,.12,'bandpass',400,1,A.fx,.15,1800)}};
+
+document.addEventListener('click',e=>{const a=e.target.closest('[data-dl]');if(!a)return;if(!DL){a.setAttribute('download','Fabricio_Hernandez_CV_'+a.dataset.dl.toUpperCase()+'.pdf');a.removeAttribute('target');return}e.preventDefault();sfx.tok();const l=a.dataset.dl;fetch(a.getAttribute('href')).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>DL.save({filename:'Fabricio_Hernandez_CV_'+l.toUpperCase()+'.pdf',data:b})).catch(err=>{if(err&&err.code=='declined')return;try{window.open(a.href,'_blank')}catch(x){}})});
+/* =====================================================================
+   RECORRIDO CON SCROLL · créditos disparables
+   ===================================================================== */
+const JOBS={"i_tek": {"sub": "Líder de desarrollo y arquitecto · 2026", "intro": "Un proyecto ambicioso que construyo con un ingeniero civil: una plataforma que usa IA para generar presupuestos de obra mucho más rápido.", "stats": [["Ene 2027", "lanzamiento"], ["2", "personas: desarrollo e ingeniería civil"]], "retos": [["Hacer el presupuesto de una casa o un edificio toma mucho tiempo: hay que calcular con precisión zapatas, pilares y materiales, y entregar el análisis de precios unitarios para que el cliente lo revise y apruebe.", "Una plataforma con IA: a partir de una partida, el sistema calcula la zapata y todos los materiales, y genera la lista de compras, el cronograma y un chat.", "Presupuestos más rápidos y precisos, listos para revisar y aprobar."], ["Llevar la plataforma a producción sin un equipo de infraestructura.", "Configuré yo mismo el servidor en DigitalOcean.", "La plataforma corre en línea en tekitia.com."]]}, "i_fa": {"sub": "Mar 2025 – Dic 2026", "intro": "Empresa de EE. UU., entorno corporativo. Fui ascendiendo poco a poco: empecé como desarrollador mobile nativo, pasé a backend y frontend, y me promovieron a Tech Lead.", "stats": [["5", "devs liderados"], ["−62 %", "issues de seguridad vencidos (130 → 50) en menos de 30 días"], ["2 → 0", "apps abandonadas rescatadas, con 0 vulnerabilidades"], ["2", "ascensos: mobile → backend y frontend → Tech Lead"]], "retos": [["Dos apps nativas abandonadas, desactualizadas y con vulnerabilidades.", "Las actualicé por completo en Android (Kotlin) e iOS (Swift) y las volví a poner en marcha.", "Quedaron funcionando y con 0 vulnerabilidades."], ["130 issues de seguridad vencidos en las aplicaciones de la empresa.", "Como desarrollador backend y frontend, remedié las vulnerabilidades en las aplicaciones de la empresa, antes de liderar el equipo.", "Bajaron a 50 en menos de 30 días: −62 %."], ["Un equipo de 5 sin responsabilidades ni flujos claros.", "Como Tech Lead reestructuré la forma de trabajar: prioridades técnicas, reparto del trabajo y revisión de PRs.", "Más productividad y un ritmo de entrega más constante."]]}, "i_cabal": {"sub": "Lead Flutter Developer · 2022 – 2025", "intro": "App de ventas, gastos e inventario para dueños de pequeños negocios. Desarrollé la app completa desde cero.", "stats": [["300K+", "descargas"], ["4.2 M", "transacciones al mes"], ["1,300", "usuarios activos diarios"], ["<24 h", "de merge a build de prueba"]], "retos": [["Construir desde cero una app de negocio que tenía que rendir a escala.", "Organicé la infraestructura y una arquitectura Flutter Feature-First, e integré AWS, Firebase y un backend en Ruby on Rails.", "300,000+ descargas y 4.2 millones de transacciones al mes."], ["Las versiones de prueba tardaban en llegar a quienes las revisaban.", "Pipelines de CI/CD en Codemagic que publican un build de prueba después de cada merge.", "Entregas en menos de 24 horas."]]}, "i_harm": {"sub": "Flutter Developer · Tres Astronautas · 2020 – 2022", "intro": "Participé en varios proyectos en Flutter: música, salud, logística, tiendas en línea y la app de un bar.", "stats": [["90 → 35 %", "uso de memoria en Harmonie"], ["5", "tipos de proyecto: música, salud, logística, e-commerce y entretenimiento"]], "retos": [["El feed infinito de videos de Harmonie se congelaba en teléfonos de gama baja.", "Calculé qué videos estaban en pantalla desde la posición del scroll y creé un pool de reciclaje de controladores de video.", "El uso de memoria bajó de 90 % a 35 %."], ["En la app de logística había que saber dónde estaba cada paquete y cómo se movía.", "Modelé el proceso logístico en la app: la ubicación de cada paquete, sus movimientos y los distintos estados del envío.", "Cada envío con su ubicación y estado visibles en la app."]]}, "i_lexa": {"sub": "Full-Stack .NET Developer · Jun 2019 – Dic 2020", "intro": "Aquí hice de todo: punto de venta, facturación electrónica, contabilidad, planillas, bases de datos e inteligencia de negocios.", "stats": [], "retos": [["Los negocios en Guatemala necesitaban emitir factura electrónica desde su sistema.", "Conecté la factura electrónica de Guatemala (FEL) con el sistema.", "Facturas electrónicas emitidas desde el mismo sistema de ventas."], ["El cálculo de salarios y las boletas de pago se hacían a mano.", "Diseñé y desarrollé un sistema de planillas que automatiza el cálculo de salarios.", "Boletas de pago generadas en lote."]]}, "i_uca": {"sub": "Proyecto de tesis · 2023", "intro": "Nos pidieron continuar una app existente: la migramos por completo a Flutter. Traza la ruta de un punto A a un punto B dentro del campus de la UCA con Mapbox.", "stats": [], "retos": [["Muchos estudiantes nuevos no sabían cómo llegar a sus aulas.", "Migramos la app a Flutter y, con los mapas de Mapbox, trazamos rutas dentro de la universidad.", "Seleccionada como proyecto universitario destacado."]]}};
+const isTouch=matchMedia('(pointer:coarse)').matches,SHD=!(isTouch||innerWidth<720);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const toast=(t,ms=3500)=>{const e=$('#toast');e.textContent=tx(t);e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),ms)};
+const ex=n=>exp.find(e=>e.c==n),pj=n=>projects.find(p=>p.n==n);
+/* revelado por palabras con máscara */
+function splitWords(root){root.querySelectorAll('.chap .hook,.tagl,.chap .crole,.chap .hm b,.chap .hm span,.card h2,.hero .role,.card .eb,.cs-h h2,.cs-h .lead,.st4 b,#det h2').forEach(el=>{if(el.dataset.sp)return;el.dataset.sp=1;el.classList.add('sp');let k=0;
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType==3){const parts=c.nodeValue.split(/(\s+)/);const fr=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(p));return}const w=document.createElement('span');w.className='w';const i=document.createElement('span');i.textContent=p;i.style.setProperty('--d',k++);w.appendChild(i);fr.appendChild(w)});c.replaceWith(fr)}else if(c.nodeType==1&&!c.classList.contains('w'))walk(c)})};walk(el)})}
+const retoH=r=>`<div class="rt"><dl><dt>Problema</dt><dd>${r[0]}</dd><dt>Solución</dt><dd>${r[1]}</dd><dt class="res">Resultado</dt><dd class="res">${r[2]}</dd></dl></div>`;
+const mtH=a=>a&&a.length?`<div class="mt">${a.slice(0,4).map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('')}</div>`:'';
+const lkH=p=>{if(!p)return'';const l=[];if(p.url)l.push([p.av,p.url]);(p.links||[]).forEach(x=>l.push(x));return l.length?`<div class="lk">${l.map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n} ↗</a>`).join('')}</div>`:''};
+const dlH=()=>`<a class="btn o" data-dl="${LANG}" href="../cv-${LANG}.pdf" target="_blank" rel="noopener">Descargar CV (PDF)</a>`;
+const HOOK={"1": "Presupuestar una obra era hacer cálculos a mano. Ahora la geometría y la IA hacen el trabajo pesado.", "2": "Como desarrollador, bajé los issues de seguridad vencidos de 130 a 50 en menos de 30 días. Después me ascendieron a Tech Lead de un equipo de 5.", "3": "Una app de negocio desde cero, hecha para aguantar escala. Hoy suma más de 300,000 descargas.", "4": "Un feed de video que congelaba los teléfonos más modestos. Lo hice ligero.", "5": "Facturas y planillas hechas a mano. Las automaticé dentro del mismo sistema.", "6": "Lo que construyo cuando nadie me lo pide: una app para mi otra pasión y rutas para no perderse en el campus."};
+const CHP=(n,role,m,cap,i,title,eb)=>`<div class="chap"><p class="cn"><b>0${n}</b><span>/ 06</span></p><h2 class="ct">${title}</h2><p class="crole">${eb?`<span>${eb}</span> · `:''}<span>${role}</span></p><p class="hook">${HOOK[n]}</p><div class="hm"><b>${m}</b><span>${cap}</span></div><button class="btn more" data-more="${i}">Ver caso ↗</button></div>`;
+const job=(k,c,eb,cr,side,extra='',ch=null)=>{const J=JOBS[k];return {id:k,side,eb,cr,jk:k,title:c,chap:ch,short:ch?CHP(ch.n,J.sub,ch.m,ch.cap,ch.i,c,eb):`<p class="eb">${eb}</p><h2>${c}</h2><p class="sub">${J.sub}</p><p class="one">${J.intro}</p>${mtH((J.stats||[]).slice(0,2))}`,html:`<p class="eb">${eb}</p><h2>${c}</h2><p class="sub">${J.sub}</p><p>${J.intro}</p>${mtH(J.stats)}${J.retos.slice(0,2).map(retoH).join('')}${extra}`}};
+/* ---------- secciones ---------- */
+const ERAS=[['2019 – 2022','Fundación','.NET · FEL','Full-stack .NET y primeras apps en Flutter.'],['2022 – 2025','Escala','300K','Cabal App: de cero a más de 300,000 descargas.'],['2025 – 2026','Liderazgo','Tech Lead','En First American: de mobile a backend y frontend, y Tech Lead de un equipo de 5 (ago – dic 2026).']];
+const SEC=[
+ {id:'top',side:'c',hero:1,cr:[],nav:'Inicio',
+  html:`<h1 class="hn">${ME.name}</h1><p class="avl"><i></i>${AVL}</p><p class="role">Tech Lead · <span class="nw">Full-Stack Engineer</span></p><p class="tagl">Cada problema es un mundo. Este es el viaje por los que he resuelto.</p><ul class="chips" aria-label="Stack principal">${STACK.map(x=>`<li>${x}</li>`).join('')}</ul><div class="cta"><button class="btn o" data-q="open">Vista rápida del CV</button>${dlH()}</div><div class="hint"><span class="mouse" aria-hidden="true"></span><span>${isTouch?'Desliza para despegar':'Haz scroll para despegar'}</span></div>`},
+ {id:'num',side:'c',cr:[],nav:'Cómo trabajo',stats:1,
+  html:`<div class="nhead"><p class="eb">Cómo trabajo</p><p class="mfx">Escribir código ya no es lo difícil. <em>Decidir qué construir, sí.</em></p><p class="mfxs">Trabajo con agentes de IA como parte del equipo: ellos aceleran el código; yo pongo la arquitectura, el criterio y la revisión.</p></div><ol class="eras">${ERAS.map(([y,t,w,d])=>`<li><span class="ey">${y}</span><b class="ew">${w}</b><span class="et">${t}</span><small>${d}</small></li>`).join('')}</ol>`},
+
+ job('i_tek','TekitIA','IA aplicada',[['TekitIA',1],['IA aplicada',.42]],'l',lkH(pj('TekitIA')),{n:1,i:2,m:'Obra + IA',cap:'Presupuestos de construcción calculados con IA',mock:'tek',pj:'TekitIA'}),
+ job('i_fa','First American','Experiencia',[['First',1],['American',1],['Tech Lead',.42]],'r','',{n:2,i:3,m:'−62 %',cap:'issues de seguridad vencidos (130 → 50) en menos de 30 días, antes de liderar el equipo',mock:'fa'}),
+ job('i_cabal','Cabal App','Experiencia',[['Cabal App',1],['300K+',.6]],'l',lkH(pj('Cabal App')),{n:3,i:4,m:'300K+',cap:'descargas',mock:'cabal',pj:'Cabal App'}),
+ job('i_harm','Tres Astronautas','Experiencia',[['Tres',1],['Astronautas',.85]],'r','',{n:4,i:5,m:'90 → 35 %',cap:'uso de memoria en Harmonie',mock:'harm'}),
+ job('i_lexa','Grupo Lexa','Experiencia',[['Grupo Lexa',1],['.NET · FEL',.42]],'l','',{n:5,i:6,m:'FEL',cap:'factura electrónica de Guatemala integrada',mock:'lexa'}),
+ {id:'proy',side:'r',cr:[['Proyectos',1]],nav:'Proyectos',title:'Proyectos',chap:{n:6,i:7,mock:'proy'},short:CHP(6,'TenPin · UCA Maps · Romero para todos · Pasarela Bitcoin','4','proyectos propios y de universidad',7,'Proyectos'),
+  html:`<p class="eb">Proyectos</p><h2>Cosas que construí</h2><p>Propios y de la universidad.</p><div class="gl">${['TenPin','UCA Maps v3','Romero para todos','Pasarela Bitcoin'].map(n=>{const p=pj(n);return `<article><h3>${p.n}</h3><p class="m">${tx(p.m)} · ${p.y}</p><p>${p.d}</p><ul class="tg">${p.st.map(x=>`<li>${x}</li>`).join('')}</ul>${lkH(p)}</article>`}).join('')}</div>`},
+ {id:'stack',side:'l',cr:[['Stack',1]],nav:'Stack',short:`<p class="eb">Stack</p><h2>Con qué trabajo</h2><p class="one">Herramientas que domino. La IA es parte del equipo.</p><ul class="tg">${STACK.map(x=>`<li>${x}</li>`).join('')}</ul>`,
+  html:`<p class="eb">Stack</p><h2>Con qué trabajo</h2><div class="sk">${skills.map(([g,l])=>`<div><h3>${g}</h3><ul class="tg">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div><div class="rt"><p class="sub" style="margin:0">${tx(EDU[0])} · ${EDU[1]} · ${EDU[2]}</p></div>`},
+ {id:'bowl',side:'r',cr:[['Boliche',1],['El Salvador',.42]],nav:'Boliche',short:`<p class="eb">Fuera del código</p><h2>Boliche</h2><p class="one">En la pista aprendí lo mismo que en el código: constancia, calma bajo presión y repetir hasta que salga bien.</p><ul class="cr"><li><b>${hitos[0][0]}</b><div><span>${hitos[0][1]}</span></div></li></ul>`,
+  html:`<p class="eb">Fuera del código</p><h2>Boliche</h2><p>Compito en boliche con la selección de El Salvador.</p><ul class="cr">${hitos.map(([a,b,c])=>`<li><b>${a}</b><div><span>${b}</span><small>${c}</small></div></li>`).join('')}</ul>${lkH(pj('TenPin'))}`},
+ {id:'fin',side:'c',end:1,cr:[],nav:'Contacto',
+  html:`<p class="eb">${AVL}</p><h2>¿Cuál es tu próximo mundo?</h2><p class="tagl">Tráeme el problema. Yo traigo la arquitectura y el código.</p><a class="nx" href="https://tekitia.com/" target="_blank" rel="noopener"><span>Próximo lanzamiento</span><b>TekitIA</b><i>Enero 2027 ↗</i></a><button class="mkb" data-mk>Cómo construí este sitio →</button><div class="cta"><button class="btn o" data-q="mail" data-m="${ME.mail}">Copiar correo</button><a class="btn wa" href="https://wa.me/${ME.tel.replace(/\D/g,'')}" target="_blank" rel="noopener">WhatsApp ↗</a><a class="btn" href="${ME.li}" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="${LINKS.gh}" target="_blank" rel="noopener">GitHub ↗</a></div><div class="cta" style="margin-top:8px">${dlH()}<button class="btn" data-q="open">Vista rápida del CV</button></div><p class="fin">${ME.name} · ${ME.loc}</p>`}];
+SEC.forEach(s=>{if(!s.nav)s.nav=s.html.match(/<h2>(.*?)<\/h2>/)[1]});
+/* ---------- DOM ---------- */
+{const f=$('#flow');f.innerHTML=SEC.map((s,i)=>`<section class="s ${s.side}${s.hero?' hero':''}${s.end?' end':''}" id="s-${s.id}" data-i="${i}" aria-label="${esc(s.nav.replace(/<[^>]+>/g,''))}"><div class="pin">${s.stats?`<div class="rv">${s.html.replace('<div class="st4">','<div class="st4" style="--i:0">')}</div>`:(s.chap?`<div class="chapw rv">${s.short}</div>`:`<div class="card rv${s.short?' cmp':''}">${s.short?s.short+`<button class="btn more" data-more="${i}">Ver más ↗</button>`:s.html}</div>`)}</div></section>`).join('');
+ f.querySelectorAll('.rv').forEach(r=>[...r.children].forEach((c,i)=>c.style.setProperty('--i',i)));
+ trDom(f);
+ $('#mlist').innerHTML=SEC.map((s,i)=>{const c=s.chap;return `<li style="--i:${i}"><button data-go="${i}"><span class="mn">${c?'0'+c.n:'·'}</span><span class="mt">${tx(c?s.title:s.nav)}</span></button></li>`}).join('');
+ splitWords(f);const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.25});
+ f.querySelectorAll('.rv').forEach(r=>{if(!r.closest('.hero'))io.observe(r)})}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){VS.go(secCenter(+g.dataset.go))}
+ const q=e.target.closest('[data-q]');if(!q)return;const a=q.dataset.q;
+ if(a=='open'){sfx.tok();showQV()}
+ else if(a=='3d'){hideQV();try{history.replaceState(null,'',EN?'#en':'#es')}catch(x){}$('#cvb').focus({preventScroll:true})}
+ else if(a=='lng')$('#lng').click();
+ else if(a=='mail'){const m=q.dataset.m,done=()=>{q.textContent=tx('Copiado ✓');setTimeout(()=>{q.textContent=tx('Copiar correo')},2000)};try{navigator.clipboard.writeText(m).then(done,()=>{location.href='mailto:'+m})}catch(x){location.href='mailto:'+m}}});
+$('#cvq').onclick=()=>{sfx.tok();showQV()};
+{const vis=new Set();const io=new IntersectionObserver(es=>{es.forEach(x=>x.isIntersecting?vis.add(x.target):vis.delete(x.target));document.body.classList.toggle('cvh',vis.size>0)},{threshold:.35});setTimeout(()=>document.querySelectorAll('.s.hero .pin,.s.end .pin').forEach(el=>io.observe(el)),0)}
+let LASTF=null;const FOC='a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"]),summary';
+function activeDlg(){const b=document.body.classList;return b.contains('qvo')?$('#qv'):b.contains('deto')?$('#det'):b.contains('mo')?$('#menu'):null}
+addEventListener('keydown',e=>{if(e.key!=='Tab')return;const d=activeDlg();if(!d)return;const extra=d.id=='menu'?[$('#mb')]:[];const f=[...extra,...d.querySelectorAll(FOC)].filter(x=>x.offsetParent!==null);if(!f.length)return;
+ const i=f.indexOf(document.activeElement);if(e.shiftKey&&(i<=0)){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&(i==f.length-1||i<0)){e.preventDefault();f[0].focus()}});
+function menu(on){const m=$('#menu');if(on){LASTF=document.activeElement;$('#flow').inert=true;setTimeout(()=>{const b=m.querySelector('li.on button')||m.querySelector('button');b&&b.focus({preventScroll:true})},450);m.hidden=false;requestAnimationFrame(()=>m.classList.add('on'));document.body.classList.add('mo');sfx.whoosh();$('#mb').setAttribute('aria-expanded','true')}else{m.classList.remove('on');document.body.classList.remove('mo');$('#mb').setAttribute('aria-expanded','false');$('#flow').inert=false;if(LASTF&&LASTF.focus)LASTF.focus({preventScroll:true});setTimeout(()=>{if(!m.classList.contains('on'))m.hidden=true},600)}}
+$('#mb').onclick=()=>menu(!document.body.classList.contains('mo'));
+document.addEventListener('click',e=>{if(e.target.closest('#menu [data-go]'))menu(false);if(e.target.closest('#menu [data-q]'))menu(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('mo'))menu(false)});
+/* sonido de interfaz: un tic suave al pasar por botones */
+{let lastH=null;document.addEventListener('pointerover',e=>{const b=e.target.closest&&e.target.closest('.btn,.pill,#menu button');if(b&&b!==lastH){lastH=b;if(A.c&&A.on)tone(1800+Math.random()*200,now(),.05,'sine',.03,A.fx,.002,1400)}else if(!b)lastH=null})}
+const SHOTS={cabal:['Cv_hLeEgoeUlkKIwhXBncELlfKlbeXFNhWscYucRy67lBZPKffr0Rwp6oJkiufkEtMigl9ZWVQvkFFlGmlW0lsw','SpN1XB-JReuJazpCpr75LnloPKsintMjUXrLVuNmywGh33w-7rl8QwfyYive0Htvz35llZOHwUosYmUraW7BRw','dn8dHC8KSVMjz0NaTNQdlpLKjgsfOR9y6JHlddpuGcguz9tK1vp3Z3FggRMJKqib4-FNACOcx72UK3O_d6EDBzM'],
+ proy:['c9TOfvbQyZY_nzyp2skI0XCDPhd0qm4wO68D0_22y45EdgzluE1KAqkLRqe72s91YH4R9oqsJ1cUNWio2QVmo_w','mcoqTt1b48KhBGJHxC4K0Kp1aehXYGJI_Oga3yM4Tmky9sPfB7pupMxo_6MFEF0DXd11gogKJdL4ZPKyVfiBROU','8-R2BVn_LORLSga16Xj5E6wZjVT3d2KKs7mdONFwk9Rcytbi7pdj5hZKZleVxb63B6U-Wno1DQUTL2lqf_JLnw']};
+function webShot(img){const n=+(img.dataset.n||0);if(img.naturalWidth>=900){img.closest('.cs-m').classList.add('real');return}
+ if(n<6){img.dataset.n=n+1;setTimeout(()=>{img.src=img.dataset.src+'&r='+Date.now()},3500)}}
+const webH=url=>{const s='https://s.wordpress.com/mshots/v1/'+encodeURIComponent(url)+'?w=1280&h=800';return `<div class="shots"><div class="dev lp web"><div class="scr"><img alt="tekitia.com" data-src="${s}" src="${s}" onload="webShot(this)" onerror="this.closest('.dev').classList.add('bad')"></div><div class="base"></div></div></div>`};
+const shotsH=(k,name)=>k=='tek'?webH('https://tekitia.com/'):SHOTS[k]?`<div class="shots">${SHOTS[k].map((id,j)=>`<div class="dev ph shot"><div class="scr"><img alt="${name} · captura ${j+1}" decoding="async" src="https://play-lh.googleusercontent.com/${id}=h900" onload="this.closest('.cs-m').classList.add('real')" onerror="this.closest('.dev').classList.add('bad')"></div></div>`).join('')}</div>`:'';
+const MOCK={
+ tek:()=>`<div class="dev lp"><div class="scr"><div class="ui ui-tek"><i class="hd"></i><div class="tb">${'<p><i></i><i></i><i></i></p>'.repeat(5)}<p class="tot"><i></i><i></i></p></div><div class="chat"><i></i><i class="me"></i><i></i></div></div></div><div class="base"></div></div>`,
+ fa:()=>`<div class="dev lp"><div class="scr"><div class="ui ui-fa"><i class="hd"></i><div class="bars">${[100,92,80,66,52,44,40,38].map((h,k)=>`<i style="height:${h}%;--k:${k}"></i>`).join('')}</div><div class="rows">${[0,0,1,1,1,1].map(o=>`<p class="${o?'ok':''}"><i></i><i></i></p>`).join('')}</div></div></div><div class="base"></div></div>`,
+ cabal:()=>`<div class="dev ph"><div class="scr"><div class="ui ui-cb"><i class="hd"></i><i class="big"></i><div class="bars">${[42,55,38,61,70,58,44].map((h,k)=>`<i style="height:${h}%" class="${k==4?'o':''}"></i>`).join('')}</div>${'<p><i></i><i></i></p>'.repeat(3)}</div></div></div>`,
+ harm:()=>`<div class="dev ph"><div class="scr"><div class="ui ui-hm">${['#fe7f2d','#233d4d','#9fb0bb'].map(c=>`<div class="vd" style="--c:${c}"><b></b></div>`).join('')}</div></div></div>`,
+ lexa:()=>`<div class="dev lp"><div class="scr"><div class="ui ui-lx"><div class="inv"><i class="hd"></i>${'<p></p>'.repeat(6)}<i class="st">FEL</i></div><div class="pos">${'<i></i>'.repeat(9)}</div></div></div><div class="base"></div></div>`,
+ proy:()=>`<div class="dev ph"><div class="scr"><div class="ui ui-mp"><svg viewBox="0 0 100 180" preserveAspectRatio="none"><path d="M0 40H100M0 90H100M0 140H100M25 0V180M60 0V180M85 0V180" stroke="#1d3644" stroke-width="5"/><path class="rt" d="M18 160 C 25 120, 50 130, 58 95 S 80 50, 86 22" fill="none" stroke="#fe7f2d" stroke-width="4" stroke-linecap="round"/><circle cx="18" cy="160" r="5" fill="#9fb0bb"/><circle cx="86" cy="22" r="6" fill="#fe7f2d"/></svg></div></div></div>`};
+function mkHTML(){const st=[['01','Concepto','Empezó como un café japonés donde cada objeto era una parte de mi CV. Luego fueron islas dentro de mi cabeza. Terminó en este viaje: islas que orbitan un agujero negro, una por cada problema que resolví.'],['02','Críticas reales','Le pedí a la IA diagnósticos como si fuera un jurado de Awwwards y como si fuera un reclutador. Cada crítica se volvió una lista de cambios con prioridad.'],['03','Iteración','Más de 45 versiones: la velocidad del scroll, la tipografía, un agujero negro que tapaba mi nombre, el nombre cortado en mi teléfono.'],['04','Verificación','Cada versión se probó con un navegador automatizado en celular y escritorio, en español e inglés, sin 3D y con movimiento reducido. Después la revisé yo en mi teléfono.']];
+ return `<article class="mk"><header class="cs-h"><p class="eb">Detrás de escena</p><h2>Cómo construí este sitio</h2><p class="lead">Lo construí dirigiendo a Claude, un agente de IA, en una sola conversación larga. Yo definí el concepto, tomé las decisiones y revisé cada versión. La IA escribió y probó el código.</p></header>
+ <ol class="mk-st">${st.map(([n,h,p])=>`<li><span>${n}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join('')}</ol>
+ <div class="mk-2"><div><h3>Lo que hice yo</h3><ul><li>El concepto y la dirección de arte.</li><li>Qué entra, qué sale y en qué orden.</li><li>Los datos reales de mi carrera.</li><li>La revisión en dispositivos reales.</li></ul></div><div><h3>Lo que hizo la IA</h3><ul><li>El código 3D, los shaders y el audio.</li><li>Propuestas de texto que yo aprobé o corregí.</li><li>Las pruebas automáticas de cada versión.</li></ul></div></div>
+ <p class="mk-tec"><b>Hecho con</b> Three.js · shaders GLSL propios · Web Audio · HTML, CSS y JavaScript sin frameworks · GitHub Pages.<br><b>Créditos</b> Música: “Limit Break” de Soundridemusic (sin copyright) · Textura de roca: three.js.</p>
+ <blockquote class="mk-q">La IA multiplica la velocidad. El criterio sigue siendo humano: saber qué pedir, qué rechazar y cómo comprobarlo es el trabajo.</blockquote></article>`}
+function openMk(){openDet(-1)}
+const ISL=[{i:2,n:'TekitIA',k:'Producto propio · IA',tr:'Un cálculo a mano → un presupuesto con IA',m:'Obra + IA',cap:'presupuestos de construcción calculados con IA',h:1,c:0xfe7f2d},
+ {i:3,n:'First American',k:'Tech Lead · Seguridad',tr:'130 fallas abiertas → 50',m:'−62 %',cap:'issues de seguridad vencidos, en menos de 30 días',h:2,c:0x5aa9ff},
+ {i:4,n:'Cabal App',k:'Mobile · desde cero',tr:'Una libreta de ventas → una app',m:'300K+',cap:'descargas · 4.7 ★ en Google Play',h:3,c:0x3ddc84},
+ {i:5,n:'Tres Astronautas',k:'Flutter · rendimiento',tr:'Un feed que congelaba → un feed fluido',m:'90 → 35 %',cap:'uso de memoria en Harmonie',h:4,c:0xc77dff},
+ {i:6,n:'Grupo Lexa',k:'.NET · facturación',tr:'Facturas a mano → FEL automática',m:'FEL',cap:'factura electrónica de Guatemala integrada',h:5,c:0xffd166},
+ {i:7,n:'Proyectos',k:'Lo que construyo por mi cuenta',tr:'Una pasión → una app',m:'TenPin',cap:'una app para jugadores de boliche',h:6,c:0xff5d8f}];
+/* ---- construcciones: arquitectura realista (concreto, metal, vidrio, luz cálida) ---- */
+let CONC=null;function concTex(){if(CONC)return CONC;const t=rockTex().clone();t.needsUpdate=true;t.repeat.set(.6,.6);CONC=t;return t}
+function islBuild(k,d,g,r){const C=d.c;const ct=concTex();
+ const conc=new THREE.MeshStandardMaterial({color:0x9b958d,map:ct,bumpMap:ct,bumpScale:.012,roughness:.9,metalness:0});
+ const dark=new THREE.MeshStandardMaterial({color:0x9a9ea3,map:ct,bumpMap:ct,bumpScale:.01,roughness:.7,metalness:0});
+ const metal=new THREE.MeshStandardMaterial({color:0xa9b0b5,roughness:.3,metalness:.9,envMap:envMap(),envMapIntensity:1.3});
+ const glass=new THREE.MeshStandardMaterial({color:0x33495a,roughness:.1,metalness:.3,envMap:envMap(),envMapIntensity:2.2});
+ const warm=new THREE.MeshStandardMaterial({color:0x1a1208,emissive:0xffb26b,emissiveIntensity:.9,roughness:.6});
+ const beac=new THREE.MeshStandardMaterial({color:C,emissive:C,emissiveIntensity:2.2,roughness:.4});
+ const Y=.17,BX={hit:[]},lights=[];
+ const B=(w,h,dd,m,x,y,z,p=g)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);o.position.set(x,y,z);p.add(o);return o};
+ const Cy=(rt,rb,h,m,x,y,z,s=20,p=g)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,s),m);o.position.set(x,y,z);p.add(o);return o};
+ const win=(w,h,x,y,z,ry=0,p=g)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),warm);o.position.set(x,y,z);o.rotation.y=ry;p.add(o);return o};
+ const beacon=(x,y,z)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),beac);s.position.set(x,y,z);g.add(s);lights.push(s);return s};
+ if(k===0){/* TekitIA: torre en obra, mitad terminada y mitad estructura */
+  B(.9,.06,.9,conc,0,Y+.03,0);for(let f=0;f<3;f++){B(.62,.36,.62,conc,-.08,Y+.24+f*.38,-.06);for(let w=0;w<3;w++){win(.12,.16,-.25+w*.17,Y+.24+f*.38,.252)}}
+  for(let f=0;f<3;f++){for(const [x,z] of [[-.38,-.36],[.22,-.36],[-.38,.24],[.22,.24]])B(.035,.38,.035,metal,x,Y+1.37+f*.38,z);B(.66,.03,.66,dark,-.08,Y+1.18+f*.38,-.06)}
+  B(.05,2.6,.05,metal,.42,Y+1.3,.3);B(1.2,.04,.04,metal,.2,Y+2.58,.3);beacon(.78,Y+2.6,.3);lights.push(beacon(-.08,Y+2.3,-.06))}
+ if(k===1){/* First American: cúpula de seguridad con nervaduras y antena */
+  Cy(.62,.66,.18,dark,0,Y+.09,0,32);const dm=new THREE.Mesh(new THREE.SphereGeometry(.55,40,20,0,Math.PI*2,0,Math.PI/2),metal);dm.position.y=Y+.18;g.add(dm);
+  for(let i=0;i<8;i++){const rb=new THREE.Mesh(new THREE.TorusGeometry(.555,.012,6,40,Math.PI),dark);rb.position.y=Y+.18;rb.rotation.y=i/8*Math.PI;g.add(rb)}
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(.64,.012,6,64),beac);ring.rotation.x=Math.PI/2;ring.position.y=Y+.19;g.add(ring);lights.push(ring);
+  Cy(.015,.02,.8,metal,.0,Y+1.1,0,8);B(.3,.012,.012,metal,0,Y+1.3,0);beacon(0,Y+1.52,0)}
+ if(k===2){/* Cabal: pequeño barrio de comercios con vitrinas iluminadas */
+  [[-.35,-.25,.42,.34],[.25,-.3,.34,.46],[-.3,.32,.36,.28],[.32,.28,.4,.38]].forEach(([x,z,w,h],i)=>{B(w,h,w*.8,i%2?conc:dark,x,Y+h/2,z);win(w*.8,h*.38,x,Y+h*.3,z+w*.4+.002);B(w*.86,.02,.12,metal,x,Y+h*.62,z+w*.45)});
+  B(.12,.9,.12,conc,0,Y+.45,0);beacon(0,Y+.93,0)}
+ if(k===3){/* Tres Astronautas: anfiteatro escalonado con torre de luz */
+  for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.75-i*.13,.75-i*.13,.07,40,1,false,Math.PI*.15,Math.PI*1.2),conc);s.position.y=Y+.035+i*.07;g.add(s)}
+  B(.5,.04,.3,dark,0,Y+.03,.42);for(const x of [-.32,.32]){Cy(.02,.025,1.1,metal,x,Y+.55,.5,8);B(.14,.08,.06,warm,x,Y+1.1,.5)}beacon(0,Y+.5,-.55)}
+ if(k===4){/* Grupo Lexa: archivo con aletas verticales */
+  B(1.05,.34,.5,conc,0,Y+.17,0);for(let i=0;i<11;i++)B(.022,.36,.08,dark,-.5+i*.1,Y+.18,.27);win(1,.1,0,Y+.2,.252);
+  B(.4,.5,.4,dark,-.25,Y+.59,-.05);B(.3,.3,.3,conc,.25,Y+.49,-.05);win(.3,.06,-.25,Y+.7,.152);beacon(-.25,Y+.86,-.05)}
+ if(k===5){/* Proyectos: observatorio */
+  Cy(.38,.42,.42,conc,0,Y+.21,0,32);const dm=new THREE.Mesh(new THREE.SphereGeometry(.4,32,16,0,Math.PI*2,0,Math.PI/2),metal);dm.position.y=Y+.42;g.add(dm);
+  B(.12,.42,.02,glass,0,Y+.62,.36).rotation.x=-.5;win(.16,.08,0,Y+.12,.42);const tl=Cy(.05,.06,.5,dark,0,Y+.7,.18,12);tl.rotation.x=-.9;beacon(.3,Y+.45,.3)}
+ BX.hit=[...g.children];BX.anim=(dt,t,pu)=>{lights.forEach((l,i)=>{l.material.emissiveIntensity=1.2+Math.max(0,Math.sin(t*2.2+i*1.7))*1.8+pu*1.2})};return BX}
+
+function caseHTML(i){const s=SEC[i],C=s.chap,J=s.jk?JOBS[s.jk]:null;const nx=SEC.findIndex((q,k)=>k>i&&q.chap);
+ const hd=`<header class="cs-h"><p class="cn"><b>0${C.n}</b><span>/ 06</span></p><h2>${s.title}</h2>${J?`<p class="sub">${J.sub}</p><p class="lead">${J.intro}</p>`:''}</header>`;
+ const mk=`<figure class="cs-m">${shotsH(C.mock,C.mock=='proy'?'TenPin':s.title)}<div class="ill">${MOCK[C.mock]()}</div><figcaption><span class="c1">Ilustración de referencia</span><span class="c2">${C.mock=='tek'?'tekitia.com, en vivo':'Capturas de la app · Google Play'}</span></figcaption></figure>`;
+ if(!J)return hd+mk+`<div class="cs-pj">${s.html.replace(/^.*?<div class="gl">/s,'<div class="gl">')}</div>`+csNav(nx);
+ const mets=J.stats&&J.stats.length?`<div class="cs-st">${J.stats.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`:'';
+ const how=C.mock=='tek'?`<section class="cs-r cs-how"><p class="idx">Cómo funciona</p><div class="cols"><div><h4>Geometría</h4><p>La geometría del proyecto define las cantidades con APU paramétricos.</p></div><div><h4>IA</h4><p>La IA arma las partidas y tú las revisas.</p></div><div class="res"><h4>Oferta</h4><p>Del presupuesto a la oferta, en una interfaz que se siente como Excel.</p></div></div></section>`:'';
+ const rts=how+J.retos.map((r,k)=>`<section class="cs-r"><p class="idx">Reto ${k+1}</p><div class="cols"><div><h4>Problema</h4><p>${r[0]}</p></div><div><h4>Solución</h4><p>${r[1]}</p></div><div class="res"><h4>Resultado</h4><p>${r[2]}</p></div></div></section>`).join('');
+ const E=ex(s.title),roles=E?`<section class="cs-ro"><h3>Rol</h3>${E.r.map(([t,d,b])=>`<div><p class="rt2"><b>${t}</b>${d?`<span>${tx(d)}</span>`:''}</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</section>`:'';
+ const p=C.pj?pj(C.pj):null;const st=p?`<ul class="tg">${p.st.map(x=>`<li>${x}</li>`).join('')}</ul>`:'';
+ return hd+mets+mk+rts+roles+st+(p?lkH(p):'')+csNav(nx)}
+function csNav(nx){return `<nav class="cs-n">${nx>0?`<button class="btn o" data-more="${nx}"><span>Siguiente caso</span>: ${SEC[nx].title} →</button>`:''}<button class="btn" data-close="1">Volver al viaje</button></nav>`}
+function openDet(i){if(!document.body.classList.contains('deto'))LASTF=document.activeElement;$('#flow').inert=true;$('.top').inert=true;const d=$('#det'),c=d.querySelector('.dc');const isC=i<0||!!SEC[i].chap;d.classList.toggle('case',isC);c.classList.remove('in');c.innerHTML=i<0?mkHTML():isC?caseHTML(i):SEC[i].html;
+ d.style.setProperty('--x','50%');d.style.setProperty('--y','50%');if(isC&&!RM&&ok3d&&!document.body.classList.contains('deto')){const o=typeof ISLS!=='undefined'?ISLS.find(q=>q.d.i==i):null;if(o){const v=o.root.position.clone().project(cam);if(v.z<1&&Math.abs(v.x)<1.2&&Math.abs(v.y)<1.2){d.style.setProperty('--x',((v.x+1)/2*100).toFixed(1)+'%');d.style.setProperty('--y',((1-v.y)/2*100).toFixed(1)+'%')}}document.body.classList.add('dive');if(A.c&&A.on)sfx.whoosh&&sfx.whoosh()}trDom(c);splitWords(c);d.hidden=false;void d.offsetWidth;requestAnimationFrame(()=>{d.classList.add('on');setTimeout(()=>c.classList.add('in'),120)});c.scrollTop=0;document.body.classList.add('deto');sfx.tok();d.querySelector('.x').focus({preventScroll:true})}
+function closeDet(){const d=$('#det');d.classList.remove('on');setTimeout(()=>document.body.classList.remove('dive'),80);document.body.classList.remove('deto');$('#flow').inert=false;$('.top').inert=false;if(LASTF&&LASTF.focus)LASTF.focus({preventScroll:true});setTimeout(()=>{if(!d.classList.contains('on'))d.hidden=true},350)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-mk]')){if(document.body.classList.contains('mo'))menu(false);openMk();return}const m=e.target.closest('[data-more]');if(m){openDet(+m.dataset.more);return}if(e.target.closest('#det .x')||e.target.closest('[data-close]')||e.target.id=='det'){closeDet()}});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('deto'))closeDet()});
+if((location.hash||'').startsWith('#cv'))setTimeout(showQV,0);
+/* ---------- scroll → progreso ---------- */
+let SC=[];function measure(){const vh=innerHeight;SC=[...$('#flow').children].map(el=>{const r=el.getBoundingClientRect(),top=r.top+scrollY;return Math.max(0,top+r.height/2-vh/2)});SC[0]=0}
+function secCenter(i){return SC[i]||0}
+function scrollPos(){const y=scrollY;if(y<=SC[0])return 0;for(let i=0;i<SC.length-1;i++){if(y<SC[i+1])return i+(y-SC[i])/Math.max(1,SC[i+1]-SC[i])}return SC.length-1}
+/* ---------- scroll con velocidad de crucero ----------
+   Toma el control del scroll: la rueda, el dedo y el teclado mueven un
+   objetivo, y la página viaja hacia él con una velocidad máxima. Un swipe
+   muy fuerte no salta secciones: el impulso extra se descarta. */
+const VS={y:0,t:0,set:-1,on:false,
+ top(){return Math.max(0,document.documentElement.scrollHeight-innerHeight)},
+ push(d){if(!this.on)return;this.t=Math.min(this.top(),Math.max(0,this.t+d))},
+ go(y){y=Math.min(this.top(),Math.max(0,y));if(!this.on){scrollTo({top:y,behavior:RM?'auto':'smooth'});return}this.t=y},
+ step(dt){if(!this.on)return;if(Math.abs(scrollY-this.set)>2&&this.set>=0){this.y=this.t=scrollY}
+  const d=this.t-this.y;this.y=Math.abs(d)<.4?this.t:this.y+d*(1-Math.exp(-dt*7.5));const r=Math.round(this.y);if(r!==Math.round(scrollY))scrollTo(0,r);this.set=r}};
+/* Escritorio: rueda con inercia suave (sin límite). Táctil: scroll nativo del sistema. */
+/* Bloqueo del scroll mientras se elige con o sin sonido */
+{const lk=()=>document.body.classList.contains('loading');const stop=e=>{if(lk()&&e.cancelable)e.preventDefault()};
+ addEventListener('wheel',stop,{passive:false});addEventListener('touchmove',stop,{passive:false});
+ addEventListener('keydown',e=>{if(lk()&&['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(e.key)&&!(e.target.closest&&e.target.closest('button')))e.preventDefault()});
+ addEventListener('scroll',()=>{if(lk()&&scrollY)scrollTo(0,0)})}
+function vsInit(){if(isTouch)return;VS.on=true;VS.y=VS.t=VS.set=scrollY;const skip=e=>document.body.classList.contains('qvo')||document.body.classList.contains('deto')||document.body.classList.contains('loading')||(e.target.closest&&e.target.closest('#qv,#det'));
+ addEventListener('wheel',e=>{if(skip(e)||e.ctrlKey)return;e.preventDefault();VS.push(e.deltaY*(e.deltaMode==1?16:e.deltaMode==2?innerHeight:1))},{passive:false});
+ addEventListener('keydown',e=>{if(skip(e)||(e.target.closest&&e.target.closest('input,textarea')))return;const h=innerHeight;let d=0;
+  if(e.key=='ArrowDown')d=h*.2;else if(e.key=='ArrowUp')d=-h*.2;else if(e.key=='PageDown'||(e.key==' '&&!e.target.closest('button,a')))d=h*.85;else if(e.key=='PageUp')d=-h*.85;
+  else if(e.key=='Home'){e.preventDefault();VS.go(0);return}else if(e.key=='End'){e.preventDefault();VS.go(VS.top());return}
+  if(d){e.preventDefault();VS.push(d)}});
+ addEventListener('resize',()=>{VS.y=VS.t=VS.set=scrollY})}
+function noEngine(){if(window.__ne)return;window.__ne=1;document.body.classList.add('nogl');document.body.classList.remove('loading');const l=$('#ld');if(l)l.remove();try{showQV();const q=$('#qv');q.classList.add('solo')}catch(x){}}
+addEventListener('error',()=>{if($('#ld')&&!window.__ld)noEngine()});
+setTimeout(()=>{if($('#ld')&&!window.__ld)noEngine()},15000);
+if(!window.THREE){noEngine();throw new Error('three.js no disponible')}
+/* ======================= 3D · LA SINGULARIDAD ======================= */
+const LOW=isTouch||innerWidth<720;
+let R,scene,cam,ok3d=true;
+try{R=new THREE.WebGLRenderer({canvas:$('#c'),antialias:!LOW,powerPreference:'high-performance'});}catch(e){ok3d=false;document.body.classList.add('nogl')}
+const BG=0x020305;let FOV0=50;
+if(ok3d){R.setPixelRatio(Math.min(devicePixelRatio,LOW?1.5:2));R.setClearColor(BG,1);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+/* sombras reales de los edificios sobre la roca (solo en equipos con potencia) */
+if(SHD){R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap}R.outputEncoding=THREE.sRGBEncoding;
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(FOV0,1,.1,1200);scene.add(cam);
+ scene.add(new THREE.HemisphereLight(0x8aa4bf,0x0a0705,.22));
+ const disk=new THREE.PointLight(0xffa860,2.4,140,1.1);disk.position.set(0,0,0);scene.add(disk);
+ const rim=new THREE.DirectionalLight(0x9ec3ff,.55);rim.position.set(-30,18,-40);scene.add(rim);
+ const key=new THREE.DirectionalLight(0xffe2c4,SHD?.7:.35);key.position.set(20,30,30);scene.add(key);
+ if(SHD){key.castShadow=true;const sc=key.shadow.camera;sc.left=sc.bottom=-32;sc.right=sc.top=32;sc.near=1;sc.far=110;sc.updateProjectionMatrix();key.shadow.mapSize.set(2048,2048);key.shadow.bias=-.0006;key.shadow.normalBias=.02;key.shadow.radius=3}
+ /* luz frontal suave que viaja con la cámara: los edificios ya no quedan negros */
+ const fill=new THREE.DirectionalLight(0xdfe6f0,.5);fill.position.set(.4,.6,0);fill.target.position.set(0,0,-1);cam.add(fill);cam.add(fill.target)}
+const NOISE=`
+vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;}vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);}vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+float snoise(vec3 v){const vec2 C=vec2(1./6.,1./3.);const vec4 D=vec4(0.,.5,1.,2.);vec3 i=floor(v+dot(v,C.yyy));vec3 x0=v-i+dot(i,C.xxx);
+vec3 g=step(x0.yzx,x0.xyz);vec3 l=1.-g;vec3 i1=min(g.xyz,l.zxy);vec3 i2=max(g.xyz,l.zxy);vec3 x1=x0-i1+C.xxx;vec3 x2=x0-i2+C.yyy;vec3 x3=x0-D.yyy;
+i=mod289(i);vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+float n_=.142857142857;vec3 ns=n_*D.wyz-D.xzx;vec4 j=p-49.*floor(p*ns.z*ns.z);vec4 x_=floor(j*ns.z);vec4 y_=floor(j-7.*x_);
+vec4 x=x_*ns.x+ns.yyyy;vec4 y=y_*ns.x+ns.yyyy;vec4 h=1.-abs(x)-abs(y);vec4 b0=vec4(x.xy,y.xy);vec4 b1=vec4(x.zw,y.zw);
+vec4 s0=floor(b0)*2.+1.;vec4 s1=floor(b1)*2.+1.;vec4 sh=-step(h,vec4(0.));vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+vec3 p0=vec3(a0.xy,h.x);vec3 p1=vec3(a0.zw,h.y);vec3 p2=vec3(a1.xy,h.z);vec3 p3=vec3(a1.zw,h.w);
+vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));p0*=norm.x;p1*=norm.y;p2*=norm.z;p3*=norm.w;
+vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.);m=m*m;return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));}
+float fbm(vec3 p){float f=0.,a=.5;for(int i=0;i<5;i++){f+=a*snoise(p);p*=2.03;a*=.5;}return f;}
+float fade(float d){return 1.-smoothstep(110.,165.,d);}`;
+function bhMat(){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},absorb:{value:0},fadeD:{value:1},incl:{value:.13}},
+ vertexShader:`varying vec2 vU;varying float vD;void main(){vU=uv*2.-1.;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:NOISE+`
+#define STEPS ${LOW?80:120}
+ uniform float t,absorb,fadeD,incl;varying vec2 vU;varying float vD;
+ float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+ vec3 stars(vec3 d){vec3 c=vec3(0.);for(int i=0;i<2;i++){float sc=i==0?140.:360.;vec3 q=d*sc;vec3 id=floor(q);float h=hs(id);if(h>.982){vec3 f=fract(q)-.5;c+=mix(vec3(1.,.85,.7),vec3(.75,.85,1.),hs(id+3.))*exp(-dot(f,f)*55.)*(h-.982)*70.;}}
+  float n=fbm(d*3.)*.5+.5;c+=vec3(.25,.12,.06)*pow(n,4.)*.6;return c;}
+ vec3 hot(float T){return T>1.?mix(vec3(1.,.85,.6),vec3(1.,.97,.92),clamp(T-1.,0.,1.)):mix(vec3(.55,.1,.02),vec3(1.,.55,.18),T);}
+ void main(){vec2 uv=vU;float L=length(uv);if(L>1.)discard;
+  vec3 ro=vec3(0.,sin(incl)*24.,-cos(incl)*24.);vec3 fw=normalize(-ro);vec3 rt=normalize(cross(vec3(0.,1.,0.),fw));vec3 up=cross(fw,rt);
+  vec3 rd=normalize(fw+(uv.x*rt+uv.y*up)*.6);vec3 p=ro,v=rd;vec3 cc=cross(p,v);float h2=dot(cc,cc);
+  vec3 col=vec3(0.);float a=0.;float hit=0.;float dimm=1.-absorb*.5;
+  for(int i=0;i<STEPS;i++){float r=length(p);float dt=clamp(.07*r,.03,1.5);vec3 acc=-1.5*h2*p/pow(r,5.);vec3 np=p+v*dt;v+=acc*dt;
+   if(p.y*np.y<0.){vec3 q=mix(p,np,p.y/(p.y-np.y));float rr=length(q.xz);if(rr>2.3&&rr<12.){float ang=atan(q.z,q.x);
+     float om=t*1.6/pow(rr,1.5);float tw=fbm(vec3(rr*1.3,cos(ang+om)*2.2,sin(ang+om)*2.2))*.5+.5;float tw2=fbm(vec3(rr*4.,cos(ang*3.+om*2.)*3.,sin(ang*3.+om*2.)*3.))*.5+.5;
+     vec3 od=normalize(vec3(-q.z,0.,q.x));float g=1.+.62*dot(od,-normalize(v));float T=pow(2.6/rr,.85)*1.25;
+     float da=smoothstep(2.3,3.1,rr)*smoothstep(12.,6.5,rr)*(.35+.65*tw*tw2*1.6);da=clamp(da,0.,1.);
+     vec3 dc=hot(T*g)*T*2.2*pow(max(g,.15),3.)*(.5+tw)*dimm;col+=dc*da*(1.-a);a+=da*(1.-a)*.92;if(a>.985)break;}}
+   p=np;if(dot(p,p)<1.){hit=1.;break;}if(r>48.)break;}
+  if(hit<.5){vec3 d=normalize(v);float defl=1.-dot(d,rd);float ea=smoothstep(.012,.11,defl);col+=stars(d)*(1.-a)*ea*(1.-absorb*.9);a=max(a,ea*.97);}else a=1.;
+  float edge=smoothstep(1.,.78,L);float f=fadeD*(1.-smoothstep(110.,165.,vD));gl_FragColor=vec4(col*f,a*edge*f);}`})}
+let ENV=null,ROCK=null;function envMap(){if(ENV)return ENV;const fs=[];for(let f=0;f<6;f++){const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,f==2?'#2a3946':'#0b1218');gr.addColorStop(1,f==3?'#000':'#05080c');g.fillStyle=gr;g.fillRect(0,0,128,128);
+ if(f==1){const r=g.createRadialGradient(40,40,0,40,40,70);r.addColorStop(0,'#fff3dc');r.addColorStop(.2,'#ffb070');r.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
+ if(f==0){const r=g.createRadialGradient(90,70,0,90,70,60);r.addColorStop(0,'rgba(80,150,255,.55)');r.addColorStop(1,'rgba(80,150,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)}
+ for(let i=0;i<40;i++){g.fillStyle='rgba(255,255,255,'+Math.random()*.8+')';g.fillRect(Math.random()*128,Math.random()*128,1,1)}fs.push(c)}
+ ENV=new THREE.CubeTexture(fs);ENV.needsUpdate=true;return ENV}
+function rockTex(){if(ROCK)return ROCK;ROCK=new THREE.TextureLoader().load('tex/rock.jpg');ROCK.wrapS=ROCK.wrapT=THREE.RepeatWrapping;return ROCK}
+const radial=(c0,c1)=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,c0);gr.addColorStop(1,c1);g.fillStyle=gr;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);return t};
+const cl01=x=>Math.max(0,Math.min(1,x));const ease=x=>x*x*(3-2*x);const rng=(a,b,x)=>ease(cl01((x-a)/(b-a)));
+function smoothN(g,keys){const nr=g.attributes.normal,M=new Map();for(let i=0;i<nr.count;i++){const k=keys[i];const a=M.get(k)||[0,0,0];a[0]+=nr.getX(i);a[1]+=nr.getY(i);a[2]+=nr.getZ(i);M.set(k,a)}for(let i=0;i<nr.count;i++){const a=M.get(keys[i]);const l=Math.hypot(a[0],a[1],a[2])||1;nr.setXYZ(i,a[0]/l,a[1]/l,a[2]/l)}nr.needsUpdate=true}
+let SPK=0,SPG=null;
+function spagReady(){const v=new THREE.Vector2();R.getDrawingBufferSize(v);if(!SPG){const rt=new THREE.WebGLRenderTarget(v.x,v.y,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter});
+ const m=new THREE.ShaderMaterial({uniforms:{tD:{value:rt.texture},c:{value:new THREE.Vector2(.5,.5)},k:{value:0},t:{value:0},asp:{value:1}},depthTest:false,depthWrite:false,
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`uniform sampler2D tD;uniform vec2 c;uniform float k,t,asp;varying vec2 vUv;
+  vec2 rot(vec2 p,float a){float s=sin(a),co=cos(a);return vec2(p.x*co-p.y*s,p.x*s+p.y*co);}
+  void main(){vec2 d=vUv-c;d.x*=asp;float r=length(d)+1e-4;
+   float sw=k*1.35/(r*3.+.35);vec2 dd=rot(d,sw);
+   float pull=1.+k*.55*smoothstep(1.2,.05,r);dd*=pull;
+   vec3 col=vec3(0.);float wsum=0.;const int N=18;
+   for(int i=0;i<N;i++){float f=float(i)/float(N-1);float s=1.-f*k*.62*smoothstep(.02,.5,r);vec2 q=dd*s;q.x/=asp;
+    float w=1.-f*.55;vec3 sm=vec3(texture2D(tD,c+q*(1.+.012*k)).r,texture2D(tD,c+q).g,texture2D(tD,c+q*(1.-.012*k)).b);col+=sm*w;wsum+=w;}
+   col/=wsum;col*=1.-k*.35*smoothstep(.35,1.1,r);col+=vec3(1.,.55,.2)*k*.08*smoothstep(.6,.05,r);gl_FragColor=vec4(col,1.);}`});
+ const s=new THREE.Scene();const q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),m);q.frustumCulled=false;s.add(q);SPG={rt,m,s,c:new THREE.OrthographicCamera(-1,1,1,-1,0,1),w:v.x,h:v.y}}
+ if(SPG.w!==v.x||SPG.h!==v.y){SPG.rt.setSize(v.x,v.y);SPG.w=v.x;SPG.h=v.y}SPG.m.uniforms.asp.value=v.x/v.y;
+ if(BHM){const p=BHM.getWorldPosition(new THREE.Vector3()).project(cam);const tx2=(p.x+1)/2,ty2=(p.y+1)/2;if(!SPG.cs)SPG.cs=new THREE.Vector2(tx2,ty2);SPG.cs.x+=(tx2-SPG.cs.x)*.1;SPG.cs.y+=(ty2-SPG.cs.y)*.1;SPG.m.uniforms.c.value.copy(SPG.cs)}return true}
+/* ---------- cielo: estrellas y vía láctea en un shader ---------- */
+let SKY=null;
+function makeSky(){const m=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{t:{value:0}},
+ vertexShader:`varying vec3 vD;void main(){vD=normalize(position);vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_Position=p.xyww;}`,
+ fragmentShader:NOISE+`uniform float t;varying vec3 vD;
+ float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+ vec3 st(vec3 d,float sc,float th){vec3 q=d*sc;vec3 id=floor(q);float h=hs(id);if(h<th)return vec3(0.);vec3 f=fract(q)-.5;float tw=.75+.25*sin(t*2.+h*80.);return mix(vec3(1.,.82,.66),vec3(.7,.82,1.),hs(id+7.))*exp(-dot(f,f)*60.)*(h-th)/(1.-th)*tw;}
+ void main(){vec3 d=normalize(vD);vec3 n=normalize(vec3(.35,1.,.2));float b=dot(d,n);float band=exp(-b*b*9.);
+  float f=fbm(d*3.2)*.5+.5,f2=fbm(d*9.+3.)*.5+.5;float dust=smoothstep(.45,.8,fbm(d*6.+11.)*.5+.5);
+  vec3 c=vec3(.012,.014,.022);c+=band*(vec3(.16,.12,.1)*pow(f,2.2)+vec3(.05,.07,.12)*f2)*(1.-dust*.85)*.9;
+  c+=st(d,120.,.975)*1.3+st(d,320.,.985)*.9+st(d,700.,.992)*.6;c+=band*st(d,900.,.97)*.5;
+  gl_FragColor=vec4(c,1.);}`});
+ SKY=new THREE.Mesh(new THREE.SphereGeometry(900,48,24),m);SKY.renderOrder=-10;scene.add(SKY)}
+/* ---------- agujero negro principal ---------- */
+let BHM=null,BHQ=null,BHSC=null,BHRT=null;const BHS=46,BHQS=.5,_bv=new THREE.Vector2();
+/* El agujero negro se calcula a media resolución en su propia escena y se pega en la principal (4 veces menos trabajo) */
+function makeBH(){const geo=new THREE.PlaneGeometry(BHS,BHS);BHSC=new THREE.Scene();BHM=new THREE.Mesh(geo,bhMat());BHM.frustumCulled=false;BHM.material.uniforms.absorb.value=.12;BHSC.add(BHM);
+ BHQ=new THREE.Mesh(geo,new THREE.ShaderMaterial({transparent:true,premultipliedAlpha:true,depthWrite:false,uniforms:{tB:{value:null},res:{value:new THREE.Vector2(1,1)}},
+  vertexShader:`void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform sampler2D tB;uniform vec2 res;void main(){gl_FragColor=texture2D(tB,gl_FragCoord.xy/res);}`}));
+ BHQ.renderOrder=15;BHQ.frustumCulled=false;scene.add(BHQ)}
+function bhPass(){if(!BHM)return;const cp=cam.position;BHM.material.uniforms.incl.value=Math.max(.1,Math.min(1.1,Math.atan2(cp.y,Math.hypot(cp.x,cp.z))));R.getDrawingBufferSize(_bv);const w=Math.max(2,_bv.x*BHQS|0),h=Math.max(2,_bv.y*BHQS|0);
+ if(!BHRT)BHRT=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false});else if(BHRT.width!==w||BHRT.height!==h)BHRT.setSize(w,h);
+ BHM.quaternion.copy(cam.quaternion);BHQ.quaternion.copy(cam.quaternion);cam.updateMatrixWorld();const u=BHQ.material.uniforms;u.tB.value=BHRT.texture;u.res.value.copy(_bv);
+ R.setRenderTarget(BHRT);R.setClearColor(0,0);R.render(BHSC,cam);R.setClearColor(BG,1);R.setRenderTarget(null)}
+function rnd(){bhPass();R.render(scene,cam)}
+/* ---------- islas fotorrealistas ---------- */
+function vnoise(x,y,z){const s=Math.sin(x*1.7+y*3.1)*Math.cos(z*2.3-x*1.1)+Math.sin(y*4.7+z*1.9)*.5+Math.sin(x*9.1+z*7.3+y*5.7)*.22+Math.sin(x*17.+y*13.-z*11.)*.1;return s}
+function rockIsland(k,rx){const det=LOW?4:5;const g=new THREE.IcosahedronGeometry(1,det);const p=g.attributes.position;const keys=[];const col=[];const sd=k*13.7;
+ for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);keys.push(Math.round(x*1e4)+','+Math.round(y*1e4)+','+Math.round(z*1e4));
+  const n=vnoise(x*1.3+sd,y*1.3,z*1.3-sd);let r=1+n*.11;x*=r;z*=r;y*=r;
+  if(y>.12){y=.12+(y-.12)*.12+n*.015}else{const d=Math.min(1,-y);y=y*(2.2+n*.4);const tp=1-d*.18;x*=tp;z*=tp}
+  p.setXYZ(i,x*rx,y*rx,z*rx);const top=y>.08?1:0;const sh=.45+.55*Math.max(0,Math.min(1,(y+1)/1.3));col.push(top?.9:sh*.75,top?.86:sh*.7,top?.8:sh*.66)}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();smoothN(g,keys);return g}
+function debris(rx,n){const g=new THREE.IcosahedronGeometry(1,1);const p=g.attributes.position;const keys=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);keys.push(Math.round(x*1e4)+','+Math.round(y*1e4)+','+Math.round(z*1e4));const s=1+vnoise(x*1.9+3.1,y*1.9,z*1.9-1.7)*.16;p.setXYZ(i,x*s,y*s*.8,z*s)}g.computeVertexNormals();smoothN(g,keys);
+ const m=new THREE.InstancedMesh(g,ROCKM,n);const D=[];const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),S=new THREE.Vector3(),V=new THREE.Vector3();
+ for(let i=0;i<n;i++){D.push({a:Math.random()*6.28,r:rx*(1.25+Math.random()*.9),y:(Math.random()-.6)*rx*.9,s:.05+Math.pow(Math.random(),3)*.32*rx/2,sp:(.04+Math.random()*.08)*(Math.random()<.5?-1:1),rx:Math.random()*6,ry:Math.random()*6})}
+ m.userData.D=D;m.userData.up=(dt)=>{D.forEach((d,i)=>{d.a+=d.sp*dt;d.rx+=dt*.3;V.set(Math.cos(d.a)*d.r,d.y,Math.sin(d.a)*d.r);E.set(d.rx,d.ry,0);Q.setFromEuler(E);S.setScalar(d.s);M4.compose(V,Q,S);m.setMatrixAt(i,M4)});m.instanceMatrix.needsUpdate=true};m.userData.up(0);return m}
+let ROCKM=null;const ISLS=[];
+let SHMAT=null;function SHM(){return SHMAT||(SHMAT=new THREE.MeshBasicMaterial({map:radial('rgba(0,0,0,.7)','rgba(0,0,0,0)'),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,toneMapped:false}))}
+function makeIslands(){const rt=rockTex();rt.encoding=THREE.sRGBEncoding;ROCKM=new THREE.MeshStandardMaterial({color:0xb3a89c,map:rt,bumpMap:rt,bumpScale:.035,roughness:.96,metalness:0,vertexColors:true});
+ ISL.forEach((d,k)=>{const root=new THREE.Group();const ang=-.35+k*(Math.PI*2/ISL.length),R0=21+(k%2)*3.5;root.position.set(Math.cos(ang)*R0,(k%3-1)*2.2,Math.sin(ang)*R0);scene.add(root);
+  const rx=2.3;const rock=new THREE.Mesh(rockIsland(k,rx),ROCKM);root.add(rock);
+  const cg=new THREE.Group();cg.position.y=.12*rx-.12;cg.scale.setScalar(1.7);root.add(cg);
+  /* sombra de contacto: oscurece el suelo bajo las construcciones para que no floten */
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),SHM());sh.rotation.x=-Math.PI/2;sh.position.y=.12*rx+.05;sh.scale.set(4.4,4.4,1);sh.renderOrder=2;root.add(sh);const BLD=islBuild(k,d,cg,1.35);
+  const deb=debris(rx,LOW?14:28);root.add(deb);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:radial('rgba(255,255,255,.35)','rgba(255,255,255,0)'),color:d.c,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));glow.scale.setScalar(5);glow.position.y=1.6;root.add(glow);
+  ISLS.push({d,k,root,rock,cg,BLD,deb,glow,ang,R0,y0:root.position.y,hit:[rock,...BLD.hit],ph:Math.random()*6})})}
+/* materiales más reales para las construcciones */
+/* ---------- cámara guiada por el scroll ---------- */
+function islPos(k){return ISLS[k]?ISLS[k].root.position:new THREE.Vector3()}
+function camKey(i){const nar=innerWidth<820;const S=SEC[i];const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ if(i===0){const por=innerHeight>innerWidth*1.15;return por?{p:V(0,6,100),l:V(0,-32,0)}:{p:V(0,4,nar?62:50),l:V(0,nar?-9:-5.5,0)}}
+ if(S&&S.chap){const k=S.chap.i-2;const ip=islPos(k);const o=ip.clone().setY(0).normalize();const tg=new THREE.Vector3(-o.z,0,o.x);const d=nar?13:10.5;
+  const p=ip.clone().addScaledVector(o,d).addScaledVector(tg,d*.42*(S.side=='l'?-1:1)).add(V(0,d*.32,0));const side=S.side=='l'?1:-1;
+  const look=ip.clone().add(V(0,nar?-2.2:.4,0));if(!nar){const fw=look.clone().sub(p).normalize();const rt=new THREE.Vector3().crossVectors(fw,V(0,1,0)).normalize();look.addScaledVector(rt,-side*3.1)}return {p,l:look}}
+ if(S&&S.id==='num')return {p:V(-38,22,44),l:V(0,nar?13:9,0)};
+ if(S&&S.id==='stack')return {p:V(52,34,-30),l:V(0,-2,0)};
+ if(S&&S.id==='bowl')return {p:V(-30,3,-14),l:V(0,1,0)};
+ return {p:V(nar?2:3,nar?1.2:.8,nar?13:11),l:V(0,nar?-1.6:-.6,0)}}
+const CK=[];function buildKeys(){CK.length=0;for(let i=0;i<SEC.length;i++)CK.push(camKey(i))}
+const _b=new THREE.Vector3(),_l=new THREE.Vector3();
+function camAt(pr,out,look){const i=Math.max(0,Math.min(CK.length-1,Math.floor(pr))),j=Math.min(CK.length-1,i+1);const f=pr-i,e=f*f*(3-2*f);const A0=CK[i].p,B0=CK[j].p;
+ const ta=Math.atan2(A0.z,A0.x),tb=Math.atan2(B0.z,B0.x);let dth=tb-ta;dth=((dth+Math.PI*3)%(Math.PI*2))-Math.PI;const ra=Math.hypot(A0.x,A0.z),rb=Math.hypot(B0.x,B0.z);
+ const th=ta+dth*e,rr=ra+(rb-ra)*e+Math.sin(Math.PI*e)*Math.min(14,Math.abs(dth)*9),yy=A0.y+(B0.y-A0.y)*e+Math.sin(Math.PI*e)*3;out.set(Math.cos(th)*rr,yy,Math.sin(th)*rr);look.lerpVectors(CK[i].l,CK[j].l,e)}
+/* ---------- puntero (paralaje suave) ---------- */
+const PT={x:0,y:0,tx:0,ty:0};addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;PT.tx=e.clientX/innerWidth*2-1;PT.ty=e.clientY/innerHeight*2-1},{passive:true});
+/* clic en una isla abre su caso */
+(function(){const c=$('#c');if(!c)return;let d0=null;c.addEventListener('pointerdown',e=>{d0={x:e.clientX,y:e.clientY}});c.addEventListener('pointerup',e=>{if(!d0||Math.hypot(e.clientX-d0.x,e.clientY-d0.y)>8)return;d0=null;
+ const m=new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(m,cam);let best=null,bd=1e9;ISLS.forEach(o=>{const h=rc.intersectObjects(o.hit,true);if(h.length&&h[0].distance<bd){bd=h[0].distance;best=o}});if(best)openDet(best.d.i)})})();
+/* ---------- tamaño ---------- */
+function size(){const w=innerWidth,h=innerHeight;measure();if(!ok3d)return;R.setSize(w,h,false);cam.aspect=w/h;FOV0=w<h?62:50;cam.fov=FOV0;cam.updateProjectionMatrix();buildKeys()}
+/* ---------- calidad adaptable ---------- */
+const QA={lvl:0,acc:0,n:0,bad:0};
+function quality(rdt){if(document.hidden)return;QA.acc+=rdt;QA.n++;if(QA.n<90)return;const avg=QA.acc/QA.n;QA.acc=0;QA.n=0;if(avg>1/38)QA.bad++;else QA.bad=Math.max(0,QA.bad-1);
+ if(QA.bad>=2&&QA.lvl<2){QA.bad=0;QA.lvl++;R.setPixelRatio(Math.max(.8,R.getPixelRatio()*.75));size()}}
+/* ---------- bucle ---------- */
+const clk=ok3d?new THREE.Clock():null;let PR=0,curSec=-1,SHK=0;const CP=new THREE.Vector3(),CL=new THREE.Vector3();
+function loop(){const raw=clk.getDelta(),dt=Math.min(raw,.05),t=clk.elapsedTime;VS.step(dt);
+ const cov=document.body.classList.contains('qvo')||(document.body.classList.contains('deto')&&$('#det').classList.contains('case'))||document.body.classList.contains('mo');
+ if(cov||document.hidden){requestAnimationFrame(loop);return}quality(raw);
+ const tp=scrollPos();PR+=(tp-PR)*(1-Math.exp(-dt*(RM?30:3)));
+ camAt(PR,CP,CL);PT.x+=(PT.tx-PT.x)*(1-Math.exp(-dt*3));PT.y+=(PT.ty-PT.y)*(1-Math.exp(-dt*3));
+ SHK*=Math.exp(-dt*6);const br=RM?0:1;cam.position.set(CP.x+Math.sin(t*.21)*.35*br,CP.y+Math.sin(t*.27)*.25*br-PT.y*.6*br,CP.z+Math.cos(t*.19)*.3*br);
+ _l.copy(CL);_l.x+=PT.x*1.2*br;cam.lookAt(_l);
+ const fv=FOV0+SPK*16;if(Math.abs(cam.fov-fv)>.01){cam.fov=fv;cam.updateProjectionMatrix()}
+ const cs=Math.round(PR);if(cs!=curSec){curSec=cs;[...$('#mlist').children].forEach((b,i)=>b.classList.toggle('on',i==cs))}
+ $('#prog').style.width=(PR/(SEC.length-1)*100)+'%';
+ /* agujero negro, islas y cielo */
+ if(BHM){const u=BHM.material.uniforms;u.t.value=t;BHM.quaternion.copy(cam.quaternion);const n=SEC.length-1;u.absorb.value=.12+.5*rng(n-.15,n,PR);const ni=SEC.findIndex(s=>s.id==='num');u.fadeD.value=1-.55*Math.max(0,1-Math.abs(PR-ni)*1.6)}
+ if(SKY){SKY.material.uniforms.t.value=t;SKY.position.copy(cam.position)}
+ const pu=musPulse();
+ ISLS.forEach(o=>{o.root.rotation.y+=dt*.04;o.root.position.y=o.y0+(RM?0:Math.sin(t*.5+o.ph)*.45);o.deb.userData.up(dt);if(o.BLD.anim)o.BLD.anim(dt,t,pu);o.glow.material.opacity=.35+pu*.25});
+ /* espaguetización al acercarse al final */
+ const n=SEC.length-1;SPK=RM?0:Math.pow(rng(n-1.25,n-.08,PR),1.5)*(1-.75*rng(n-.08,n,PR));
+ bhPass();if(SPK>.003&&spagReady()){R.setRenderTarget(SPG.rt);R.render(scene,cam);R.setRenderTarget(null);SPG.m.uniforms.k.value=SPK;SPG.m.uniforms.t.value=t;R.render(SPG.s,SPG.c)}else R.render(scene,cam);
+ requestAnimationFrame(loop)}
+
+/* ---------- arranque ---------- */
+addEventListener('resize',size);
+const LD={v:0,t:.05};
+(function ldTick(){LD.v+=(LD.t-LD.v)*.12;const n=Math.min(100,Math.round(LD.v*100));const el=$('#ldn');if(el)el.textContent=String(n).padStart(3,'0');const b=$('#ldb');if(b)b.style.transform=`scaleX(${LD.v})`;if(!LD.done)requestAnimationFrame(ldTick)})();
+const tick=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+async function start(){LD.t=.3;await tick();if(ok3d){makeSky();makeBH();LD.t=.55;await tick();makeIslands();if(SHD)ISLS.forEach(o=>{o.rock.receiveShadow=true;o.cg.traverse(m=>{if(m.isMesh&&!(m.material.emissive&&m.material.emissive.getHex())){m.castShadow=true;m.receiveShadow=true}})});LD.t=.8;await tick();size();try{R.compile(scene,cam);R.compile(BHSC,cam)}catch(x){}}else size();LD.t=1;await new Promise(r=>setTimeout(r,380));gate()}
+function gate(){const l=$('#ld'),g=l&&l.querySelector('.gate');if(!g){finishLoad();return}l.classList.add('gt');
+ if(ok3d){const c0=new THREE.Clock();camAt(0,CP,CL);cam.position.copy(CP);cam.lookAt(CL);(function gl(){if(LD.done)return;const t=c0.getElapsedTime();if(BHM){BHM.material.uniforms.t.value=t;BHM.quaternion.copy(cam.quaternion)}ISLS.forEach(o=>o.root.rotation.y+=.0006);rnd();requestAnimationFrame(gl)})()}g.hidden=false;setTimeout(()=>g.querySelector('button').focus({preventScroll:true}),50);
+ g.addEventListener('click',ev=>{const b=ev.target.closest('[data-gate]');if(!b||LD.done)return;if(b.dataset.gate=='1')setSound(true);finishLoad()})}
+function finishLoad(){LD.done=1;window.__ld=1;const l=$('#ld');l.classList.add('out');document.body.classList.remove('loading');setTimeout(()=>l.remove(),1100);setTimeout(()=>$('.hero .rv').classList.add('in'),RM?100:500);measure();if(ok3d){vsInit();requestAnimationFrame(loop)}}
+const fontReady=Promise.race([document.fonts&&document.fonts.load?Promise.all([document.fonts.load('300 80px "Montserrat"'),document.fonts.load('700 84px "Unbounded"')]):Promise.resolve(),new Promise(r=>setTimeout(r,1800))]);
+fontReady.then(start,start);
+addEventListener('load',()=>{measure();if(ok3d)buildKeys()});
+/* música: solo la pista generada a 150 BPM, se enciende con el botón de sonido */
+function musPulse(){if(!MUSX.an||!A.on||MUSX.el.paused)return 0;MUSX.an.getByteFrequencyData(MUSX.buf);let s=0;for(let i=1;i<6;i++)s+=MUSX.buf[i];const v=s/5/255;MUSX.avg=(MUSX.avg||v)*.97+v*.03;return Math.max(0,Math.min(1,(v-MUSX.avg)*4+v*.35))}
+
+/* ================= CURSOR Y MAGNETISMO (solo mouse) ================= */
+if(matchMedia('(pointer:fine)').matches&&!RM){const c=$('#cur'),d=c.querySelector('i'),r=c.querySelector('b');document.body.classList.add('cc');
+ let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;c.style.opacity=1},{passive:true});
+ document.addEventListener('pointerleave',()=>c.style.opacity=0);
+ const hot=e=>e.target.closest&&e.target.closest('a,button,[data-more],summary,label');
+ document.addEventListener('pointerover',e=>{const h=hot(e);c.classList.toggle('h',!!h);c.classList.toggle('g',!h&&e.target.id=='c')});
+ addEventListener('pointerdown',()=>c.classList.add('p'));addEventListener('pointerup',()=>c.classList.remove('p'));
+ (function cl(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;d.style.transform=`translate(${mx}px,${my}px)`;r.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(cl)})();
+ document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.btn,.pill');document.querySelectorAll('.mag').forEach(x=>{if(x!==b){x.style.transform='';x.classList.remove('mag')}});
+  if(!b)return;const q=b.getBoundingClientRect(),dx=e.clientX-(q.left+q.width/2),dy=e.clientY-(q.top+q.height/2);b.classList.add('mag');b.style.transform=`translate(${dx*.22}px,${dy*.3}px)`},{passive:true})}
+
+</script>
+</body>
+</html>

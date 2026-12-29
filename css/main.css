@@ -1,0 +1,134 @@
+/* ========== Escritorio: lo que rodea a la escena 3D ========== */
+:root {
+  --ink: #F4EDE0;        /* texto claro sobre la habitación */
+  --dim: #B9AE9C;        /* texto secundario */
+  --room: #110E0C;       /* la habitación de noche */
+  --wood: #6B4A31;
+  --phos: #7CFFB2;       /* verde fósforo de la pantalla */
+  --act: #E8643C;        /* naranja del teclado retro: acciones */
+  --pixel: "VT323", ui-monospace, monospace;
+  --chrome: "Pixelify Sans", "VT323", system-ui, sans-serif;
+  --text: "Atkinson Hyperlegible", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--room); color: var(--ink); font: 16px/1.55 var(--text); overflow: hidden; }
+:focus-visible { outline: 3px solid var(--phos); outline-offset: 3px; border-radius: 4px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -4rem; z-index: 50; background: var(--phos); color: #062014; padding: .6rem 1rem; border-radius: 8px; font-weight: 700; }
+.skip:focus { top: 1rem; }
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
+
+/* Barra superior */
+.top { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.25rem; pointer-events: none; }
+.top > * { pointer-events: auto; }
+.who { margin: 0; display: flex; flex-direction: column; line-height: 1.15; text-shadow: 0 2px 12px #000a; }
+.who b { font: 400 1.9rem var(--pixel); letter-spacing: .02em; }
+.who span { color: var(--dim); font-size: .9rem; }
+.tools { display: flex; align-items: center; gap: .5rem; }
+/* interruptor Simple / Técnico con una píldora que se desliza */
+.mode { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 999px; background: #1E1915e6; border: 1px solid #3A3029; }
+.mode::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); transition: transform .32s cubic-bezier(.3, 1.45, .5, 1); }
+body[data-mode="tech"] .mode::before { transform: translateX(100%); }
+.mode button { position: relative; z-index: 1; font: 700 .85rem var(--text); color: var(--dim); background: none; border: 0; padding: .45rem .85rem; border-radius: 999px; cursor: pointer; min-height: 38px; min-width: 5.4rem; transition: color .2s; }
+.mode button[aria-pressed="true"] { color: var(--room); }
+.mode button:active { transform: scale(.94); }
+/* botón de sonido */
+.snd { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; background: #1E1915e6; border: 1px solid #3A3029; color: var(--ink); cursor: pointer; transition: transform .15s; }
+.snd:active { transform: scale(.9); }
+.snd svg { width: 22px; height: 22px; }
+.snd .x { opacity: 0; }
+.snd.off .w1, .snd.off .w2 { opacity: 0; }
+.snd.off .x { opacity: 1; }
+.snd:not(.off) .w1 { animation: wave 2.4s ease-in-out infinite; }
+.snd:not(.off) .w2 { animation: wave 2.4s ease-in-out .2s infinite; }
+@keyframes wave { 0%, 60%, 100% { opacity: 1; } 75% { opacity: .35; } }
+
+/* Carga */
+.loader { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; gap: 1rem; justify-items: center; background: var(--room); color: var(--phos); font: 1.6rem var(--pixel); transition: opacity .6s; }
+.loader i { width: 12px; height: 22px; background: var(--phos); animation: blink 1s steps(2) infinite; }
+.loader.done { opacity: 0; pointer-events: none; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Pista y etiqueta al pasar sobre objetos */
+.hint { position: fixed; left: 50%; bottom: 1.6rem; max-width: calc(100% - 2rem); text-align: center; transform: translateX(-50%); z-index: 4; margin: 0; padding: .5rem 1rem; border-radius: 999px; background: #0B0907cc; border: 1px solid #3A3029; font: 1.35rem var(--pixel); color: var(--phos); opacity: 0; transition: opacity .6s; pointer-events: none; }
+.hint .touch { display: none; }
+@media (hover: none) { .hint .touch { display: inline; } .hint .fine { display: none; } }
+.hint.on { opacity: 1; animation: pulse 2.4s ease-in-out 1.2s infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+.tip { position: fixed; left: 0; top: 0; z-index: 6; margin: 0; padding: .35rem .7rem; border-radius: 6px; background: #0B0907e6; border: 1px solid var(--phos); color: var(--ink); font: 1.2rem var(--pixel); pointer-events: none; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+.tip.on { opacity: 1; }
+
+/* Menú de lo que hay en el escritorio: invisible con ratón, aparece al navegar con teclado
+   y es el menú principal cuando el equipo no tiene 3D */
+.deskmenu:not(:has(:focus-visible)) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+body.no3d .deskmenu { clip-path: none; width: max-content; height: auto; overflow: visible; }
+.deskmenu { position: fixed; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 4; display: flex; gap: .4rem; flex-wrap: wrap; justify-content: center; width: max-content; max-width: calc(100% - 1.5rem); }
+.deskmenu button { font: 700 .9rem var(--text); color: var(--ink); background: #1E1915e6; border: 1px solid #3A3029; border-radius: 999px; padding: .55rem 1rem; min-height: 44px; cursor: pointer; }
+.deskmenu button:first-child { background: var(--act); border-color: var(--act); color: #2A0E05; }
+.deskmenu button:hover { border-color: var(--dim); }
+body.inside .who, body.inside .deskmenu, body.inside .hint, body.inside .tip { opacity: 0; pointer-events: none; visibility: hidden; }
+
+/* Hoja (CV, contacto, boliche, sobre mí): una ventana como las de FabriOS */
+.sheet { padding: 0; border: 1px solid #000; border-radius: 0; background: #fff; color: #000; width: min(500px, 100% - 1.5rem); max-height: calc(100% - 2rem); box-shadow: 4px 4px 0 #000, 0 30px 80px #000a; }
+.sheet::backdrop { background: #0008; backdrop-filter: blur(3px); animation: fadein .2s ease-out; }
+.sheet[open] { animation: pop .22s cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes pop { from { transform: scale(.94) translateY(8px); opacity: 0; } }
+@keyframes fadein { from { opacity: 0; } }
+.sheet-in { position: relative; padding: 0 0 1.4rem; }
+.sheet-in::before { content: ""; display: block; height: 1.7rem; border-bottom: 1px solid #000; background: #fff repeating-linear-gradient(#000 0 1px, #fff 1px 3px) center / calc(100% - .6rem) calc(100% - .7rem) no-repeat; }
+.sheet-in > div { padding: 1.1rem 1.4rem 0; }
+.sheet h2 { font: 700 1.7rem/1.1 var(--chrome); margin: 0 0 .7rem; }
+.sheet p { margin: .6rem 0; }
+.sheet .muted { color: #555; }
+.sheet .list { padding-left: 1.1rem; }
+.sheet .list li { margin: .3rem 0; }
+.sheet .list span { display: block; color: #555; font-size: .92rem; }
+.sheet .row { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: center; }
+.sheet a { color: #000; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .15em; }
+.sheet a:hover { background: #000; color: #fff; }
+.sheet .x { position: absolute; top: .3rem; left: .45rem; width: 1.15rem; height: 1.15rem; padding: 0; border: 1px solid #000; background: #fff; box-shadow: 0 0 0 .2rem #fff; font-size: 0; cursor: pointer; }
+.sheet .x::after { content: ""; position: absolute; inset: -.7rem; }
+.sheet .x:hover, .sheet .x:focus-visible { background: linear-gradient(45deg, #fff 44%, #000 44% 56%, #fff 56%), linear-gradient(-45deg, #fff 44%, #000 44% 56%, #fff 56%); background-blend-mode: darken; outline: none; }
+.mbtn { font: 600 .95rem var(--chrome); color: #000; background: #fff; border: 1px solid #000; border-radius: .55em; padding: .45em 1.1em; min-height: 40px; cursor: pointer; }
+.mbtn:active { background: #000; color: #fff; }
+.mbtn.default { box-shadow: 0 0 0 .18em #fff, 0 0 0 .38em #000; margin: .38em; }
+.mbtn.done { background: #000; color: #fff; }
+.status { color: #000; font-weight: 700; min-height: 1.5em; }
+
+/* Sin 3D: una ilustración plana del escritorio y todo por el menú */
+body.no3d #scene { display: none; }
+body.no3d { background:
+  radial-gradient(60% 50% at 50% 40%, #2C3A30 0%, transparent 70%),
+  linear-gradient(#14110F 0 62%, var(--wood) 62% 100%); }
+body.no3d .hint { display: none; }
+
+@media (max-width: 760px) {
+  .who b { font-size: 1.5rem; }
+  .who span { font-size: .8rem; }
+  .top { padding: .7rem .9rem; align-items: flex-start; }
+  .mode button { padding: .4rem .65rem; }
+  .hint { bottom: 1.4rem; font-size: 1.15rem; }
+  .deskmenu button { font-size: .85rem; padding: .5rem .8rem; }
+}
+
+/* Celulares angostos: nombre y botones caben en una sola fila */
+@media (max-width: 480px) {
+  .top { padding: .6rem .75rem; gap: .5rem; }
+  .who { min-width: 0; }
+  .who b { font-size: 1.15rem; white-space: nowrap; }
+  .who span { font-size: .7rem; line-height: 1.25; }
+  .tools { gap: .35rem; flex: none; }
+  .snd { width: 36px; height: 36px; }
+  .snd svg { width: 18px; height: 18px; }
+  .mode button { min-width: 0; font-size: .75rem; padding: .35rem .55rem; min-height: 34px; }
+}
+@media (max-width: 350px) {
+  .who span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
