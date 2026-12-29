@@ -6,7 +6,6 @@ export const me = {
   simple: 'Creo apps y sistemas que resuelven problemas de negocios reales, y lidero a los equipos que los construyen.',
   tech: 'Tech Lead y Full-Stack Engineer con más de 7 años en apps móviles, web y servidores, y desarrollo con IA.',
   available: 'Disponible ahora, remoto, en horario de EE. UU.',
-  invite: 'Esta es la ciudad que he construido. Toca cualquier edificio para ver su historia.',
   email: 'fabricioenrique123@gmail.com',
   phone: '+503 7261 0041',
   linkedin: 'https://www.linkedin.com/in/fabricio-hernandez17',
@@ -17,8 +16,8 @@ export const me = {
 export const cases = [
   {
     id: 'tekitia',
+    chips: 'IA · DigitalOcean',
     name: 'TekitIA',
-    place: 'La obra en construcción',
     color: '#D9A441',
     when: '2026',
     role: 'Líder de desarrollo y arquitecto',
@@ -40,8 +39,8 @@ export const cases = [
   },
   {
     id: 'first-american',
+    chips: 'Kotlin · Swift · seguridad',
     name: 'First American',
-    place: 'La bóveda de seguridad',
     color: '#3FA7A0',
     when: 'Mar 2025 – dic 2026',
     role: 'De desarrollador móvil a Tech Lead',
@@ -63,30 +62,34 @@ export const cases = [
   },
   {
     id: 'cabal',
+    chips: 'Flutter · AWS · Rails',
     name: 'Cabal',
-    place: 'La calle de comercios',
     color: '#E3735E',
     when: '2022 – 2025',
     role: 'Líder del desarrollo móvil',
     oneLine: 'Una app para que dueños de pequeños negocios lleven sus ventas, gastos e inventario desde el teléfono.',
-    metric: { value: '300,000+', label: 'descargas' },
+    metric: { value: '300,000+', label: 'descargas · 4.7 ★ en Google Play' },
     before: 'Los dueños de pequeños negocios necesitaban una forma sencilla de saber cuánto venden, cuánto gastan y qué tienen en bodega. La app tenía que ser fácil y aguantar a muchísima gente usándola a la vez.',
     did: 'Construí la app completa desde cero como líder del desarrollo móvil. La organicé para que pudiera crecer sin romperse y la conecté con los servidores y servicios en la nube. También automaticé la entrega de versiones de prueba: cada cambio aprobado llegaba a quienes revisaban en menos de un día.',
     after: [
       'Más de 300,000 descargas, con 1,300 personas usándola cada día.',
+      '4.7 ★ en Google Play con más de 3,000 reseñas.',
       'Las versiones de prueba pasaron a llegar en menos de 24 horas.',
     ],
     tech: [
       'Lead Flutter Developer con arquitectura Feature-First.',
       'AWS, Firebase y backend en Ruby on Rails.',
       'CI/CD en Codemagic: un build de prueba después de cada merge.',
-      '4.2 millones de transacciones al mes (cifra por confirmar).',
+    ],
+    links: [
+      ['Cabal en App Store', 'https://apps.apple.com/app/id1603146838'],
+      ['Cabal en Google Play', 'https://play.google.com/store/apps/details?id=com.cabal.app'],
     ],
   },
   {
     id: 'tres-astronautas',
+    chips: 'Flutter',
     name: 'Tres Astronautas',
-    place: 'El cine',
     color: '#8C7BE6',
     when: '2020 – 2022',
     role: 'Desarrollador de apps',
@@ -106,8 +109,8 @@ export const cases = [
   },
   {
     id: 'grupo-lexa',
+    chips: '.NET · FEL',
     name: 'Grupo Lexa',
-    place: 'La oficina contable',
     color: '#6DBE73',
     when: 'Jun 2019 – dic 2020',
     role: 'Desarrollador full-stack',
@@ -127,8 +130,8 @@ export const cases = [
   },
   {
     id: 'proyectos',
+    chips: 'Flutter · Mapbox · BTCPay',
     name: 'Proyectos propios',
-    place: 'El campus y el boliche',
     color: '#5AA9E6',
     when: '2023 – 2026',
     role: 'Diseño y desarrollo',
@@ -173,3 +176,21 @@ export const stack = [
   ['Liderazgo', ['Liderazgo técnico', 'Code reviews', 'Mentoría', 'Scrum/Agile', 'Feature-First Architecture', 'Remediación de vulnerabilidades']],
   ['Idiomas', ['Español (nativo)', 'Inglés (B2)']],
 ];
+
+export const education = { title: 'Ingeniería en Computación', school: 'Universidad Centroamericana José Simeón Cañas (UCA)' };
+
+// Cómo se hizo este sitio (lo mismo que contaba la versión anterior)
+export const aiStory = 'Lo construí dirigiendo a Claude, un agente de IA, en una conversación larga. Yo definí el concepto, tomé las decisiones y revisé cada versión. La IA escribió y probó el código.';
+
+// Apps para iPhone con su página de soporte en este mismo sitio
+export const apps = [
+  { id: 'afluente', name: 'Afluente', line: 'Tus ingresos extra: fuentes, cobros, gastos, horas y metas.', icon: true },
+  { id: 'desvan', name: 'Desván', line: 'Encuentra, ponle precio y lleva las cuentas de lo que vendes.', icon: false },
+  { id: 'duna', name: 'Duna', line: 'Canta y la app reconoce la nota que das.', icon: true },
+  { id: 'farol', name: 'Farol', line: 'Notas que vuelven a ti el día que elijas.', icon: true },
+  { id: 'medialuz', name: 'Medialuz', line: 'Cuenta el tiempo de tus ayunos.', icon: true },
+  { id: 'nocturno', name: 'Nocturno', line: 'Sonidos para dormir como un viaje en tren nocturno.', icon: true },
+  { id: 'poso', name: 'Poso', line: 'Un diario personal: cada día llena la botella del mes.', icon: true },
+  { id: 'soplo', name: 'Soplo', line: 'Concéntrate sin salir de la app y soplas una pieza de vidrio.', icon: true },
+];
+

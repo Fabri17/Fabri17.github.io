@@ -5,7 +5,9 @@ Portafolio interactivo: un escritorio 3D de noche (Three.js) con una computadora
 - una carpeta por proyecto, contado en palabras simples (antes, lo que hice, después) y con detalles técnicos a un clic;
 - una terminal (`ayuda`, `ls`, `cat cabal`, `stack`…) para quien programa;
 - **Boliche 17**, un juego arcade de boliche;
-- sonidos sintetizados, vibración en celular y lectura Simple / Técnica.
+- **disquetes**: cada proyecto convertido en un programa pequeño que se usa (simulaciones);
+- **Mis apps**: las apps para iPhone con su página de ayuda;
+- español e inglés, sonidos sintetizados, vibración en celular y lectura Simple / Técnica.
 
 Los objetos del escritorio abren el CV, el contacto y la historia de boliche.
 
@@ -18,7 +20,9 @@ https://fabri17.github.io
   - `js/os.js`: FabriOS (ventanas, menús, terminal).
   - `js/game.js`: Boliche 17.
   - `js/sfx.js`: sonidos y vibración.
-  - `js/data.js`: proyectos y datos de contacto.
+  - `js/data.js` y `js/data-en.js`: proyectos y datos, en español e inglés.
+  - `js/i18n.js`: textos de la interfaz en los dos idiomas.
+  - `js/programs.js`: los programas de los disquetes.
 - `cv-es.pdf`, `cv-en.pdf`: CV.
 - `v1/`: la versión anterior (agujero negro e islas).
 - Carpetas de apps (`duna/`, `medialuz/`, `nocturno/`, …): páginas de soporte y privacidad.

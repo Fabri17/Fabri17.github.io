@@ -7,7 +7,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { cases } from './data.js';
+import { i18n, t as tr } from './i18n.js';
+const cases = () => i18n.data.cases;
 
 const lerp = (a, b, t) => a + (b - a) * t;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -116,22 +117,35 @@ function windowTex() {
 
 function paperTex() {
   return canvasTex(512, 700, (g, w, h) => {
-    g.fillStyle = '#F6F2E8'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#1C1C1C'; g.font = 'bold 40px Georgia, serif'; g.fillText('Fabricio Hernández', 40, 80);
-    g.fillStyle = '#C0502E'; g.font = '24px Georgia, serif'; g.fillText('Tech Lead y Full-Stack Engineer', 40, 118);
+    g.fillStyle = '#EDE6D6'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#C0502E'; g.fillRect(0, 0, w, 14);
+    g.fillStyle = '#141414'; g.font = '700 44px "Atkinson Hyperlegible", Georgia, serif'; g.fillText('Fabricio Hernández', 36, 86);
+    g.fillStyle = '#A8401F'; g.font = '700 25px "Atkinson Hyperlegible", Georgia, serif'; g.fillText('Tech Lead · Full-Stack Engineer', 36, 126);
     const r = rng(9);
-    g.fillStyle = '#B9B2A2';
-    for (let i = 0; i < 18; i++) g.fillRect(40, 170 + i * 28, 300 + r() * 130, 9);
-    g.fillStyle = '#1C1C1C'; g.font = 'bold 30px Georgia, serif'; g.fillText('CV', 420, 650);
+    for (let s2 = 0; s2 < 4; s2++) {
+      const y0 = 178 + s2 * 120;
+      g.fillStyle = '#2A2A2A'; g.fillRect(36, y0, 150, 13);
+      g.fillStyle = '#6E675B';
+      for (let i = 0; i < 4; i++) g.fillRect(36, y0 + 28 + i * 20, 280 + r() * 150, 8);
+    }
+    g.fillStyle = '#141414'; g.font = '700 54px "Atkinson Hyperlegible", Georgia, serif'; g.fillText('CV', 400, 660);
   });
 }
 
-function noteTex(lines, color = '#F7E37A') {
-  return canvasTex(256, 256, (g, w, h) => {
+// Textura que se vuelve a dibujar (por ejemplo, al cambiar de idioma)
+function liveTex(w, h, draw) {
+  const [c, g] = canvas2d(w, h);
+  const tex = toTex(c);
+  const redraw = () => { g.clearRect(0, 0, w, h); draw(g, w, h); tex.needsUpdate = true; };
+  redraw();
+  return { tex, redraw };
+}
+function noteTex(getLines, color = '#F7E37A') {
+  return liveTex(256, 256, (g, w, h) => {
     g.fillStyle = color; g.fillRect(0, 0, w, h);
     g.fillStyle = 'rgba(0,0,0,0.06)'; g.fillRect(0, 0, w, 34);
     g.fillStyle = '#3A2E10'; g.font = 'bold 36px "Comic Sans MS", "Segoe Print", cursive';
-    lines.forEach((l, i) => g.fillText(l, 20, 96 + i * 50));
+    getLines().forEach((l, i) => g.fillText(l, 20, 96 + i * 50));
   });
 }
 
@@ -149,7 +163,7 @@ function posterTex() {
     g.restore();
     // título
     g.fillStyle = '#F4EDE0'; g.textAlign = 'center';
-    g.font = '700 128px "Pixelify Sans", "Arial Black", sans-serif'; g.fillText('BOLICHE', W / 2, 160);
+    g.font = '700 112px "Atkinson Hyperlegible", "Arial Black", sans-serif'; g.fillText('BOLICHE', W / 2, 160);
     g.font = '400 38px "Atkinson Hyperlegible", Arial, sans-serif'; g.fillStyle = '#C9D6E6';
     g.fillText('Selección Nacional', W / 2, 218);
     // bola detrás
@@ -171,7 +185,7 @@ function posterTex() {
     const fy = 860;
     g.fillStyle = '#0F47AF'; g.fillRect(0, fy, W, 148);
     g.fillStyle = '#FFFFFF'; g.fillRect(0, fy + 49, W, 50);
-    g.fillStyle = '#0F47AF'; g.font = '700 38px "Pixelify Sans", Arial, sans-serif'; g.fillText('EL SALVADOR', W / 2, fy + 88);
+    g.fillStyle = '#0F47AF'; g.font = '700 38px "Atkinson Hyperlegible", Arial, sans-serif'; g.fillText('EL SALVADOR', W / 2, fy + 88);
     // papel gastado
     for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(255,255,255,${r() * 0.045})`; g.fillRect(r() * W, r() * H, 2, 2); }
     const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75);
@@ -180,7 +194,7 @@ function posterTex() {
     t.needsUpdate = true;
   };
   draw();
-  Promise.all(['700 128px "Pixelify Sans"', '400 38px "Atkinson Hyperlegible"'].map((f) => document.fonts?.load(f))).then(draw, () => {});
+  Promise.all(['700 112px "Atkinson Hyperlegible"', '400 38px "Atkinson Hyperlegible"'].map((f) => document.fonts?.load(f))).then(draw, () => {});
   return t;
 }
 
@@ -189,15 +203,16 @@ const KEY_ROWS = ['1234567890-=', 'QWERTYUIOP[]', 'ASDFGHJKL;\'', 'ZXCVBNM,./'];
 function keyAtlas() {
   return canvasTex(512, 512, (g) => {
     g.fillStyle = '#EDE5D0'; g.fillRect(0, 0, 512, 512);
-    g.fillStyle = '#4C463A'; g.font = 'bold 26px "Pixelify Sans", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = '#4C463A'; g.font = '34px "VT323", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     KEY_ROWS.join('').split('').forEach((ch, i) => g.fillText(ch, (i % 8) * 64 + 32, Math.floor(i / 8) * 64 + 30));
   });
 }
 
 // Lo que se ve en la pantalla desde afuera: el mismo escritorio de FabriOS
-function macScreen() {
+function macScreen(initialMode = 'simple') {
   const [c, g] = canvas2d(640, 480);
   const t = toTex(c);
+  let mode = initialMode;
   const draw = () => {
     g.fillStyle = '#8C98AE'; g.fillRect(0, 0, 640, 480);
     g.fillStyle = '#7A869D';
@@ -206,9 +221,9 @@ function macScreen() {
     g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 640, 26);
     g.fillStyle = '#000'; g.fillRect(0, 26, 640, 2);
     pin(g, 16, 4, 18);
-    g.font = '600 17px "Pixelify Sans", monospace'; g.textBaseline = 'middle';
-    ['Archivo', 'Proyectos', 'Ver', 'Especial'].reduce((x, m) => { g.fillText(m, x, 14); return x + g.measureText(m).width + 20; }, 46);
-    g.textAlign = 'right'; g.fillText('Salir', 628, 14); g.textAlign = 'left';
+    g.font = '22px "VT323", monospace'; g.textBaseline = 'middle';
+    [tr('mFile'), tr('mProjects'), tr('mView'), tr('mSpecial')].reduce((x, m) => { g.fillText(m, x, 14); return x + g.measureText(m).width + 20; }, 46);
+    g.textAlign = 'right'; g.fillText(tr('exit'), 628, 14); g.textAlign = 'left';
     // ventana "Mis proyectos"
     const X = 34, Y0 = 52, W = 430, H = 300;
     g.fillStyle = '#000'; g.fillRect(X + 4, Y0 + 4, W, H);
@@ -216,21 +231,21 @@ function macScreen() {
     g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(X + 1, Y0 + 1, W - 2, H - 2);
     g.fillStyle = '#000'; for (let y = Y0 + 7; y < Y0 + 23; y += 3) g.fillRect(X + 6, y, W - 12, 1);
     g.fillRect(X, Y0 + 28, W, 2);
-    g.font = '600 17px "Pixelify Sans", monospace'; g.textAlign = 'center';
-    const tw = g.measureText('Mis proyectos').width + 20;
+    g.font = '22px "VT323", monospace'; g.textAlign = 'center';
+    const tw = g.measureText(tr('myProjects')).width + 20;
     g.fillStyle = '#fff'; g.fillRect(X + W / 2 - tw / 2, Y0 + 4, tw, 22);
-    g.fillStyle = '#000'; g.fillText('Mis proyectos', X + W / 2, Y0 + 15);
+    g.fillStyle = '#000'; g.fillText(tr('myProjects'), X + W / 2, Y0 + 15);
     g.fillStyle = '#fff'; g.fillRect(X + 10, Y0 + 7, 14, 14); g.strokeRect(X + 11, Y0 + 8, 12, 12);
-    g.font = '15px "Pixelify Sans", monospace'; g.textAlign = 'left'; g.fillStyle = '#000';
-    g.fillText('6 elementos', X + 12, Y0 + 44); g.fillRect(X, Y0 + 56, W, 1);
+    g.font = '19px "VT323", monospace'; g.textAlign = 'left'; g.fillStyle = '#000';
+    g.fillText(`${cases().length} ${tr('sElems')}`, X + 12, Y0 + 44); g.fillRect(X, Y0 + 56, W, 1);
     g.textAlign = 'center';
-    cases.forEach((cs, i) => {
+    cases().forEach((cs, i) => {
       const cx = X + 75 + (i % 3) * 140, cy = Y0 + 90 + Math.floor(i / 3) * 105;
       folder(g, cx - 26, cy, 52, 40, cs.color);
       g.fillStyle = '#000'; g.fillText(cs.name, cx, cy + 58);
     });
     // íconos del escritorio a la derecha
-    [['Mis proyectos', 60, 'disk'], ['Terminal', 140, 'term'], ['CV', 220, 'doc'], ['Contacto', 300, 'doc'], ['Papelera', 410, 'trash']].forEach(([l, y, k]) => {
+    [[tr('myProjects'), 60, 'disk'], [tr('terminal'), 140, 'term'], ['CV', 220, 'doc'], [tr('contact'), 300, 'doc'], [tr('trash'), 410, 'trash']].forEach(([l, y, k]) => {
       const cx = 575;
       g.fillStyle = k === 'term' ? '#111' : '#fff'; g.fillRect(cx - 20, y, 40, k === 'disk' ? 26 : 34);
       g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(cx - 20, y, 40, k === 'disk' ? 26 : 34);
@@ -239,14 +254,33 @@ function macScreen() {
       g.fillStyle = '#fff'; g.fillRect(cx - lw / 2, y + 42, lw, 18);
       g.fillStyle = '#000'; g.fillText(l, cx, y + 51);
     });
+    // en modo técnico, una terminal encima con la lista de proyectos
+    if (mode === 'tech') {
+      const TX = 150, TY = 120, TW = 400, TH = 250;
+      g.fillStyle = '#000'; g.fillRect(TX + 4, TY + 4, TW, TH);
+      g.fillStyle = '#fff'; g.fillRect(TX, TY, TW, 30);
+      g.strokeStyle = '#000'; g.lineWidth = 2; g.strokeRect(TX + 1, TY + 1, TW - 2, TH - 2);
+      g.fillStyle = '#000'; for (let y = TY + 7; y < TY + 23; y += 3) g.fillRect(TX + 6, y, TW - 12, 1);
+      g.font = '22px "VT323", monospace'; g.textAlign = 'center';
+      g.fillStyle = '#fff'; g.fillRect(TX + TW / 2 - 50, TY + 4, 100, 22);
+      g.fillStyle = '#000'; g.fillText(tr('terminal'), TX + TW / 2, TY + 15);
+      g.fillStyle = '#0A0D0B'; g.fillRect(TX + 2, TY + 30, TW - 4, TH - 32);
+      g.textAlign = 'left'; g.font = '20px "VT323", monospace';
+      g.fillStyle = '#7CFFB2'; g.fillText('fabricio@fabrios:~$ ls', TX + 14, TY + 52);
+      cases().forEach((cs, i) => {
+        g.fillStyle = cs.color; g.fillText(cs.id, TX + 14, TY + 78 + i * 24);
+        g.fillStyle = '#BFF7D6'; g.fillText(cs.chips || '', TX + 190, TY + 78 + i * 24);
+      });
+      g.fillStyle = '#7CFFB2'; g.fillText('fabricio@fabrios:~$ _', TX + 14, TY + 78 + cases().length * 24 + 4);
+    }
     // brillo de tubo: líneas de barrido muy suaves
     g.fillStyle = 'rgba(0,0,0,0.07)';
     for (let y = 0; y < 480; y += 3) g.fillRect(0, y, 640, 1);
     t.needsUpdate = true;
   };
   draw();
-  document.fonts?.load('600 17px "Pixelify Sans"').then(draw, () => {});
-  return t;
+  document.fonts?.load('22px "VT323"').then(draw, () => {});
+  return { tex: t, setMode(m) { if (m !== mode) { mode = m; draw(); } }, redraw: draw };
 }
 function folder(g, x, y, w, h, color) {
   g.fillStyle = color; g.strokeStyle = '#000'; g.lineWidth = 2;
@@ -352,7 +386,7 @@ function roundRect(w, h, r) {
 }
 
 // ---------- La escena ----------
-export function createDesk(canvas, { onPick, onHover } = {}) {
+export function createDesk(canvas, { onPick, onHover, mode: startMode = 'simple' } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = Math.min(innerWidth, innerHeight) < 600;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -409,7 +443,11 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   const pickables = [];
   const mark = (obj, key, label) => {
     obj.userData = { key, label };
-    obj.traverse((m) => { if (m.isMesh) { m.material = m.material.clone(); m.userData.base = m.material.emissive ? m.material.emissive.clone() : null; } });
+    obj.traverse((m) => {
+      if (!m.isMesh) return;
+      m.material = Array.isArray(m.material) ? m.material.map((x) => x.clone()) : m.material.clone();
+      m.userData.emis = [m.material].flat().map((x) => (x.emissive ? x.emissive.clone() : null));
+    });
     pickables.push(obj);
     return obj;
   };
@@ -471,7 +509,7 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   pglass.position.z = 0.016;
   poster.add(pframe, art, pglass);
   poster.position.set(0.86, 1.3, -1.085);
-  scene.add(mark(shadowy(poster), 'bowling', 'Póster: mi otra pasión, el boliche'));
+  scene.add(mark(shadowy(poster), 'bowling', 'lblPoster'));
   pglass.castShadow = false;
 
   // ---------- Escritorio de madera ----------
@@ -536,7 +574,8 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   const sp = screenGeo.attributes.position;
   for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), y = sp.getY(i); sp.setZ(i, 0.004 - (x * x + y * y) * 0.1); }
   screenGeo.computeVertexNormals();
-  const screenM = new THREE.MeshBasicMaterial({ map: macScreen(), toneMapped: false });
+  const screenArt = macScreen(startMode);
+  const screenM = new THREE.MeshBasicMaterial({ map: screenArt.tex, toneMapped: false });
   screenM.color.setScalar(0.9);
   const screen = new THREE.Mesh(screenGeo, screenM);
   screen.position.set(0, SC.y, SC.z);
@@ -552,7 +591,7 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   eject.position.set(0.12, 0.078, FRONT + 0.004);
   const badge = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.018), new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.6, map: canvasTex(280, 72, (g) => {
     g.clearRect(0, 0, 280, 72);
-    g.font = '600 40px "Pixelify Sans", Arial'; g.textBaseline = 'middle';
+    g.font = '700 38px "Atkinson Hyperlegible", Arial'; g.textBaseline = 'middle';
     g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillText('Fabri 17', 3, 39);      // luz del relieve
     g.fillStyle = '#8A7F69'; g.fillText('Fabri 17', 2, 37);
   }) }));
@@ -573,11 +612,12 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
     v.rotation.x = -backDir; pc.add(v);
   }
   pc.add(body, panel, tunnel, crtBorder, screen, glass, slotBezel, slot, eject, badge, led);
-  const note = new THREE.Mesh(new THREE.PlaneGeometry(0.065, 0.065), std('#ffffff', { map: noteTex(['Disponible', 'ahora']), roughness: 0.9 }));
+  const noteArt = noteTex(() => [tr('note1'), tr('note2')]);
+  const note = new THREE.Mesh(new THREE.PlaneGeometry(0.065, 0.065), std('#ffffff', { map: noteArt.tex, roughness: 0.9 }));
   note.position.set(0.15, 0.415, FRONT + 0.003); note.rotation.z = -0.14;
   pc.add(note);
   pc.position.copy(PC);
-  scene.add(mark(shadowy(pc), 'computer', 'La computadora: mi trabajo'));
+  scene.add(mark(shadowy(pc), 'computer', 'lblComputer'));
   glass.castShadow = false; screen.castShadow = false; badge.castShadow = false; tunnel.castShadow = false;
   const glow = new THREE.PointLight('#CFE0FF', 0.18, 0.7, 2);
   glow.position.set(0, Y + 0.09, PC.z + 0.42);   // bajo la pantalla: ilumina el teclado sin reflejarse en el vidrio
@@ -618,7 +658,7 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   };
   kb.add(keys);
   kb.position.set(0, Y, 0.19);
-  scene.add(mark(shadowy(kb), 'computer', 'La computadora: mi trabajo'));
+  scene.add(mark(shadowy(kb), 'computer', 'lblComputer'));
 
   // Ratón rectangular de un botón
   const mouse = new THREE.Group();
@@ -651,29 +691,32 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   mug.add(cup, coffee, bottom, handle);
   const MUG = V(-0.55, Y + 0.05, 0.05);
   mug.position.copy(MUG);
-  scene.add(mark(shadowy(mug), 'about', 'Café salvadoreño: sobre mí'));
+  scene.add(mark(shadowy(mug), 'about', 'lblMug'));
   const puff = canvasTex(64, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.save(); g.scale(1, 2); g.fillRect(0, 0, w, h / 2); g.restore(); });
   const steamM = new THREE.MeshBasicMaterial({ map: puff, color: '#FFE6C8', transparent: true, opacity: 0.12, depthWrite: false });
   const steam = [0, 1, 2].map((i) => { const s = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.12), steamM.clone()); s.position.copy(MUG); s.userData.ph = i / 3; scene.add(s); return s; });
 
   // Hoja del CV
-  const cv = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.29), std('#D9D3C6', { map: paperTex(), roughness: 0.95 }));
-  cv.rotation.x = -Math.PI / 2; cv.rotation.z = 0.2;
-  cv.position.set(-0.43, Y + 0.005, 0.36);
-  scene.add(mark(shadowy(cv), 'cv', 'Mi CV'));
+  // hoja con algo de grosor (proyecta sombra) en la zona más oscura de la mesa, para que contraste
+  const paperMap = paperTex();
+  const cv = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.29, 0.002), [std('#E8E1D2'), std('#E8E1D2'), std('#E8E1D2'), std('#E8E1D2'), std('#ffffff', { map: paperMap, roughness: 0.9 }), std('#D9D2C2')]);
+  cv.rotation.x = -Math.PI / 2; cv.rotation.z = -0.16;
+  cv.position.set(0.5, Y + 0.007, 0.42);
+  scene.add(mark(shadowy(cv), 'cv', 'lblCv'));
 
   // Teléfono (contacto)
   const phone = new THREE.Group();
   phone.add(new THREE.Mesh(new RoundedBoxGeometry(0.075, 0.009, 0.15, 2, 0.006), std('#1C1E22', { roughness: 0.3, metalness: 0.4 })));
-  const pScr = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.138), new THREE.MeshBasicMaterial({ map: canvasTex(128, 268, (g, w) => {
+  const phoneArt = liveTex(128, 268, (g, w) => {
     g.fillStyle = '#0F2A1E'; g.fillRect(0, 0, w, 268);
     g.fillStyle = '#25D366'; g.beginPath(); g.arc(w / 2, 100, 30, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#E8F5EE'; g.font = 'bold 18px Arial'; g.textAlign = 'center'; g.fillText('Escríbeme', w / 2, 170);
-  }), toneMapped: false }));
+    g.fillStyle = '#E8F5EE'; g.font = 'bold 18px Arial'; g.textAlign = 'center'; g.fillText(tr('phoneText'), w / 2, 170);
+  });
+  const pScr = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.138), new THREE.MeshBasicMaterial({ map: phoneArt.tex, toneMapped: false }));
   pScr.rotation.x = -Math.PI / 2; pScr.position.y = 0.0052;
   phone.add(pScr);
   phone.position.set(0.66, Y + 0.005, 0.14); phone.rotation.y = -0.35;
-  scene.add(mark(shadowy(phone), 'contact', 'Teléfono: contacto'));
+  scene.add(mark(shadowy(phone), 'contact', 'lblPhone'));
 
   // Libros y trofeo de boliche encima
   const books = new THREE.Group();
@@ -693,7 +736,7 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   baseT.position.y = -0.02;
   trophy.add(cupT, baseT);
   trophy.position.set(0.92, Y + 0.139, -0.3);
-  scene.add(mark(shadowy(trophy), 'bowling', 'Trofeo: campeón nacional de boliche'));
+  scene.add(mark(shadowy(trophy), 'bowling', 'lblTrophy'));
 
   // Lámpara de escritorio
   const metal = std('#2E2A27', { metalness: 0.6, roughness: 0.35, envMapIntensity: 0.6 });
@@ -785,9 +828,10 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
     const s = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.0038, 0.03), shutter); s.position.set(0.005, 0, -0.032); d.add(s);
     const lab = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.0037, 0.045), std('#F2EEE4')); lab.position.set(0, 0, 0.018); d.add(lab);
     d.position.y = 0.002 + i * 0.0042; d.rotation.y = i * 0.22 - 0.2; disks.add(d);
+    d.userData.home = d.position.clone(); d.userData.homeQ = d.quaternion.clone();
   });
   disks.position.set(0.36, Y + 0.002, -0.12);
-  scene.add(shadowy(disks));
+  scene.add(mark(shadowy(disks), 'disks', 'lblDisks'));
 
   // ---------- Postproceso: brillo de las luces, viñeta y grano ----------
   const composer = new EffectComposer(renderer);
@@ -801,11 +845,14 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
 
   // ---------- Cámara ----------
   const screenCenter = () => V(PC.x, PC.y + SC.y, PC.z + SC.z + 0.004);
+  // En celulares la mesa no cabe: se recorre deslizando el dedo de lado a lado
+  const isNarrow = () => innerWidth / innerHeight < 0.9;
+  const pan = { x: 0, goal: 0, peek: !reduce, t0: performance.now() };
+  const PAN_MAX = 0.82;
   const views = {
     wide() {
-      const narrow = innerWidth / innerHeight < 0.9;
-      return narrow
-        ? { pos: V(0.0, 1.3, 1.62), at: V(-0.02, 0.93, -0.16), fov: 54 }
+      return isNarrow()
+        ? { pos: V(pan.x, 1.3, 1.62), at: V(-0.02 + pan.x * 0.92, 0.93, -0.16), fov: 54 }
         : { pos: V(0.14, 1.22, 1.42), at: V(-0.02, 0.97, -0.2), fov: 40 };
     },
     screen() {
@@ -845,7 +892,7 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   const hoverGlow = new THREE.Color('#3A2A12');
   function setHover(obj) {
     if (hovered === obj) return;
-    const paint = (o, on) => o?.traverse((m) => { if (m.isMesh && m.userData.base) m.material.emissive.copy(on ? hoverGlow : m.userData.base); });
+    const paint = (o, on) => o?.traverse((m) => { if (m.isMesh && m.userData.emis) [m.material].flat().forEach((x, i) => { if (x.emissive && m.userData.emis[i]) x.emissive.copy(on ? hoverGlow : m.userData.emis[i]); }); });
     if (hovered && hovered.userData.key !== 'computer') paint(hovered, false);
     hovered = obj;
     if (hovered && hovered.userData.key !== 'computer') paint(hovered, true);
@@ -866,8 +913,23 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
     if (mode === 'wide' && !tween && e.pointerType === 'mouse') setHover(pick(e.clientX, e.clientY));
   });
   canvas.addEventListener('pointerleave', () => setHover(null));
+  let drag = null;
+  canvas.addEventListener('pointerdown', (e) => {
+    if (mode !== 'wide' || tween || !isNarrow()) return;
+    drag = { x: e.clientX, start: pan.goal, moved: 0 };
+    pan.peek = false;
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    drag.moved = Math.max(drag.moved, Math.abs(dx));
+    pan.goal = Math.max(-PAN_MAX, Math.min(PAN_MAX, drag.start - (dx / innerWidth) * 1.6));
+  });
+  addEventListener('pointerup', () => { setTimeout(() => { drag = null; }, 0); });
+  addEventListener('pointercancel', () => { drag = null; });
   canvas.addEventListener('click', (e) => {
     if (mode !== 'wide' || tween) return;
+    if (drag && drag.moved > 10) return;              // fue un deslizamiento, no un toque
     const o = pick(e.clientX, e.clientY);
     if (o) onPick?.(o.userData.key);
   });
@@ -889,20 +951,33 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
       camera.fov = lerp(tween.from.fov, tween.to.fov, e);
       camera.updateProjectionMatrix();
       if (tween.t >= 1) { const res = tween.resolve; tween = null; res(); }
-    } else if (mode === 'wide' && !reduce) {
-      parallax.lerp(pointer, Math.min(1, dt * 2.4));
-      const v = views.wide();
-      camera.position.set(v.pos.x + parallax.x * 0.1, v.pos.y - parallax.y * 0.05, v.pos.z);
+    } else if (mode === 'wide') {
+      if (isNarrow()) {
+        // al cargar, un vistazo a los lados para mostrar que hay más objetos en la mesa
+        if (pan.peek) {
+          const k = (performance.now() - pan.t0) / 1000 - 1.2;
+          if (k > 0 && k < 4.2) pan.goal = Math.sin((k / 4.2) * Math.PI * 2) * 0.55;
+          else if (k >= 4.2) { pan.goal = 0; pan.peek = false; }
+        }
+        pan.x += (pan.goal - pan.x) * Math.min(1, dt * (drag ? 14 : 4));
+        const v = views.wide();
+        camera.position.copy(v.pos); look.copy(v.at);
+      } else if (!reduce) {
+        parallax.lerp(pointer, Math.min(1, dt * 2.4));
+        const v = views.wide();
+        camera.position.set(v.pos.x + parallax.x * 0.1, v.pos.y - parallax.y * 0.05, v.pos.z);
+      }
     } else if (mode === 'screen') still++;
     camera.lookAt(look);
     // al pasar el ratón, el objeto se acerca un poco, con un rebote suave
     for (const o of pickables) {
       if (o.userData.key === 'computer') continue;
       const goal = o === hovered ? 1.045 : 1;
-      o.userData.s = o.userData.s ?? 1; o.userData.v = o.userData.v ?? 0;
-      o.userData.v += (goal - o.userData.s) * 180 * dt; o.userData.v *= Math.exp(-14 * dt);
-      o.userData.s += o.userData.v * dt;
-      o.scale.setScalar(o.userData.s * (o.userData.base ?? 1));
+      const u = o.userData;
+      u.hs = u.hs ?? 1; u.hv = u.hv ?? 0;
+      u.hv += (goal - u.hs) * 180 * dt; u.hv *= Math.exp(-14 * dt);
+      u.hs += u.hv * dt;
+      if (Number.isFinite(u.hs)) o.scale.setScalar(u.hs); else { u.hs = 1; u.hv = 0; o.scale.setScalar(1); }
     }
     if (!reduce) {
       steam.forEach((s) => {
@@ -930,6 +1005,34 @@ export function createDesk(canvas, { onPick, onHover } = {}) {
   }
 
   return {
+    setMode(m) { screenArt.setMode(m); still = 0; },
+    setLang() { screenArt.redraw(); noteArt.redraw(); phoneArt.redraw(); still = 0; },
+    insertDisk() {
+      const d = disks.children[disks.children.length - 1];
+      if (!d || reduce) return Promise.resolve();
+      const start = new THREE.Vector3(), slotW = V(PC.x + 0.07, Y + 0.087, PC.z + FRONT + 0.06);
+      d.getWorldPosition(start);
+      const q0 = new THREE.Quaternion(); d.getWorldQuaternion(q0);
+      scene.attach(d);
+      const t0 = performance.now(), dur = 900;
+      return new Promise((resolve) => {
+        const stepA = () => {
+          const k = Math.min(1, (performance.now() - t0) / dur);
+          if (k < 0.65) {
+            const e = ease(k / 0.65);
+            d.position.lerpVectors(start, slotW, e); d.position.y += Math.sin(e * Math.PI) * 0.09;
+            d.quaternion.slerpQuaternions(q0, new THREE.Quaternion(), e);
+          } else {
+            const e = ease((k - 0.65) / 0.35);
+            d.position.set(slotW.x, slotW.y, slotW.z - e * 0.12);
+          }
+          still = 0;
+          if (k < 1) requestAnimationFrame(stepA);
+          else { d.visible = false; setTimeout(() => { disks.attach(d); d.position.copy(d.userData.home); d.quaternion.copy(d.userData.homeQ); d.visible = true; }, 1600); resolve(); }
+        };
+        requestAnimationFrame(stepA);
+      });
+    },
     enter: () => flyTo('screen'),
     leave: () => flyTo('wide'),
     screenRect,

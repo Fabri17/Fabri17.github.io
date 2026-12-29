@@ -97,6 +97,13 @@ export const sfx = {
     });
   },
 
+  floppy() {
+    // la disquetera: golpe al entrar, motor que gira y la cabeza lectora a pasos
+    tone({ f: 140, to: 90, type: 'square', dur: 0.05, vol: 0.08 });
+    noise({ dur: 0.05, vol: 0.2, freq: 900, q: 2 });
+    for (let i = 0; i < 6; i++) noise({ dur: 0.03, vol: 0.12, freq: 1400 + (i % 2) * 400, q: 6, at: 0.18 + i * 0.07 });
+    tone({ f: 70, type: 'sawtooth', dur: 0.6, vol: 0.02, at: 0.12, attack: 0.05 });
+  },
   // boliche
   rollStart() {
     const c = ensure(); if (!c) return { set() {}, stop() {} };

@@ -55,14 +55,14 @@ const store = {
   set(v) { try { localStorage.setItem('boliche-mejor', String(v)); } catch { /* sin almacenamiento */ } },
 };
 
-export function mountBowling(root, { sfx = null, haptic = () => {} } = {}) {
+export function mountBowling(root, { sfx = null, haptic = () => {}, t = (k) => k } = {}) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   root.innerHTML = `
     <div class="bowl">
-      <div class="bscore" role="table" aria-label="Marcador"></div>
-      <canvas width="${W}" height="${H}" tabindex="0" aria-label="Pista de boliche. Toca o presiona espacio una vez para fijar dónde sale la bola y otra vez para lanzar."></canvas>
+      <div class="bscore" role="table" aria-label="${t('scoreboard')}"></div>
+      <canvas width="${W}" height="${H}" tabindex="0" aria-label="${t('gLane')}"></canvas>
       <p class="bstatus" aria-live="polite"></p>
-      <p class="bbest">Mejor puntaje: <b></b></p>
+      <p class="bbest">${t('best')} <b></b></p>
     </div>`;
   const cv = root.querySelector('canvas'), g = cv.getContext('2d');
   const scoreEl = root.querySelector('.bscore'), statusEl = root.querySelector('.bstatus'), bestEl = root.querySelector('.bbest b');
@@ -79,10 +79,10 @@ export function mountBowling(root, { sfx = null, haptic = () => {} } = {}) {
     state = s; t0 = performance.now();
     if (s === 'place') ball = { x: 120, y: START_Y, vx: 0, vy: 0, r: BALL_R, m: 5, gutter: false, aim: 0 };
     statusEl.textContent = {
-      place: 'Toca para fijar dónde sale la bola.',
-      aim: 'Toca otra vez para lanzar.',
+      place: t('gPlace'),
+      aim: t('gAim'),
       roll: '',
-      over: `Fin del juego: ${total()} puntos. Toca para jugar otra vez.`,
+      over: s === 'over' ? t('gOver')(total()) : '',
     }[s];
   }
   const total = () => scoreFrames(rolls).reduce((s, f) => (f.total ?? s), 0);
@@ -90,10 +90,10 @@ export function mountBowling(root, { sfx = null, haptic = () => {} } = {}) {
   function renderScore() {
     const frs = scoreFrames(rolls);
     scoreEl.innerHTML = `<div role="row">${frs.map((f, i) => `
-      <div class="bf${i === frame && state !== 'over' ? ' now' : ''}" role="cell" aria-label="Cuadro ${i + 1}: ${f.total ?? 'en juego'}">
+      <div class="bf${i === frame && state !== 'over' ? ' now' : ''}" role="cell" aria-label="${t('frame')} ${i + 1}: ${f.total ?? t('playing')}">
         <span class="bn">${i + 1}</span><span class="bm">${f.marks.join(' ') || '&nbsp;'}</span><span class="bt">${f.total ?? ''}</span>
       </div>`).join('')}
-      <div class="bf tot" role="cell"><span class="bn">Total</span><span class="bt big">${total()}</span></div></div>`;
+      <div class="bf tot" role="cell"><span class="bn">${t('total')}</span><span class="bt big">${total()}</span></div></div>`;
   }
 
   function act() {
@@ -159,7 +159,7 @@ export function mountBowling(root, { sfx = null, haptic = () => {} } = {}) {
     rolls.push(n);
     const strike = n === 10 && (rollInFrame === 0 || frame === FRAMES - 1);
     const spare = !strike && standing === 0;
-    banner = strike ? '¡Chuza!' : spare ? '¡Spare!' : ball.gutter && n === 0 ? 'Al canal' : n ? `${n} ${n === 1 ? 'pino' : 'pinos'}` : 'Ninguno';
+    banner = strike ? t('gStrike') : spare ? t('gSpare') : ball.gutter && n === 0 ? t('gGutter') : n ? t('gPins')(n) : t('gNone');
     bannerT = performance.now();
     if (strike) { sfx?.strike(); haptic('strike'); shake('shake-big'); }
     else if (spare) { sfx?.spare(); haptic('success'); }
@@ -225,15 +225,15 @@ export function mountBowling(root, { sfx = null, haptic = () => {} } = {}) {
     }
     // aviso del resultado
     if (banner && now - bannerT < 1300) {
-      g.font = '700 26px "Pixelify Sans", monospace'; g.textAlign = 'center';
+      g.font = '36px "VT323", monospace'; g.textAlign = 'center';
       g.fillStyle = '#000'; g.fillText(banner, 122, 152);
       g.fillStyle = '#FFF'; g.fillText(banner, 120, 150);
     }
     if (state === 'over') {
       g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 100, W, 80);
       g.fillStyle = '#FFF'; g.textAlign = 'center';
-      g.font = '700 24px "Pixelify Sans", monospace'; g.fillText(`${total()} puntos`, 120, 138);
-      g.font = '500 13px "Pixelify Sans", monospace'; g.fillText('Toca para jugar otra vez', 120, 160);
+      g.font = '34px "VT323", monospace'; g.fillText(t('gPoints')(total()), 120, 138);
+      g.font = '18px "VT323", monospace'; g.fillText(t('gAgain'), 120, 162);
     }
   }
 
